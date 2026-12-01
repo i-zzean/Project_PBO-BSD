@@ -237,7 +237,7 @@ public class UserController {
 
     @GetMapping("/admin")
     public String tampilkanLoginAdmin() {
-        return "adminLogin";
+        return "AdminLogin";
     }
     
     @PostMapping("/admin/masuk")
