@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toko Voucher - lemarikita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue-600: #2563eb;
+        --blue-500: #3b82f6;
+        --blue-400: #2f9bf4;
+        --blue-100: #dbeafe;
+        --blue-50: #eff6ff;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+        --green-bg: #dcfce7;
+        --green: #15803d;
+        --amber-bg: #fef3c7;
+        --amber: #b45309;
+        --radius: 20px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+      }
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue-500);
+        outline-offset: 2px;
+      }
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .navbar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 20px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--blue-600);
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--blue-600);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .brand-logo .icon {
+        width: 22px;
+        height: 22px;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        list-style: none;
+        margin-right: 24px;
+      }
+      .nav-links a {
+        display: block;
+        padding: 8px 19px;
+        border-radius: 999px;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .nav-links a:hover {
+        background: var(--blue-50);
+      }
+      .nav-links a.active {
+        background: var(--blue-100);
+        color: var(--blue-600);
+      }
+      .icon-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .icon-btn .dot {
+        position: absolute;
+        top: 9px;
+        right: 11px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ef4444;
+      }
+      .icon-btn.active {
+        background: var(--blue-100);
+        border-color: var(--blue-500);
+        color: var(--blue-600);
+      }
+      .icon-btn:active {
+        transform: scale(0.94);
+      }
+      .avatar-sm {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+        display: grid;
+        place-items: center;
+        margin-left: 4px;
+      }
+
+      .logout-btn {
+        margin-left: 8px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        border: 0;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .logout-btn:hover {
+        background: #dc2626;
+      }
+      .logout-btn:active {
+        transform: scale(0.96);
+      }
+      .logout-btn:focus-visible {
+        outline: 3px solid #fca5a5;
+        outline-offset: 2px;
+      }
+
+      /* Umum */
+      .page {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 32px 40px 56px;
+      }
+      .page-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .page-sub {
+        color: var(--muted);
+        font-size: 17px;
+        margin-top: 6px;
+      }
+      .section-title {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .tab {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .tab:hover {
+        border-color: var(--blue-500);
+      }
+      .tab.active {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .btn-soft {
+        display: inline-block;
+        padding: 14px 24px;
+        border-radius: 12px;
+        background: var(--blue-100);
+        color: var(--blue-600);
+        font-weight: 600;
+        font-size: 15.5px;
+        text-align: center;
+      }
+      .btn-soft:hover {
+        background: #cfe0fd;
+      }
+      .btn-soft:disabled {
+        background: #f1f5f9;
+        color: #94a3b8;
+        cursor: not-allowed;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 3px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .pill-green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .pill-amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .pill-gray {
+        background: #f1f5f9;
+        color: var(--muted);
+      }
+      .pill-blue {
+        background: var(--blue-100);
+        color: var(--blue-600);
+      }
+      .pill-red {
+        background: #fee2e2;
+        color: #dc2626;
+      }
+
+      .empty-state {
+        padding: 40px 24px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .empty-state[hidden],
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 1080px) {
+        .nav-links {
+          display: none;
+        }
+      }
+      @media (max-width: 640px) {
+        .navbar-inner,
+        .page {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        .page-title {
+          font-size: 28px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+
+      /* Toko */
+      .head-tools {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .search {
+        position: relative;
+        width: 320px;
+        max-width: 100%;
+      }
+      .search .icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+      .search input {
+        width: 100%;
+        height: 48px;
+        padding: 0 16px 0 46px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        font-size: 15.5px;
+      }
+      .search input::placeholder {
+        color: var(--muted);
+      }
+      .points-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 18px;
+        border-radius: 12px;
+        background: var(--amber-bg);
+        color: var(--amber);
+        font-weight: 600;
+      }
+
+      .top-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 420px;
+        gap: 28px;
+        margin-top: 32px;
+      }
+      .points-card {
+        padding: 32px;
+      }
+      .points-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .points-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        background: var(--amber-bg);
+        color: var(--amber);
+        display: grid;
+        place-items: center;
+      }
+      .points-icon .icon {
+        width: 28px;
+        height: 28px;
+      }
+      .points-label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .points-value {
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .points-sub {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .points-row .pill {
+        margin-left: auto;
+        padding: 6px 14px;
+      }
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 32px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .progress-meta span:last-child {
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .progress {
+        height: 12px;
+        border-radius: 999px;
+        background: var(--blue-100);
+        margin-top: 12px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--blue-600);
+      }
+      .progress-note {
+        margin-top: 14px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .steps-card {
+        padding: 28px;
+      }
+      .steps {
+        list-style: none;
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .steps li {
+        display: flex;
+        gap: 16px;
+      }
+      .step-no {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        font-size: 13px;
+        font-weight: 600;
+        display: grid;
+        place-items: center;
+      }
+      .step-title {
+        font-weight: 600;
+        font-size: 15.5px;
+      }
+      .step-text {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .shop-section {
+        margin-top: 40px;
+      }
+      .shop-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin: 20px 0 24px;
+      }
+      .sort {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 44px 0 20px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .sort select {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        background: transparent;
+        font-weight: 600;
+        color: var(--ink);
+        padding: 8px 0;
+        cursor: pointer;
+      }
+      .sort .icon {
+        position: absolute;
+        right: 18px;
+        width: 18px;
+        height: 18px;
+        pointer-events: none;
+      }
+
+      .voucher-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .voucher {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .voucher-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 20px;
+        height: 100px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .voucher-head .icon {
+        width: 30px;
+        height: 30px;
+      }
+      .tone-blue {
+        background: var(--blue-100);
+        color: var(--blue-600);
+      }
+      .tone-amber {
+        background: #fef1d6;
+        color: #c2570c;
+      }
+      .tone-green {
+        background: #dcf5e6;
+        color: #15803d;
+      }
+      .voucher-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+      .voucher-body .pill {
+        align-self: flex-start;
+        margin-bottom: 8px;
+      }
+      .voucher-name {
+        font-weight: 600;
+        font-size: 15.5px;
+      }
+      .voucher-note {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .voucher-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .voucher-cost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 15.5px;
+        color: var(--ink);
+      }
+      .voucher-cost .icon {
+        width: 16px;
+        height: 16px;
+        color: var(--amber);
+      }
+      .voucher-foot strong {
+        font-size: 15.5px;
+      }
+
+      .my-section {
+        margin-top: 48px;
+      }
+      .my-section .voucher-grid {
+        margin-top: 20px;
+      }
+
+      @media (max-width: 1080px) {
+        .top-grid {
+          grid-template-columns: 1fr;
+        }
+        .voucher-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .voucher-grid {
+          grid-template-columns: 1fr;
+        }
+        .points-row {
+          flex-wrap: wrap;
+        }
+        .points-row .pill {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/beranda" class="brand"
+          ><span class="brand-logo"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1" />
+              <path d="M12 11 3.5 17.2a1.5 1.5 0 0 0 .9 2.8h15.2a1.5 1.5 0 0 0 .9-2.8z" /></svg></span
+          >lemarikita</a
+        >
+        <div class="nav-right">
+          <nav aria-label="Navigasi utama">
+            <ul class="nav-links">
+              <li><a href="/beranda">Beranda</a></li>
+              <li><a href="/donasi">Donasi</a></li>
+              <li><a href="/toko" class="active" aria-current="page">Toko</a></li>
+              <li><a href="/leaderboard">Leaderboard</a></li>
+              <li><a href="/riwayat">Riwayat</a></li>
+            </ul>
+          </nav>
+          <!-- <a href="/notifikasi" class="icon-btn" aria-label="Notifikasi"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg
+            ><span class="dot"></span
+          ></a> -->
+          <a href="/profil" class="avatar-sm" aria-label="Profil saya">IA</a>
+          <form th:action="@{/logout}" method="post" style="display: inline">
+            <button type="submit" class="logout-btn">Keluar</button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <div th:if="${success}" class="card" style="padding: 16px; margin-bottom: 20px; color: #15803d" th:text="${success}"></div>
+
+      <div th:if="${error}" class="card" style="padding: 16px; margin-bottom: 20px; color: #dc2626" th:text="${error}"></div>
+
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Toko Voucher</h1>
+          <p class="page-sub">Tukarkan poin dari donasimu dengan voucher dan reward pilihan.</p>
+        </div>
+        <div class="head-tools">
+          <label class="search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="cari" placeholder="Cari voucher atau reward" aria-label="Cari voucher atau reward" />
+          </label>
+          <span class="points-pill"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" /></svg> <span th:text="${profil.totalPoin}"></span
+          ></span>
+        </div>
+      </div>
+
+      <div class="top-grid">
+        <section class="card points-card" aria-label="Poin kamu">
+          <div class="points-row">
+            <span class="points-icon"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" /></svg
+            ></span>
+            <div>
+              <div class="points-label">Poin kamu</div>
+              <div class="points-value"><span th:text="${profil.totalPoin}"></span></div>
+              <div class="points-sub">Siap ditukar dengan voucher dan reward</div>
+            </div>
+            <span class="pill pill-blue">Level <span th:text="${profil.level}"></span> · Sahabat Bumi</span>
+          </div>
+          <div class="progress-meta">
+            <span>Voucher berikutnya: Diskon 20%</span><span> <span th:text="${profil.totalPoin}"></span> / 1.500 poin</span>
+          </div>
+          <div class="progress" role="progressbar" th:attr="aria-valuenow=${profil.totalPoin}" aria-valuemin="0" aria-valuemax="1500"><div class="progress-fill" th:style="'width: ' + ${profil.totalPoin} + '%'"></div></div>
+          <p class="progress-note">Kumpulkan 1500 poin lagi dari donasimu untuk menukar Diskon 20%.</p>
+        </section>
+
+        <section class="card steps-card" aria-labelledby="judul-cara">
+          <h2 class="section-title" id="judul-cara">Cara Menukar Poin</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-no">1</span>
+              <div>
+                <div class="step-title">Pilih voucher</div>
+                <div class="step-text">Pilih reward yang sesuai dengan jumlah poinmu.</div>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">2</span>
+              <div>
+                <div class="step-title">Tukar poin</div>
+                <div class="step-text">Konfirmasi penukaran, poin langsung terpotong.</div>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">3</span>
+              <div>
+                <div class="step-title">Pakai kodenya</div>
+                <div class="step-text">Kode tersimpan di Voucher Saya dan siap dipakai.</div>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="shop-section" aria-labelledby="judul-pilih">
+        <h2 class="section-title" id="judul-pilih">Pilih Voucher</h2>
+        <div class="shop-toolbar">
+          <div class="tabs" role="tablist" aria-label="Kategori voucher">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-filter="semua">Semua</button>
+          </div>
+          <div id="urutWrap" style="position: relative; display: inline-block">
+            <input type="hidden" name="urut" id="urutInput" value="poin-terendah" />
+
+            <button
+              type="button"
+              id="urutBtn"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                height: 48px;
+                padding: 0 18px;
+                border: 1px solid #e2e8f0;
+                border-radius: 999px;
+                background: #fff;
+                font: inherit;
+                font-size: 15px;
+                color: #64748b;
+                cursor: pointer;
+                transition: border-color 0.2s;
+              "
+            >
+              Urutkan:
+              <span id="urutLabel" style="font-weight: 600; color: #0f172a">Poin terendah</span>
+              <svg id="urutIcon" class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; transition: transform 0.2s"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+
+            <ul
+              id="urutMenu"
+              role="listbox"
+              aria-label="Urutkan voucher"
+              style="
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                right: 0;
+                min-width: 220px;
+                margin: 0;
+                padding: 6px;
+                list-style: none;
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+                z-index: 20;
+              "
+            >
+              <li
+                role="option"
+                tabindex="0"
+                aria-selected="true"
+                data-value="poin-terendah"
+                onmouseover="if (this.getAttribute('aria-selected') !== 'true') this.style.background = '#f1f5f9'"
+                onmouseout="if (this.getAttribute('aria-selected') !== 'true') this.style.background = 'transparent'"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 10px; font-size: 14.5px; font-weight: 600; color: #2563eb; background: #eff6ff; cursor: pointer"
+              >
+                Poin terendah
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 3"><path d="M20 6 9 17l-5-5" /></svg>
+              </li>
+
+              <li
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                data-value="poin-tertinggi"
+                onmouseover="if (this.getAttribute('aria-selected') !== 'true') this.style.background = '#f1f5f9'"
+                onmouseout="if (this.getAttribute('aria-selected') !== 'true') this.style.background = 'transparent'"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 10px; font-size: 14.5px; font-weight: 500; color: #0f172a; background: transparent; cursor: pointer"
+              >
+                Poin tertinggi
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 3; visibility: hidden"><path d="M20 6 9 17l-5-5" /></svg>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="voucher-grid" id="daftarVoucher">
+          <article
+            class="voucher"
+            th:each="voucher : ${daftarVoucher}"
+            th:attr="
+                  data-nama=${#strings.toLowerCase(voucher.namaMitra + ' ' + voucher.jenisVoucher)},
+                  data-kategori=${#strings.toLowerCase(voucher.jenisVoucher)},
+                  data-poin=${voucher.poinDibutuhkan}"
+          >
+            <!-- Header Voucher -->
+            <div class="voucher-head tone-blue">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 12V8H4v4a2 2 0 0 1 0 4v4h16v-4a2 2 0 0 1 0-4z" />
+                <path d="M13 8v2" />
+                <path d="M13 14v2" />
+              </svg>
+
+              <span th:text="${voucher.jenisVoucher}"> Jenis Voucher </span>
+            </div>
+
+            <!-- Informasi Voucher -->
+            <div class="voucher-body">
+              <span class="pill pill-green"> Tersedia </span>
+
+              <div class="voucher-name" th:text="${voucher.namaMitra}">Nama Mitra</div>
+
+              <div class="voucher-note" th:text="${'Berlaku hingga ' + #temporals.format(voucher.masaBerlaku, 'dd MMM yyyy')}">Masa berlaku</div>
+
+              <div class="voucher-note" th:text="${'Batas penggunaan: ' + voucher.batasPenggunaan}">Batas penggunaan</div>
+
+              <div class="voucher-note" th:if="${voucher.syaratKetentuan != null}" th:text="${voucher.syaratKetentuan}">Syarat dan ketentuan</div>
+
+              <!-- Harga Voucher -->
+              <div class="voucher-foot">
+                <span class="voucher-cost">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+                  </svg>
+
+                  <span th:text="${voucher.poinDibutuhkan + ' poin'}"> 400 poin </span>
+                </span>
+
+                <strong th:text="${'Rp ' + #numbers.formatDecimal(voucher.nilaiPotongan, 0, 'POINT', 0, 'COMMA')}"> Rp 10.000 </strong>
+              </div>
+
+              <!-- Tombol Tukar -->
+              <form th:action="@{/voucher/tukar}" method="post" style="margin-top: 12px">
+                <input type="hidden" name="idVoucher" th:value="${voucher.idVoucher}" />
+
+                <button type="submit" class="btn-soft" style="width: 100%" th:disabled="${profil.totalPoin < voucher.poinDibutuhkan}">
+                  <span th:if="${profil.totalPoin >= voucher.poinDibutuhkan}"> Tukar </span>
+
+                  <span th:unless="${profil.totalPoin >= voucher.poinDibutuhkan}"> Poin Tidak Cukup </span>
+                </button>
+              </form>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state card" id="kosong" hidden>Voucher tidak ditemukan. Coba kategori atau kata kunci lain.</p>
+      </section>
+
+      <section class="my-section" aria-labelledby="judul-saya">
+        <h2 class="section-title" id="judul-saya">Voucher Saya</h2>
+
+        <div class="voucher-grid">
+          <article class="voucher" th:each="vd : ${daftarVoucherSaya}">
+            <div class="voucher-head tone-blue">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 12V8H4v4a2 2 0 0 1 0 4v4h16v-4a2 2 0 0 1 0-4z" />
+                <path d="M13 8v2" />
+                <path d="M13 14v2" />
+              </svg>
+
+              <span th:text="${vd.voucher.jenisVoucher}"> Jenis Voucher </span>
+            </div>
+
+            <div class="voucher-body">
+              <span class="pill" th:classappend="${vd.statusPenggunaan.name() == 'TERSEDIA'} ? ' pill-green' : ' pill-gray'" th:text="${vd.statusPenggunaan}"> TERSEDIA </span>
+
+              <div class="voucher-name" th:text="${vd.voucher.namaMitra}">Nama Mitra</div>
+
+              <div class="voucher-note">
+                Kode:
+                <strong th:text="${vd.kodeVoucher}"> LK-XXXXXXXXXX </strong>
+              </div>
+
+              <div class="voucher-note" th:text="${'Ditukar pada: ' + #temporals.format(vd.tanggalPenukaran, 'dd-MM-yyyy')}">Tanggal penukaran</div>
+
+              <div class="voucher-note">
+                Berlaku hingga:
+                <span th:text="${#temporals.format(vd.voucher.masaBerlaku, 'dd MMM yyyy')}"> 31 Desember 2026 </span>
+              </div>
+
+              <div class="voucher-foot">
+                <strong th:text="${'Rp ' + #numbers.formatDecimal(vd.voucher.nilaiPotongan, 0, 'POINT', 0, 'COMMA')}"> Rp 10.000 </strong>
+
+                <button type="button" class="btn-soft" th:attr="data-salin=${vd.kodeVoucher}">Salin</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty-state card" th:if="${#lists.isEmpty(daftarVoucherSaya)}">Kamu belum memiliki voucher. Yuk, tukarkan poinmu!</p>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var tabs = document.querySelectorAll(".tab");
+        var daftarVoucher = document.getElementById("daftarVoucher");
+        var cari = document.getElementById("cari");
+        var kosong = document.getElementById("kosong");
+
+        var filter = "semua";
+        var cards = Array.from(daftarVoucher.querySelectorAll(".voucher"));
+
+        var urutInput = document.getElementById("urutInput");
+
+        function terapkan() {
+          var q = cari.value.trim().toLowerCase();
+          var tampil = 0;
+
+          cards.forEach(function (card) {
+            var nama = card.dataset.nama || "";
+            var kategori = card.dataset.kategori || "";
+
+            var cocokKategori = filter === "semua" || kategori === filter;
+
+            var cocokNama = !q || nama.includes(q);
+
+            var cocok = cocokKategori && cocokNama;
+
+            card.hidden = !cocok;
+
+            if (cocok) {
+              tampil++;
+            }
+          });
+
+          kosong.hidden = tampil !== 0;
+        }
+
+        function urutkan() {
+          var urutan = urutInput.value;
+
+          cards.sort(function (a, b) {
+            var poinA = Number(a.dataset.poin);
+            var poinB = Number(b.dataset.poin);
+
+            if (urutan === "poin-tertinggi") {
+              return poinB - poinA;
+            }
+
+            return poinA - poinB;
+          });
+
+          cards.forEach(function (card) {
+            daftarVoucher.appendChild(card);
+          });
+
+          terapkan();
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            tabs.forEach(function (item) {
+              item.classList.remove("active");
+              item.setAttribute("aria-selected", "false");
+            });
+
+            tab.classList.add("active");
+            tab.setAttribute("aria-selected", "true");
+
+            filter = tab.dataset.filter;
+
+            terapkan();
+          });
+        });
+
+        cari.addEventListener("input", terapkan);
+
+        urutInput.addEventListener("change", urutkan);
+
+        document.querySelectorAll("[data-salin]").forEach(function (button) {
+          button.addEventListener("click", async function () {
+            var kode = button.dataset.salin;
+            var teksAwal = button.textContent;
+
+            try {
+              await navigator.clipboard.writeText(kode);
+
+              button.textContent = "Tersalin";
+
+              setTimeout(function () {
+                button.textContent = teksAwal;
+              }, 1500);
+            } catch (error) {
+              alert("Gagal menyalin kode voucher.");
+            }
+          });
+        });
+
+        urutkan();
+      })();
+    </script>
+  </body>
+</html>

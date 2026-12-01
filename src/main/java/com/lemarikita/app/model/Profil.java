@@ -1,4 +1,4 @@
-package com.lemarikita.app.model;
+package com.example.lemarikita.model;
 
 import jakarta.persistence.*;
 

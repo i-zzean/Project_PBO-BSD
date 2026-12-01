@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detail Donasi | lemarikita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue-50: #eff6ff;
+        --blue-100: #dbeafe;
+        --blue-500: #3b82f6;
+        --blue-600: #2563eb;
+        --blue-700: #1d4ed8;
+        --amber-50: #fff4dc;
+        --amber-700: #b45309;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --border: #e5e7eb;
+        --bg: #f8fafc;
+        --white: #fff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      svg {
+        display: block;
+      }
+      button {
+        font: inherit;
+      }
+      .container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      /* ---------- Navbar ---------- */
+      .navbar {
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+      }
+      .navbar .container {
+        height: 88px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--blue-600);
+      }
+      .logo-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--blue-600);
+        color: var(--white);
+        display: grid;
+        place-items: center;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        list-style: none;
+      }
+      .nav-links a {
+        display: block;
+        padding: 9px 18px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 999px;
+      }
+      .nav-links a:hover {
+        background: var(--blue-50);
+      }
+      .nav-links a.active {
+        background: var(--blue-100);
+        color: var(--blue-600);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .icon-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 50%;
+      }
+      .icon-btn:hover {
+        background: var(--bg);
+      }
+      .icon-btn .dot {
+        position: absolute;
+        top: 10px;
+        right: 11px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ef4444;
+        border: 1.5px solid var(--white);
+      }
+      .avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+      }
+      .logout-btn {
+        padding: 10px 20px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #dc2626;
+        background: #fee2e2;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+      .logout-btn:hover {
+        color: var(--white);
+        background: #ef4444;
+      }
+
+      /* ---------- Header halaman ---------- */
+      main {
+        padding: 28px 0 64px;
+      }
+      .breadcrumb {
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+      .breadcrumb .now {
+        color: var(--blue-600);
+        font-weight: 600;
+      }
+      .breadcrumb .sep {
+        margin: 0 6px;
+      }
+      .page-head {
+        margin-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .page-head h1 {
+        font-size: 34px;
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .page-head p {
+        margin-top: 6px;
+        font-size: 18px;
+        color: var(--muted);
+      }
+      .badge {
+        margin-top: 4px;
+        padding: 5px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--blue-600);
+        background: var(--blue-50);
+        border-radius: 999px;
+      }
+
+      .layout {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 452px;
+        gap: 24px;
+        align-items: start;
+      }
+      .stack {
+        display: grid;
+        gap: 24px;
+      }
+
+      /* ---------- Kartu ---------- */
+      .card {
+        padding: 28px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+      }
+      .card h2 {
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      /* Ringkasan donasi */
+      .item {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .item-icon {
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        color: var(--blue-600);
+        background: var(--blue-50);
+        border-radius: 16px;
+      }
+      .item-name {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .item-qty {
+        margin-top: 2px;
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+      .meta {
+        margin-top: 20px;
+        padding-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        border-top: 1px solid var(--border);
+      }
+      .meta dt,
+      .info dt {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .meta dd {
+        margin-top: 2px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      /* Status donasi (timeline) */
+      .timeline {
+        margin-top: 24px;
+        list-style: none;
+      }
+      .tl {
+        position: relative;
+        display: flex;
+        gap: 16px;
+        padding-bottom: 30px;
+      }
+      .tl:last-child {
+        padding-bottom: 0;
+      }
+      .tl::before {
+        content: "";
+        position: absolute;
+        left: 15px;
+        top: 34px;
+        bottom: 2px;
+        width: 2px;
+        background: var(--border);
+      }
+      .tl:last-child::before {
+        display: none;
+      }
+      .tl.done::before {
+        background: var(--blue-600);
+      }
+      .tl-dot {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 1.5px solid var(--border);
+      }
+      .tl.done .tl-dot {
+        color: var(--white);
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+      }
+      .tl.current .tl-dot {
+        color: var(--blue-600);
+        background: var(--white);
+        border: 2px solid var(--blue-600);
+      }
+      .tl h3 {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .tl p {
+        margin-top: 2px;
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+      .tl small {
+        display: block;
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .tl.pending h3 {
+        color: var(--muted);
+      }
+      .tl.current small {
+        color: var(--blue-600);
+      }
+
+      /* Info pengiriman */
+      .info {
+        margin-top: 20px;
+        display: grid;
+        gap: 16px;
+      }
+      .info dd {
+        margin-top: 2px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      /* Poin donasi */
+      .poin {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .poin-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        color: var(--amber-700);
+        background: var(--amber-50);
+        border-radius: 14px;
+      }
+      .poin small {
+        display: block;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .poin strong {
+        display: block;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .poin-note {
+        margin-top: 18px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .btn-back {
+        display: block;
+        padding: 14px;
+        text-align: center;
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--blue-600);
+        background: var(--blue-100);
+        border-radius: 12px;
+        transition: background 0.15s;
+      }
+      .btn-back:hover {
+        background: #cfe0fd;
+      }
+
+      /* ---------- Responsif ---------- */
+      @media (max-width: 1080px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+      @media (max-width: 640px) {
+        .container {
+          padding: 0 20px;
+        }
+        .card {
+          padding: 22px;
+        }
+        .meta {
+          grid-template-columns: 1fr 1fr;
+        }
+        .page-head h1 {
+          font-size: 28px;
+        }
+        .page-head p {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container">
+        <a class="logo" href="/beranda">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7a2 2 0 1 0-2-2" />
+              <path d="M12 7v3" />
+              <path d="M12 10 3.6 16.2A1.5 1.5 0 0 0 4.5 19h15a1.5 1.5 0 0 0 .9-2.8z" />
+            </svg>
+          </span>
+          lemarikita
+        </a>
+        <div class="nav-right">
+          <nav aria-label="Navigasi utama">
+            <ul class="nav-links">
+              <li><a href="/beranda">Beranda</a></li>
+              <li><a href="/donasi">Donasi</a></li>
+              <li><a href="/toko">Toko</a></li>
+              <li><a href="/leaderboard">Leaderboard</a></li>
+              <li><a class="active" href="/riwayat" aria-current="page">Riwayat</a></li>
+            </ul>
+          </nav>
+          <div class="nav-actions">
+            <a class="avatar" href="/profil" aria-label="Profil saya">IA</a>
+            <form th:action="@{/logout}" method="post" style="display: inline">
+              <button type="submit" class="logout-btn">Keluar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/riwayat">Riwayat</a><span class="sep">/</span><span class="now" aria-current="page">Detail Donasi</span></nav>
+
+        <div class="page-head">
+          <div>
+            <h1>Detail Donasi</h1>
+          </div>
+        </div>
+
+        <div class="layout">
+          <!-- Kolom kiri -->
+          <div class="stack">
+            <!-- Ringkasan donasi -->
+            <section class="card" aria-labelledby="judul-ringkasan">
+              <h2 id="judul-ringkasan">Ringkasan Donasi</h2>
+
+              <div class="item" th:each="detail : ${daftarDetailDonasi}">
+                <span class="item-icon" aria-hidden="true">
+                  <!-- SVG ikon tetap -->
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.4 5.5 16 3.5a4 4 0 0 1-8 0l-4.4 2a1 1 0 0 0-.6 1.1l.6 3.4a1 1 0 0 0 1 .8H7V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V10.8h1.4a1 1 0 0 0 1-.8l.6-3.4a1 1 0 0 0-.6-1.1z" />
+                  </svg>
+                </span>
+
+                <div>
+                  <div class="item-name" th:text="${detail.jenisPakaian}">Jenis Pakaian</div>
+
+                  <div class="item-qty" th:text="'Qty : ' + ${detail.jumlah}">Qty : 1</div>
+                </div>
+              </div>
+
+              <p th:if="${#lists.isEmpty(daftarDetailDonasi)}">Tidak ada detail barang donasi.</p>
+            </section>
+            <!-- Status donasi: class tiap langkah = done (centang) / current (sedang berjalan) / pending (menunggu) -->
+            <section class="card" aria-labelledby="judul-status">
+              <h2 id="judul-status">Status Donasi</h2>
+
+              <ol class="timeline">
+                <!-- Donasi diajukan -->
+                <li class="tl done">
+                  <span class="tl-dot" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+
+                  <div>
+                    <h3>Donasi diajukan</h3>
+                    <p>Kamu telah mengajukan donasi.</p>
+                  </div>
+                </li>
+
+                <!-- Donasi disetujui -->
+                <li class="tl" th:classappend="${donasiValid} ? ' done' : ' pending'">
+                  <span class="tl-dot" aria-hidden="true">
+                    <svg th:if="${donasiValid}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+
+                  <div>
+                    <h3>Donasi disetujui</h3>
+                    <p>Admin telah memverifikasi kondisi barang donasimu.</p>
+                  </div>
+                </li>
+
+                <!-- Sedang dikirim -->
+                <li class="tl pending">
+                  <span class="tl-dot" aria-hidden="true"></span>
+
+                  <div>
+                    <h3>Sedang dikirim</h3>
+                    <p>Donasimu dalam perjalanan menuju lokasi penyaluran.</p>
+                  </div>
+                </li>
+
+                <!-- Diterima penerima -->
+                <li class="tl pending">
+                  <span class="tl-dot" aria-hidden="true"></span>
+
+                  <div>
+                    <h3>Diterima penerima</h3>
+                    <p>Menunggu konfirmasi penerimaan dari penerima donasi.</p>
+                  </div>
+                </li>
+
+                <!-- Poin ditambahkan -->
+                <li class="tl pending">
+                  <span class="tl-dot" aria-hidden="true"></span>
+
+                  <div>
+                    <h3>Poin ditambahkan</h3>
+                    <p>Poin otomatis masuk setelah donasi diterima.</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </div>
+
+          <!-- Kolom kanan -->
+          <aside class="stack">
+            <section class="card" aria-labelledby="judul-pengiriman">
+              <h2 id="judul-pengiriman">Info Pengiriman</h2>
+              <dl class="info">
+                <div>
+                  <dt>Alamat penjemputan</dt>
+                  <dd th:text="${pengiriman.alamatPengirim}">Alamat Pengirim</dd>
+                </div>
+
+                <div>
+                  <dt>Alamat penerima</dt>
+                  <dd th:text="${pengiriman.alamatPenerima}">Alamat Penerima</dd>
+                </div>
+
+                <div>
+                  <dt>Nomor resi</dt>
+                  <dd th:text="${pengiriman.noResi != null ? pengiriman.noResi : 'Belum tersedia'}">Nomor Resi</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="card" aria-labelledby="judul-poin">
+              <h2 id="judul-poin">Poin Donasi</h2>
+              <div class="poin">
+                <span class="poin-icon" aria-hidden="true">
+                  <!-- SVG ikon tetap -->
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+                  </svg>
+                </span>
+
+                <div>
+                  <small>Estimasi poin</small>
+                  <strong th:text="'+' + ${poinDonasi} + ' poin'"> +50 poin </strong>
+                </div>
+              </div>
+              <p class="poin-note">Poin otomatis ditambahkan setelah donasi diterima penerima.</p>
+            </section>
+
+            <a href="/riwayat" class="btn-back">Kembali ke Riwayat</a>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

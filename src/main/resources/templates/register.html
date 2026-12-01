@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daftar | lemarikita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue-600: #2563eb;
+        --blue-700: #1d4ed8;
+        --blue-500: #3b82f6;
+        --ink: #0f172a;
+        --label: #1e293b;
+        --muted: #64748b;
+        --placeholder: #6b7280;
+        --border: #e2e8f0;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--white);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 100vh;
+      }
+
+      /* ---------- Panel kiri ---------- */
+      .brand-panel {
+        position: relative;
+        overflow: hidden;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-600) 45%, var(--blue-500) 100%);
+        padding: 56px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .brand-panel .circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        pointer-events: none;
+      }
+      .circle.c1 {
+        width: 420px;
+        height: 420px;
+        top: -120px;
+        right: -90px;
+      }
+      .circle.c2 {
+        width: 360px;
+        height: 360px;
+        bottom: -180px;
+        left: -180px;
+      }
+      .circle.c3 {
+        width: 200px;
+        height: 200px;
+        bottom: -100px;
+        right: 0;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .logo {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: inherit;
+        text-decoration: none;
+      }
+      .logo-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--white);
+        color: var(--blue-600);
+        display: grid;
+        place-items: center;
+      }
+
+      .hero {
+        position: relative;
+        max-width: 540px;
+      }
+      .hero h1 {
+        font-size: 44px;
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .benefits {
+        margin-top: 24px;
+        list-style: none;
+        display: grid;
+        gap: 24px;
+      }
+      .benefits li {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .benefit-icon {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.18);
+        display: grid;
+        place-items: center;
+      }
+      .benefits h3 {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .benefits p {
+        margin-top: 2px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 400px;
+      }
+
+      .brand-footer {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* ---------- Panel kanan ---------- */
+      .form-panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px;
+      }
+      .form-wrap {
+        width: 100%;
+        max-width: 520px;
+      }
+
+      .form-wrap h2 {
+        font-size: 32px;
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin-top: 8px;
+        font-size: 16px;
+        color: var(--muted);
+      }
+
+      form {
+        margin-top: 24px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .field + .field,
+      .grid-2 + .field,
+      .field + .grid-2,
+      .grid-2 + .grid-2 {
+        margin-top: 20px;
+      }
+      .grid-2 > .field {
+        margin-top: 0;
+      }
+
+      label.field-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--label);
+      }
+
+      .input {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .input .icon-left {
+        position: absolute;
+        left: 16px;
+        color: var(--placeholder);
+        display: flex;
+        pointer-events: none;
+      }
+      .input input[type="text"],
+      .input input[type="email"],
+      .input input[type="password"],
+      .input input[type="tel"] {
+        width: 100%;
+        height: 52px;
+        padding: 0 16px 0 48px;
+        font: inherit;
+        font-size: 16px;
+        color: var(--ink);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .input input::placeholder {
+        color: var(--placeholder);
+      }
+      .input input:focus {
+        outline: none;
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+      }
+      .input.has-toggle input {
+        padding-right: 48px;
+      }
+
+      .toggle-pass {
+        position: absolute;
+        right: 8px;
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        background: none;
+        border: 0;
+        border-radius: 8px;
+        color: var(--placeholder);
+        cursor: pointer;
+      }
+      .toggle-pass:hover {
+        color: var(--ink);
+      }
+      .toggle-pass:focus-visible {
+        outline: 2px solid var(--blue-600);
+        outline-offset: 1px;
+      }
+
+      .check {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--label);
+      }
+      .check input {
+        appearance: none;
+        flex: none;
+        width: 20px;
+        height: 20px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        background: var(--white);
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .check input:checked {
+        background: var(--blue-600)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+          center / 14px no-repeat;
+        border-color: var(--blue-600);
+      }
+      .check input:focus-visible {
+        outline: 2px solid var(--blue-600);
+        outline-offset: 2px;
+      }
+
+      a.link {
+        color: var(--blue-600);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a.link:hover {
+        text-decoration: underline;
+      }
+      .check a.link {
+        font-size: 13px;
+        margin-left: 2px;
+      }
+
+      .btn-primary {
+        margin-top: 20px;
+        width: 100%;
+        height: 48px;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--white);
+        background: var(--blue-600);
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn-primary:hover {
+        background: var(--blue-700);
+      }
+      .btn-primary:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.4);
+        outline-offset: 2px;
+      }
+
+      .switch {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .switch a.link {
+        margin-left: 4px;
+        font-size: 15px;
+      }
+
+      .error {
+        display: none;
+        margin-top: 12px;
+        font-size: 13px;
+        color: #dc2626;
+      }
+      .error.show {
+        display: block;
+      }
+
+      /* Alert lemarikita - sukses (hijau) & gagal (merah)
+   Tidak butuh Bootstrap. Font mengikuti halaman (Inter). */
+
+      .lk-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding: 14px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+        border: 1px solid;
+        border-radius: 12px;
+        animation: lk-alert-in 0.2s ease-out;
+      }
+
+      .lk-alert .lk-alert-icon {
+        flex: none;
+        margin-top: 1px;
+        display: flex;
+      }
+
+      .lk-alert .lk-alert-text {
+        flex: 1;
+      }
+
+      .lk-alert .lk-alert-close {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        margin: -2px -4px 0 0;
+        display: grid;
+        place-items: center;
+        color: inherit;
+        background: none;
+        border: 0;
+        border-radius: 6px;
+        opacity: 0.6;
+        cursor: pointer;
+        transition: opacity 0.15s, background 0.15s;
+      }
+      .lk-alert .lk-alert-close:hover {
+        opacity: 1;
+        background: rgba(0, 0, 0, 0.06);
+      }
+      .lk-alert .lk-alert-close:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 1px;
+        opacity: 1;
+      }
+
+      /* Sukses */
+      .lk-alert-success {
+        color: #166534;
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+      }
+      .lk-alert-success .lk-alert-icon {
+        color: #16a34a;
+      }
+
+      /* Gagal */
+      .lk-alert-error {
+        color: #991b1b;
+        background: #fef2f2;
+        border-color: #fecaca;
+      }
+      .lk-alert-error .lk-alert-icon {
+        color: #dc2626;
+      }
+
+      @keyframes lk-alert-in {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lk-alert {
+          animation: none;
+        }
+      }
+
+      /* ---------- Responsif ---------- */
+      @media (max-width: 900px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+        .brand-panel {
+          padding: 28px 24px 32px;
+          gap: 28px;
+        }
+        .hero h1 {
+          font-size: 30px;
+        }
+        .benefits {
+          display: none;
+        }
+        .brand-footer {
+          display: none;
+        }
+        .form-panel {
+          padding: 36px 20px 48px;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 520px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <!-- Panel kiri -->
+      <section class="brand-panel" aria-label="Tentang lemarikita">
+        <span class="circle c1"></span>
+        <span class="circle c2"></span>
+        <span class="circle c3"></span>
+
+        <a class="logo" href="/">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7a2 2 0 1 0-2-2" />
+              <path d="M12 7v3" />
+              <path d="M12 10 3.6 16.2A1.5 1.5 0 0 0 4.5 19h15a1.5 1.5 0 0 0 .9-2.8z" />
+            </svg>
+          </span>
+          lemarikita
+        </a>
+
+        <div class="hero">
+          <h1>Mulai kebaikanmu hari ini</h1>
+
+          <ul class="benefits">
+            <li>
+              <span class="benefit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                  <path d="M15 18H9" />
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14" />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
+              </span>
+              <div>
+                <h3>Donasi tanpa ribet</h3>
+                <p>Antar ke Drop Point atau minta kurir menjemput pakaianmu.</p>
+              </div>
+            </li>
+            <li>
+              <span class="benefit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+              </span>
+              <div>
+                <h3>Pantau penyalurannya</h3>
+                <p>Lihat status dan bukti penyaluran donasimu dengan jelas.</p>
+              </div>
+            </li>
+            <li>
+              <span class="benefit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="8" width="18" height="4" rx="1" />
+                  <path d="M12 8v13" />
+                  <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                  <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+                </svg>
+              </span>
+              <div>
+                <h3>Poin dan reward</h3>
+                <p>Kumpulkan XP, naik level, lalu tukar dengan voucher.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="brand-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+          Environmental Sustainability &amp; Innovation
+        </div>
+      </section>
+
+      <!-- Panel kanan -->
+      <section class="form-panel">
+        <div class="form-wrap">
+          <h2>Buat akun</h2>
+          <p class="subtitle">Cukup beberapa data, lalu kamu bisa langsung berdonasi.</p>
+
+          <!-- Gagal -->
+          <div th:if="${gagal}" class="lk-alert lk-alert-error" role="alert">
+            <span class="lk-alert-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m15 9-6 6M9 9l6 6" />
+              </svg>
+            </span>
+            <span class="lk-alert-text" th:text="${gagal}"></span>
+            <button type="button" class="lk-alert-close" aria-label="Tutup" onclick="this.parentElement.remove()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            </button>
+          </div>
+
+          <form id="register-form" th:action="@{/buat/akun}" method="post" novalidate>
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="nama">Nama</label>
+                <div class="input">
+                  <span class="icon-left" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </span>
+                  <input id="nama" name="nama" type="text" placeholder="Nama sesuai identitas" autocomplete="name" required />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="username">Username</label>
+                <div class="input">
+                  <span class="icon-left" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </span>
+                  <input id="username" name="profil.username" type="text" placeholder="nama kamu" autocomplete="username" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="email">Email</label>
+              <div class="input">
+                <span class="icon-left" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <input id="email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="NoTelepon">No Telepon</label>
+              <div class="input">
+                <span class="icon-left" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92z"
+                    />
+                  </svg>
+                </span>
+                <input id="NoTelepon" name="noTelp" type="tel" placeholder="087345673842" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="password">Password</label>
+                <div class="input has-toggle">
+                  <span class="icon-left" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="11" x="3" y="11" rx="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <input id="password" name="password" type="password" placeholder="Minimal 8 karakter" minlength="8" autocomplete="new-password" required />
+                  <button type="button" class="toggle-pass" aria-label="Tampilkan password" data-target="password">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="confirm">Konfirmasi Password</label>
+                <div class="input has-toggle">
+                  <span class="icon-left" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="11" x="3" y="11" rx="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <input id="confirm" name="confirmPassword" type="password" placeholder="Ulangi password" autocomplete="new-password" required />
+                  <button type="button" class="toggle-pass" aria-label="Tampilkan konfirmasi password" data-target="confirm">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <label class="check">
+              <input id="terms" type="checkbox" name="terms" checked />
+              <span>Saya menyetujui <a class="link" href="">Syarat &amp; Ketentuan</a></span>
+            </label>
+
+            <p class="error" id="form-error" role="alert"></p>
+
+            <button type="submit" class="btn-primary">Submit</button>
+          </form>
+
+          <p class="switch">Sudah punya akun? <a class="link" href="/login">Masuk</a></p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Tampilkan / sembunyikan password
+      document.querySelectorAll(".toggle-pass").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var input = document.getElementById(btn.dataset.target);
+          var show = input.type === "password";
+          input.type = show ? "text" : "password";
+          btn.setAttribute("aria-label", (show ? "Sembunyikan " : "Tampilkan ") + (btn.dataset.target === "confirm" ? "konfirmasi password" : "password"));
+        });
+      });
+
+      // Validasi sederhana di sisi klien
+      document.getElementById("register-form").addEventListener("submit", function (e) {
+        var err = document.getElementById("form-error");
+        var msg = "";
+        var pass = document.getElementById("password").value;
+        var confirm = document.getElementById("confirm").value;
+
+        if (!this.checkValidity()) {
+          msg = pass && pass.length < 8 ? "Password minimal 8 karakter." : "Lengkapi semua data dengan benar.";
+        } else if (pass !== confirm) {
+          msg = "Konfirmasi password belum sama dengan password.";
+        } else if (!document.getElementById("terms").checked) {
+          msg = "Centang Syarat & Ketentuan untuk melanjutkan.";
+        }
+
+        if (msg) {
+          e.preventDefault();
+          err.textContent = msg;
+          err.classList.add("show");
+        } else {
+          err.classList.remove("show");
+        }
+      });
+    </script>
+  </body>
+</html>

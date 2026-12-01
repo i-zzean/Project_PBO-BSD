@@ -1,7 +1,7 @@
-package com.lemarikita.app.repository;
+package com.example.lemarikita.repository;
 
-import com.lemarikita.app.model.HasilVerifikasi;
-import com.lemarikita.app.model.VerifikasiPengemasan;
+import com.example.lemarikita.model.HasilVerifikasi;
+import com.example.lemarikita.model.VerifikasiPengemasan;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

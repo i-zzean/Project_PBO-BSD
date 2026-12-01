@@ -1,4 +1,4 @@
-package com.lemarikita.app.model;
+package com.example.lemarikita.model;
 
 import jakarta.persistence.*;
 import java.util.ArrayList;
@@ -30,7 +30,7 @@ public class User {
     private PeranUser peran = PeranUser.DONATUR;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Profil profil;
+    private Profil profil = new Profil();
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<Donasi> daftarDonasi = new ArrayList<>();

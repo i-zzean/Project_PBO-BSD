@@ -1,4 +1,4 @@
-package com.lemarikita.app.model;
+package com.example.lemarikita.model;
 
 public enum StatusDonasi {
     MENUNGGU_PENJEMPUTAN,

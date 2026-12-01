@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manajemen Reward - LemariKita</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f7f9fc;
+        color: #172033;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        min-height: 95px;
+        background: white;
+        border-bottom: 1px solid #e5eaf0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5.3%;
+      }
+
+      .brand {
+        color: #2864df;
+        font-size: 25px;
+        font-weight: bold;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .nav-right a {
+        text-decoration: none;
+        color: #172033;
+        font-weight: 500;
+        padding: 14px 23px;
+        border-radius: 30px;
+      }
+
+      .nav-right a.active {
+        color: #2864df;
+        background: #e5efff;
+      }
+
+      .logout-btn {
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .logout-btn:hover {
+        background: #dc2626;
+      }
+
+      /* MAIN */
+      .container {
+        width: 89.5%;
+        max-width: 1500px;
+        margin: 35px auto;
+      }
+
+      .page-title {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+
+      .page-subtitle {
+        color: #718096;
+        margin-bottom: 30px;
+      }
+
+      /* CARD */
+      .card {
+        background: white;
+        border: 1px solid #e4eaf0;
+        border-radius: 20px;
+        padding: 28px;
+        margin-bottom: 28px;
+      }
+
+      .card h2 {
+        font-size: 21px;
+        margin-bottom: 24px;
+        color: #172033;
+      }
+
+      /* FORM */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1.5fr;
+        gap: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 9px;
+        font-size: 14px;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #dce3ed;
+        border-radius: 10px;
+        outline: none;
+        font-size: 14px;
+        background: white;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        border-color: #2864df;
+      }
+
+      .btn-primary {
+        margin-top: 22px;
+        background: #2864df;
+        color: white;
+        border: none;
+        padding: 14px 23px;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: #1e50bd;
+      }
+
+      /* TABLE */
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+      }
+
+      thead {
+        background: #f0f4f9;
+      }
+
+      th {
+        text-align: left;
+        padding: 20px;
+        color: #64748b;
+        font-weight: 600;
+      }
+
+      td {
+        padding: 20px;
+        border-top: 1px solid #e9edf2;
+        vertical-align: middle;
+        font-size: 14px;
+      }
+
+      .user-info strong {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .user-info small {
+        color: #718096;
+      }
+
+      /* EDIT FORM */
+      .edit-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 260px;
+      }
+
+      .edit-form input {
+        width: 75px;
+        padding: 11px;
+        border: 1px solid #dce3ed;
+        border-radius: 8px;
+      }
+
+      .edit-form select {
+        width: 125px;
+        padding: 11px;
+        border: 1px solid #dce3ed;
+        border-radius: 8px;
+      }
+
+      .btn-edit {
+        background: #dfebff;
+        color: #2864df;
+        border: none;
+        padding: 12px 17px;
+        border-radius: 9px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .btn-edit:hover {
+        background: #cbdfff;
+      }
+
+      .btn-delete {
+        background: #ffe7e7;
+        color: #c93636;
+        border: none;
+        padding: 12px 17px;
+        border-radius: 9px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .btn-delete:hover {
+        background: #ffd5d5;
+      }
+
+      /* ALERT */
+      .alert {
+        padding: 15px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      .success {
+        background: #e1f7eb;
+        color: #16834a;
+      }
+
+      .error {
+        background: #ffe7e7;
+        color: #c93636;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 40px;
+        color: #718096;
+      }
+
+      @media (max-width: 900px) {
+        .navbar {
+          padding: 20px;
+          flex-wrap: wrap;
+          gap: 15px;
+        }
+
+        .nav-right {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .container {
+          width: 92%;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="brand">♧ lemarikita</div>
+
+      <nav class="nav-right">
+        <a th:href="@{/verifikasi-donasi}">Verifikasi</a>
+
+        <a th:href="@{/admin/reward}" class="active">Reward</a>
+
+        <a th:href="@{/admin/voucher}">Voucher</a>
+
+        <form th:action="@{/logout}" method="post">
+          <button type="submit" class="logout-btn">Keluar</button>
+        </form>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title">Manajemen Reward</h1>
+      <p class="page-subtitle">Kelola pemberian poin reward kepada pengguna LemariKita.</p>
+
+      <!-- NOTIFIKASI -->
+      <div th:if="${sukses}" class="alert success" th:text="${sukses}"></div>
+
+      <div th:if="${gagal}" class="alert error" th:text="${gagal}"></div>
+
+      <!-- TAMBAH REWARD -->
+      <section class="card">
+        <h2>Tambah Reward</h2>
+
+        <form th:action="@{/admin/reward/tambah}" method="post">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Pilih Pengguna</label>
+
+              <select name="idUser" required>
+                <option value="">Pilih pengguna</option>
+
+                <option
+                  th:each="user : ${daftarUser}"
+                  th:value="${user.idUser}"
+                  th:text="${user.nama +
+                    (user.profil != null
+                      ? ' - ' + user.profil.username
+                      : '')}"
+                ></option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Jumlah Poin</label>
+
+              <input type="number" name="poin" min="1" required placeholder="Contoh: 100" />
+            </div>
+
+            <div class="form-group">
+              <label>Jenis Reward</label>
+
+              <select name="jenisReward" required>
+                <option value="">Pilih jenis reward</option>
+
+                <option th:each="jenis : ${daftarJenisReward}" th:value="${jenis}" th:text="${jenis}"></option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">+ Berikan Reward</button>
+        </form>
+      </section>
+
+      <!-- DAFTAR REWARD -->
+      <section class="card">
+        <h2>Daftar Reward Pengguna</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Pengguna</th>
+                <th>Tanggal</th>
+                <th>Poin</th>
+                <th>Jenis Reward</th>
+                <th>Edit Reward</th>
+                <th>Hapus</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr th:each="reward, iter : ${daftarReward}">
+                <td th:text="${iter.count}"></td>
+
+                <td class="user-info">
+                  <strong
+                    th:text="${reward.user != null
+                      ? reward.user.nama
+                      : 'Pengguna tidak tersedia'}"
+                  >
+                  </strong>
+
+                  <small
+                    th:text="${reward.user != null
+                      and reward.user.profil != null
+                      ? reward.user.profil.username
+                      : 'Profil tidak tersedia'}"
+                  >
+                  </small>
+                </td>
+
+                <td
+                  th:text="${#temporals.format(
+                    reward.tanggal, 'dd-MM-yyyy HH:mm')}"
+                ></td>
+
+                <td th:text="${reward.poin} + ' poin'"></td>
+
+                <td th:text="${reward.jenisReward}"></td>
+
+                <!-- EDIT REWARD -->
+                <td>
+                  <form th:action="@{/admin/reward/update}" method="post" class="edit-form">
+                    <input type="hidden" name="idReward" th:value="${reward.idReward}" />
+
+                    <input type="number" name="poin" min="1" th:value="${reward.poin}" required />
+
+                    <select name="jenisReward" required>
+                      <option th:each="jenis : ${daftarJenisReward}" th:value="${jenis}" th:text="${jenis}" th:selected="${jenis == reward.jenisReward}"></option>
+                    </select>
+
+                    <button type="submit" class="btn-edit">Simpan</button>
+                  </form>
+                </td>
+
+                <!-- HAPUS REWARD -->
+                <td>
+                  <form th:action="@{/admin/reward/hapus}" method="post" onsubmit="return confirm('Yakin ingin menghapus reward ini?')">
+                    <input type="hidden" name="idReward" th:value="${reward.idReward}" />
+
+                    <button type="submit" class="btn-delete">Hapus</button>
+                  </form>
+                </td>
+              </tr>
+
+              <tr th:if="${#lists.isEmpty(daftarReward)}">
+                <td colspan="7" class="empty">Belum ada reward yang diberikan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

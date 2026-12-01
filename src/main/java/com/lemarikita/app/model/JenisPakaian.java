@@ -1,4 +1,4 @@
-package com.lemarikita.app.model;
+package com.example.lemarikita.model;
 
 public enum JenisPakaian {
     KAOS(200, 10),

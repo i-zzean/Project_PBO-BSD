@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Donasikan Pakaian | lemarikita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue-50: #eff6ff;
+        --blue-100: #dbeafe;
+        --blue-500: #3b82f6;
+        --blue-600: #2563eb;
+        --blue-700: #1d4ed8;
+        --amber-50: #fff4dc;
+        --amber-700: #b45309;
+        --ink: #0f172a;
+        --label: #1e293b;
+        --muted: #64748b;
+        --placeholder: #6b7280;
+        --border: #e5e7eb;
+        --bg: #f8fafc;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      svg {
+        display: block;
+      }
+      button {
+        font: inherit;
+      }
+      .container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      /* ---------- Navbar ---------- */
+      .navbar {
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+      }
+      .navbar .container {
+        height: 94px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--blue-600);
+      }
+      .logo-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--blue-600);
+        color: var(--white);
+        display: grid;
+        place-items: center;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        list-style: none;
+      }
+      .nav-links a {
+        display: block;
+        padding: 10px 18px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 999px;
+        transition: background 0.15s, color 0.15s;
+      }
+      .nav-links a:hover {
+        background: var(--blue-50);
+      }
+      .nav-links a.active {
+        background: var(--blue-100);
+        color: var(--blue-600);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .icon-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .icon-btn:hover {
+        background: var(--bg);
+      }
+      .icon-btn .dot {
+        position: absolute;
+        top: 10px;
+        right: 11px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ef4444;
+        border: 1.5px solid var(--white);
+      }
+      .avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+      }
+
+      /* ---------- Header halaman ---------- */
+      main {
+        padding: 32px 0 64px;
+      }
+      .page-head h1 {
+        font-size: 34px;
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .page-head p {
+        margin-top: 6px;
+        font-size: 17px;
+        color: var(--muted);
+      }
+      .layout {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 420px;
+        gap: 28px;
+        align-items: start;
+      }
+      .steps {
+        display: grid;
+        gap: 24px;
+      }
+
+      /* ---------- Kartu langkah ---------- */
+      .card {
+        padding: 28px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+      }
+      .card-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .step-no {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        margin-top: 2px;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+        border-radius: 50%;
+      }
+      .card-head h2 {
+        font-size: 22px;
+        line-height: 1.3;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .card-head p {
+        margin-top: 2px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .group {
+        margin-top: 24px;
+      }
+      .group > .label,
+      label.label {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--label);
+      }
+      .group.compact {
+        margin-top: 20px;
+      }
+      .opsional {
+        font-weight: 400;
+        color: var(--muted);
+      }
+
+      /* ---------- Chip pilihan ---------- */
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .chip {
+        position: relative;
+        cursor: pointer;
+      }
+      .chip input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        cursor: pointer;
+      }
+      .chip span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 18px;
+        font-size: 14px;
+        font-weight: 600;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        transition: border-color 0.15s, background 0.15s, color 0.15s;
+      }
+      .chip:hover span {
+        border-color: #cbd5e1;
+      }
+      .chip .ic-check {
+        display: none;
+      }
+      .chip input:checked + span {
+        color: var(--blue-600);
+        background: var(--blue-50);
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 1px var(--blue-600) inset;
+      }
+      .chip input:checked + span .ic-check {
+        display: block;
+      }
+      .chip input:checked + span .ic-type {
+        display: none;
+      }
+      .chip input:focus-visible + span {
+        outline: 3px solid rgba(37, 99, 235, 0.35);
+        outline-offset: 2px;
+      }
+
+      /* ---------- Stepper jumlah ---------- */
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .stepper button {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        border-radius: 12px;
+        transition: background 0.15s;
+      }
+      .stepper .minus {
+        color: var(--ink);
+        background: var(--white);
+        border: 1px solid var(--border);
+      }
+      .stepper .minus:hover {
+        background: var(--bg);
+      }
+      .stepper .plus {
+        color: var(--white);
+        background: var(--blue-600);
+        border: 0;
+      }
+      .stepper .plus:hover {
+        background: var(--blue-700);
+      }
+      .stepper button:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.35);
+        outline-offset: 2px;
+      }
+      .stepper output {
+        min-width: 20px;
+        text-align: center;
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      /* ---------- Metode penyerahan ---------- */
+      .methods {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .method {
+        position: relative;
+        cursor: pointer;
+      }
+      .method input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        cursor: pointer;
+      }
+      .method .box {
+        height: 100%;
+        min-height: 138px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .method:hover .box {
+        border-color: #cbd5e1;
+      }
+      .method .m-icon {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        color: var(--blue-600);
+        background: var(--blue-50);
+        border-radius: 12px;
+        transition: background 0.15s, color 0.15s;
+      }
+      .method .m-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .method .m-text strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .method .m-text small {
+        display: block;
+        margin-top: 2px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .method .radio {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        color: var(--white);
+        border: 1.5px solid #d1d5db;
+        border-radius: 50%;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .method .radio svg {
+        display: none;
+      }
+      .method input:checked ~ .box {
+        background: var(--blue-50);
+        border: 2px solid var(--blue-600);
+        padding: 19px;
+      }
+      .method input:checked ~ .box .m-icon {
+        color: var(--white);
+        background: var(--blue-600);
+      }
+      .method input:checked ~ .box .radio {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+      }
+      .method input:checked ~ .box .radio svg {
+        display: block;
+      }
+      .method input:focus-visible ~ .box {
+        outline: 3px solid rgba(37, 99, 235, 0.35);
+        outline-offset: 2px;
+      }
+
+      /* ---------- Input form ---------- */
+      .address[hidden] {
+        display: none;
+      }
+      .field-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .field-wrap .icon-left {
+        position: absolute;
+        left: 16px;
+        display: flex;
+        color: var(--placeholder);
+        pointer-events: none;
+      }
+      .field-wrap .icon-right {
+        position: absolute;
+        right: 16px;
+        display: flex;
+        color: var(--muted);
+        pointer-events: none;
+      }
+      .field-wrap input,
+      .field-wrap select {
+        width: 100%;
+        height: 52px;
+        padding: 0 16px;
+        font: inherit;
+        font-size: 15px;
+        color: var(--ink);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .field-wrap.has-icon input,
+      .field-wrap.has-icon select {
+        padding-left: 48px;
+      }
+      .field-wrap select {
+        appearance: none;
+        padding-right: 44px;
+        cursor: pointer;
+      }
+      .field-wrap select:invalid {
+        color: var(--placeholder);
+      }
+      .field-wrap input::placeholder {
+        color: var(--placeholder);
+      }
+      .field-wrap input:focus,
+      .field-wrap select:focus {
+        outline: none;
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+      }
+      .row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      /* ---------- Ringkasan ---------- */
+      .side {
+        position: sticky;
+        top: 24px;
+        display: grid;
+        gap: 20px;
+      }
+      .summary {
+        padding: 28px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      }
+      .summary h2 {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .summary dl {
+        margin-top: 18px;
+      }
+      .summary .line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        font-size: 15px;
+      }
+      .summary dt {
+        color: var(--muted);
+      }
+      .summary dd {
+        font-weight: 600;
+        text-align: right;
+      }
+      .summary hr {
+        margin: 10px 0 18px;
+        border: 0;
+        border-top: 1px solid var(--border);
+      }
+      .reward {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        background: var(--amber-50);
+        border-radius: 12px;
+      }
+      .reward .ico {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        color: var(--amber-700);
+        background: var(--white);
+        border-radius: 10px;
+      }
+      .reward small {
+        display: block;
+        font-size: 12px;
+        color: var(--amber-700);
+      }
+      .reward strong {
+        display: block;
+        margin-top: 1px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .btn-submit {
+        margin-top: 16px;
+        width: 100%;
+        height: 48px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--white);
+        background: var(--blue-600);
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn-submit:hover {
+        background: var(--blue-700);
+      }
+      .btn-submit:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.4);
+        outline-offset: 2px;
+      }
+      .trust {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 20px;
+        background: var(--blue-50);
+        border: 1px solid var(--blue-100);
+        border-radius: 16px;
+      }
+      .trust .tick {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        color: var(--white);
+        background: var(--blue-600);
+        border-radius: 50%;
+      }
+      .trust strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .trust p {
+        margin-top: 4px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .logout-btn {
+        margin-left: 8px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        border: 0;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .logout-btn:hover {
+        background: #dc2626;
+      }
+      .logout-btn:active {
+        transform: scale(0.96);
+      }
+      .logout-btn:focus-visible {
+        outline: 3px solid #fca5a5;
+        outline-offset: 2px;
+      }
+
+      .lk-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding: 14px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+        border: 1px solid;
+        border-radius: 12px;
+        animation: lk-alert-in 0.2s ease-out;
+      }
+
+      .lk-alert .lk-alert-icon {
+        flex: none;
+        margin-top: 1px;
+        display: flex;
+      }
+
+      .lk-alert .lk-alert-text {
+        flex: 1;
+      }
+
+      .lk-alert .lk-alert-close {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        margin: -2px -4px 0 0;
+        display: grid;
+        place-items: center;
+        color: inherit;
+        background: none;
+        border: 0;
+        border-radius: 6px;
+        opacity: 0.6;
+        cursor: pointer;
+        transition: opacity 0.15s, background 0.15s;
+      }
+      .lk-alert .lk-alert-close:hover {
+        opacity: 1;
+        background: rgba(0, 0, 0, 0.06);
+      }
+      .lk-alert .lk-alert-close:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 1px;
+        opacity: 1;
+      }
+
+      /* Sukses */
+      .lk-alert-success {
+        color: #166534;
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+      }
+      .lk-alert-success .lk-alert-icon {
+        color: #16a34a;
+      }
+
+      /* Gagal */
+      .lk-alert-error {
+        color: #991b1b;
+        background: #fef2f2;
+        border-color: #fecaca;
+      }
+      .lk-alert-error .lk-alert-icon {
+        color: #dc2626;
+      }
+
+      /* ---------- Verifikasi pengemasan ---------- */
+      /* Area upload: gaya sama dengan tombol "Tambah Pakaian" */
+      .upload {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 170px;
+        padding: 24px;
+        text-align: center;
+        background: var(--blue-50);
+        border: 1.5px dashed var(--blue-600);
+        border-radius: 14px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .upload:hover,
+      .upload.dragover {
+        background: var(--blue-100);
+      }
+      .upload:focus-within {
+        outline: 3px solid rgba(37, 99, 235, 0.35);
+        outline-offset: 2px;
+      }
+      .upload input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      /* Ikon: gaya sama dengan .m-icon pada kartu metode (versi terpilih) */
+      .upload-ico {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 4px;
+        display: grid;
+        place-items: center;
+        color: var(--white);
+        background: var(--blue-600);
+        border-radius: 12px;
+      }
+      .upload strong {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--blue-600);
+      }
+      .upload small {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .upload[hidden] {
+        display: none;
+      }
+
+      /* Pratinjau foto: kartu putih berborder seperti .method .box */
+      .upload-preview {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+      .upload-preview[hidden] {
+        display: none;
+      }
+      .upload-preview img {
+        flex: none;
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        background: var(--bg);
+        border-radius: 12px;
+      }
+      .upload-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .upload-info strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .upload-info small {
+        display: block;
+        margin-top: 2px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .field-error {
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #dc2626;
+      }
+      .field-error[hidden] {
+        display: none;
+      }
+
+      /* Catatan: sama dengan .field-wrap input */
+      .textarea {
+        width: 100%;
+        padding: 14px 16px;
+        font: inherit;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--ink);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        resize: vertical;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .textarea::placeholder {
+        color: var(--placeholder);
+      }
+      .textarea:focus {
+        outline: none;
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+      }
+
+      /* Centang verifikasi: sama dengan kartu metode & chip terpilih */
+      .check {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 20px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .check:hover {
+        border-color: #cbd5e1;
+      }
+      .check input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+      .check-box {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        margin-top: 1px;
+        display: grid;
+        place-items: center;
+        color: var(--white);
+        border: 1.5px solid #d1d5db;
+        border-radius: 7px;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .check-box svg {
+        display: none;
+      }
+      .check-text strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .check-text small {
+        display: block;
+        margin-top: 2px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .check:has(input:checked) {
+        background: var(--blue-50);
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 1px var(--blue-600) inset;
+      }
+      .check input:checked ~ .check-box {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+      }
+      .check input:checked ~ .check-box svg {
+        display: block;
+      }
+      .check input:focus-visible ~ .check-box {
+        outline: 3px solid rgba(37, 99, 235, 0.35);
+        outline-offset: 2px;
+      }
+
+      @keyframes lk-alert-in {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lk-alert {
+          animation: none;
+        }
+      }
+
+      /* ---------- Responsif ---------- */
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          position: static;
+        }
+      }
+      @media (max-width: 960px) {
+        .container {
+          padding: 0 20px;
+        }
+        .navbar .container {
+          height: auto;
+          padding-top: 16px;
+          padding-bottom: 12px;
+          flex-wrap: wrap;
+        }
+        .nav-right {
+          display: contents;
+        }
+        .nav-actions {
+          order: 2;
+        }
+        .nav-links {
+          order: 3;
+          width: 100%;
+          overflow-x: auto;
+          padding-bottom: 4px;
+        }
+        .nav-links a {
+          white-space: nowrap;
+          padding: 8px 14px;
+        }
+      }
+      @media (max-width: 640px) {
+        .card,
+        .summary {
+          padding: 20px;
+        }
+        .methods,
+        .row-2 {
+          grid-template-columns: 1fr;
+        }
+        .page-head h1 {
+          font-size: 28px;
+        }
+      }
+
+      /* ---------- Blok pakaian (detail_donasi) ---------- */
+      .item-block + .item-block {
+        margin-top: 28px;
+        padding-top: 4px;
+        border-top: 1px solid var(--border);
+      }
+      .item-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 20px;
+      }
+      .item-head[hidden] {
+        display: none;
+      }
+      .item-title {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .link-danger {
+        padding: 0;
+        color: #dc2626;
+        font-size: 14px;
+        font-weight: 600;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      .link-danger:hover {
+        text-decoration: underline;
+      }
+      .add-more {
+        margin-top: 24px;
+        width: 100%;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--blue-600);
+        background: var(--blue-50);
+        border: 1.5px dashed var(--blue-600);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .add-more:hover {
+        background: var(--blue-100);
+      }
+
+      /* ---------- Sub-judul & baris alamat ---------- */
+      .sub-title {
+        margin-top: 28px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--label);
+      }
+      .field-row {
+        margin-top: 14px;
+      }
+      .row-addr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 180px;
+        gap: 16px;
+        margin-top: 14px;
+      }
+      @media (max-width: 640px) {
+        .row-addr {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container">
+        <a class="logo" href="/beranda">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7a2 2 0 1 0-2-2" />
+              <path d="M12 7v3" />
+              <path d="M12 10 3.6 16.2A1.5 1.5 0 0 0 4.5 19h15a1.5 1.5 0 0 0 .9-2.8z" />
+            </svg>
+          </span>
+          lemarikita
+        </a>
+        <div class="nav-right">
+          <nav aria-label="Navigasi utama">
+            <ul class="nav-links">
+              <li><a href="/beranda">Beranda</a></li>
+              <li><a class="active" href="/donasi" aria-current="page">Donasi</a></li>
+              <li><a href="/toko">Toko</a></li>
+              <li><a href="/leaderboard">Leaderboard</a></li>
+              <li><a href="/riwayat">Riwayat</a></li>
+            </ul>
+          </nav>
+          <div class="nav-actions">
+            <!-- <a href="/notifikasi" class="icon-btn" aria-label="Notifikasi">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+              <span class="dot"></span>
+            </a> -->
+            <a class="avatar" href="/profil" aria-label="Profil saya">IA</a>
+            <form th:action="@{/logout}" method="post" style="display: inline">
+              <button type="submit" class="logout-btn">Keluar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="page-head">
+          <h1>Donasikan Pakaian</h1>
+          <p>Isi detail pakaianmu, lalu pilih cara penyerahannya.</p>
+        </div>
+
+        <!-- Sukses -->
+        <div th:if="${sukses}" class="lk-alert lk-alert-success" role="status">
+          <span class="lk-alert-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <span class="lk-alert-text" th:text="${sukses}"></span>
+          <button type="button" class="lk-alert-close" aria-label="Tutup" onclick="this.parentElement.remove()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <!-- Gagal -->
+        <div th:if="${gagal}" class="lk-alert lk-alert-error" role="alert">
+          <span class="lk-alert-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m15 9-6 6M9 9l6 6" />
+            </svg>
+          </span>
+          <span class="lk-alert-text" th:text="${gagal}"></span>
+          <button type="button" class="lk-alert-close" aria-label="Tutup" onclick="this.parentElement.remove()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+
+        <form id="donasi-form" class="layout" th:action="@{/donasi/simpan}" method="post" enctype="multipart/form-data">
+          <!-- Kolom kiri -->
+          <div class="steps">
+            <!-- 1. Detail pakaian -> entitas detail_donasi (satu donasi bisa banyak detail) -->
+            <section class="card" aria-labelledby="s1">
+              <div class="card-head">
+                <span class="step-no">1</span>
+                <div>
+                  <h2 id="s1">Detail Pakaian</h2>
+                  <p>Pilih tipe, jumlah, dan kondisi pakaian</p>
+                </div>
+              </div>
+
+              <div id="daftarPakaian">
+                <div class="item-block" data-item>
+                  <div class="item-head" hidden>
+                    <strong class="item-title">Pakaian 2</strong>
+                    <button type="button" class="link-danger" data-aksi="hapus">Hapus</button>
+                  </div>
+
+                  <div class="group">
+                    <span class="label">Tipe pakaian</span>
+                    <div class="chips" role="radiogroup" aria-label="Tipe pakaian">
+                      <label class="chip">
+                        <input type="radio" name="daftarDetail[0].jenisPakaian" value="KAOS" data-label="Kaos" data-berat="200" data-poin="10" checked />
+                        <span
+                          ><svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" /></svg
+                          ><svg class="ic-type" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" /></svg
+                          >Kaos</span
+                        >
+                      </label>
+                      <label class="chip">
+                        <input type="radio" name="daftarDetail[0].jenisPakaian" value="KEMEJA" data-label="Kemeja" data-berat="250" data-poin="15" />
+                        <span
+                          ><svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" /></svg
+                          ><svg class="ic-type" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 3 4 5l-2 5 3 1v10h14V11l3-1-2-5-5-2" />
+                            <path d="M12 6v15" />
+                            <path d="m9 3 3 3 3-3" /></svg
+                          >Kemeja</span
+                        >
+                      </label>
+                      <label class="chip">
+                        <input type="radio" name="daftarDetail[0].jenisPakaian" value="CELANA_JEANS" data-label="Celana Jeans" data-berat="600" data-poin="25" />
+                        <span
+                          ><svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" /></svg
+                          ><svg class="ic-type" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6.5 2h11l1.5 20h-5l-2-12-2 12H5z" />
+                            <path d="M6.5 2 8 8" /></svg
+                          >Celana Jeans</span
+                        >
+                      </label>
+                      <label class="chip">
+                        <input type="radio" name="daftarDetail[0].jenisPakaian" value="JAKET" data-label="Jaket" data-berat="800" data-poin="35" />
+                        <span
+                          ><svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" /></svg
+                          ><svg class="ic-type" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 3 4 5l-2 5 3 1v10h14V11l3-1-2-5-5-2" />
+                            <path d="M12 6v15" />
+                            <path d="m9 3 3 3 3-3" /></svg
+                          >Jaket</span
+                        >
+                      </label>
+                      <label class="chip">
+                        <input type="radio" name="daftarDetail[0].jenisPakaian" value="GAUN" data-label="Gaun" data-berat="400" data-poin="20" />
+                        <span
+                          ><svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" /></svg
+                          ><svg class="ic-type" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 3 4 5l-2 5 3 1v10h14V11l3-1-2-5-5-2" />
+                            <path d="M12 6v15" />
+                            <path d="m9 3 3 3 3-3" /></svg
+                          >Gaun</span
+                        >
+                      </label>
+                      <label class="chip">
+                        <input type="radio" name="daftarDetail[0].jenisPakaian" value="LAINNYA" data-label="Lainnya" data-berat="300" data-poin="10" />
+                        <span
+                          ><svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" /></svg
+                          ><svg class="ic-type" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 3 4 5l-2 5 3 1v10h14V11l3-1-2-5-5-2" />
+                            <path d="M12 6v15" />
+                            <path d="m9 3 3 3 3-3" /></svg
+                          >Lainnya</span
+                        >
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="group compact">
+                    <span class="label">Jumlah</span>
+                    <div class="stepper" role="group" aria-label="Jumlah">
+                      <button type="button" class="minus" data-aksi="kurang" aria-label="Kurangi jumlah">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14" /></svg>
+                      </button>
+                      <output class="qty-out" aria-live="polite">2</output>
+                      <input type="hidden" class="qty" name="daftarDetail[0].jumlah" value="2" />
+                      <button type="button" class="plus" data-aksi="tambah" aria-label="Tambah jumlah">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14" /></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="group compact">
+                    <span class="label">Kondisi pakaian</span>
+                    <div class="chips" role="radiogroup" aria-label="Kondisi pakaian">
+                      <label class="chip">
+                        <input type="radio" name="daftarDetail[0].kondisi" value="Baru" data-label="Baru" />
+                        <span
+                          ><svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" /></svg
+                          >Baru</span
+                        >
+                      </label>
+                      <label class="chip">
+                        <input type="radio" name="daftarDetail[0].kondisi" value="Sangat Baik" data-label="Sangat Baik" />
+                        <span
+                          ><svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" /></svg
+                          >Sangat Baik</span
+                        >
+                      </label>
+                      <label class="chip">
+                        <input type="radio" name="daftarDetail[0].kondisi" value="Layak Pakai" data-label="Layak Pakai" checked />
+                        <span
+                          ><svg class="ic-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" /></svg
+                          >Layak Pakai</span
+                        >
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="add-more" id="tambahPakaian">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14" /></svg>
+                Tambah Pakaian
+              </button>
+            </section>
+
+            <!-- 2. Informasi penjemputan -> entitas pengiriman (status, ongkir, order id, resi diisi backend/Biteship) -->
+            <section class="card" aria-labelledby="s2">
+              <div class="card-head">
+                <span class="step-no">2</span>
+                <div>
+                  <h2 id="s2">Informasi Penjemputan</h2>
+                  <p>Pilih cara penyerahan dan isi alamatmu</p>
+                </div>
+              </div>
+
+              <!-- collection_method: drop_off / pickup
+              <div class="methods" role="radiogroup" aria-label="Metode penyerahan">
+                <label class="method">
+                  <input type="radio" name="metodePenyerahan" value="drop_off" data-label="Diantar ke Drop Point" />
+                  <span class="box">
+                    <span class="m-icon" aria-hidden="true"
+                      ><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" /></svg
+                    ></span>
+                    <span class="m-text">
+                      <strong>Antar ke Drop Point</strong>
+                      <small>Antar sendiri ke titik terdekat</small>
+                    </span>
+                    <span class="radio" aria-hidden="true"
+                      ><svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg
+                    ></span>
+                  </span>
+                </label>
+
+                <label class="method">
+                  <input type="radio" name="metodePenyerahan" value="pickup" data-label="Dijemput Kurir" checked />
+                  <span class="box">
+                    <span class="m-icon" aria-hidden="true"
+                      ><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                        <path d="M15 18H9" />
+                        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14" />
+                        <circle cx="17" cy="18" r="2" />
+                        <circle cx="7" cy="18" r="2" /></svg
+                    ></span>
+                    <span class="m-text">
+                      <strong>Dijemput Kurir</strong>
+                      <small>Pakaian dijemput di alamatmu</small>
+                    </span>
+                    <span class="radio" aria-hidden="true"
+                      ><svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg
+                    ></span>
+                  </span>
+                </label>
+              </div> -->
+
+              <!-- origin_contact_name + origin_contact_phone -->
+              <h3 class="sub-title">Data Pengirim</h3>
+              <div class="row-2 field-row">
+                <div>
+                  <label class="label" for="namaPengirim">Nama Pengirim</label>
+                  <div class="field-wrap has-icon">
+                    <span class="icon-left" aria-hidden="true"
+                      ><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" /></svg
+                    ></span>
+                    <input id="namaPengirim" name="namaPengirim" type="text" placeholder="Contoh: Ihsan Hamizan" autocomplete="name" required />
+                  </div>
+                </div>
+                <div>
+                  <label class="label" for="teleponPengirim">Telepon Pengirim</label>
+                  <div class="field-wrap has-icon">
+                    <span class="icon-left" aria-hidden="true"
+                      ><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                        /></svg
+                    ></span>
+                    <input id="teleponPengirim" name="teleponPengirim" type="tel" inputmode="tel" placeholder="Contoh: 08122212121212" autocomplete="tel" pattern="(\+62|62|0)8[0-9]{7,12}" title="Contoh: 08122212121212" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hanya untuk penjemputan kurir -->
+              <div class="address" id="address" data-hanya-jemput>
+                <!-- origin_address + origin_postal_code (-> alamat_pengirim, kode_pos_pengirim) -->
+                <h3 class="sub-title">Lokasi Penjemputan</h3>
+                <div class="row-addr">
+                  <div>
+                    <label class="label" for="alamatPengirim">Alamat Asal</label>
+                    <div class="field-wrap">
+                      <input id="alamatPengirim" name="pengiriman.alamatPengirim" type="text" placeholder="Contoh: Jalan Padjajaran No. 20..." autocomplete="street-address" minlength="10" data-wajib required />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="label" for="kodePosPengirim">Kode Pos Asal</label>
+                    <div class="field-wrap">
+                      <input
+                        id="kodePosPengirim"
+                        name="pengiriman.kodePosPengirim"
+                        class="kodepos"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="Contoh: 12430"
+                        maxlength="5"
+                        pattern="[0-9]{5}"
+                        title="Kode pos terdiri dari 5 angka"
+                        autocomplete="postal-code"
+                        data-wajib
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- destination_contact_name + destination_contact_phone -->
+                <h3 class="sub-title">Data Penerima</h3>
+                <div class="row-2 field-row">
+                  <div>
+                    <label class="label" for="namaPenerima">Nama Penerima</label>
+                    <div class="field-wrap has-icon">
+                      <span class="icon-left" aria-hidden="true"
+                        ><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                          <circle cx="12" cy="7" r="4" /></svg
+                      ></span>
+                      <input id="namaPenerima" name="namaPenerima" type="text" placeholder="Contoh: Siti Rahma" data-wajib required />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="label" for="teleponPenerima">Telepon Penerima</label>
+                    <div class="field-wrap has-icon">
+                      <span class="icon-left" aria-hidden="true"
+                        ><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                          /></svg
+                      ></span>
+                      <input id="teleponPenerima" name="teleponPenerima" type="tel" inputmode="tel" placeholder="Contoh: 08122212121212" pattern="(\+62|62|0)8[0-9]{7,12}" title="Contoh: 08122212121212" data-wajib required />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- destination_address + destination_postal_code (-> alamat_penerima, kode_pos_penerima) -->
+                <h3 class="sub-title">Tujuan Pengiriman</h3>
+                <div class="row-addr">
+                  <div>
+                    <label class="label" for="alamatPenerima">Alamat Tujuan</label>
+                    <div class="field-wrap">
+                      <input id="alamatPenerima" name="pengiriman.alamatPenerima" type="text" placeholder="Contoh: Jalan Merdeka No. 5..." minlength="10" data-wajib required />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="label" for="kodePosPenerima">Kode Pos Tujuan</label>
+                    <div class="field-wrap">
+                      <input
+                        id="kodePosPenerima"
+                        name="pengiriman.kodePosPenerima"
+                        class="kodepos"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="Contoh: 40115"
+                        maxlength="5"
+                        pattern="[0-9]{5}"
+                        title="Kode pos terdiri dari 5 angka"
+                        data-wajib
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- courier_company (-> kode_kurir) + courier_type: opsi diisi Java dari Biteship Rates API -->
+                <h3 class="sub-title">Kurir</h3>
+                <div class="row-2 field-row">
+                  <div>
+                    <label class="label" for="kurir">Pilihan Kurir</label>
+                    <div class="field-wrap has-icon">
+                      <span class="icon-left" aria-hidden="true"
+                        ><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                          <path d="M15 18H9" />
+                          <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14" />
+                          <circle cx="17" cy="18" r="2" />
+                          <circle cx="7" cy="18" r="2" /></svg
+                      ></span>
+                      <select id="kurir" name="pengiriman.kodeKurir" data-wajib required>
+                        <option value="" selected disabled>Pilih kurir</option>
+                        <option value="jne">JNE</option>
+                      </select>
+                      <span class="icon-right" aria-hidden="true"
+                        ><svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg
+                      ></span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="label" for="layanan">Layanan</label>
+                    <div class="field-wrap">
+                      <select id="layanan" name="jenisLayanan" data-wajib required>
+                        <option value="" selected disabled>Pilih layanan</option>
+                        <option value="reg" data-kurir="jne">Reguler</option>
+                        <option value="yes" data-kurir="jne">YES</option>
+                      </select>
+                      <span class="icon-right" aria-hidden="true"
+                        ><svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg
+                      ></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- 3. Verifikasi pengemasan -->
+            <section class="card" aria-labelledby="s3">
+              <div class="card-head">
+                <span class="step-no">3</span>
+                <div>
+                  <h2 id="s3">Verifikasi Pengemasan</h2>
+                  <p>Unggah foto pakaian yang sudah dikemas sebelum diserahkan</p>
+                </div>
+              </div>
+
+              <div class="group">
+                <label class="label" for="fotoPengemasan">Foto pengemasan</label>
+
+                <label class="upload" id="uploadBox" for="fotoPengemasan">
+                  <span class="upload-ico" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <path d="m17 8-5-5-5 5" />
+                      <path d="M12 3v12" />
+                    </svg>
+                  </span>
+                  <strong>Klik untuk unggah foto</strong>
+                  <small>JPG, PNG, atau WEBP · maksimal 5 MB</small>
+                  <input id="fotoPengemasan" name="fotoPengemasan" type="file" accept="image/jpeg,image/png,image/webp" required />
+                </label>
+
+                <div class="upload-preview" id="uploadPreview" hidden>
+                  <img id="previewImg" alt="Pratinjau foto pengemasan" />
+                  <div class="upload-info">
+                    <strong id="previewNama">-</strong>
+                    <small id="previewUkuran">-</small>
+                  </div>
+                  <button type="button" class="link-danger" id="hapusFoto">Hapus</button>
+                </div>
+
+                <p class="field-error" id="fotoError" role="alert" hidden></p>
+              </div>
+
+              <div class="group compact">
+                <label class="label" for="catatanPengemasan">Catatan <span class="opsional">(opsional)</span></label>
+                <textarea id="catatanPengemasan" name="catatan" class="textarea" rows="3" maxlength="300" placeholder="Contoh: Dikemas dalam 2 kantong plastik, sudah dicuci bersih."></textarea>
+              </div>
+
+              <div class="group compact">
+                <label class="check">
+                  <input type="checkbox" name="checklistTerkonfirmasi" value="true" required />
+                  <span class="check-box" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                  </span>
+                  <span class="check-text">
+                    <strong>Saya memverifikasi bahwa pakaian sudah dikemas dengan benar</strong>
+                    <small>Pakaian bersih, layak pakai, dan sesuai dengan detail yang diisi di atas.</small>
+                  </span>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <!-- Kolom kanan -->
+          <aside class="side">
+            <section class="summary" aria-labelledby="sum-title">
+              <h2 id="sum-title">Ringkasan Donasi</h2>
+              <dl>
+                <div class="line">
+                  <dt>Tipe pakaian</dt>
+                  <dd id="sum-tipe">Kaos</dd>
+                </div>
+                <div class="line">
+                  <dt>Jumlah</dt>
+                  <dd id="sum-jumlah">2 pcs</dd>
+                </div>
+                <div class="line">
+                  <dt>Kondisi</dt>
+                  <dd id="sum-kondisi">Layak Pakai</dd>
+                </div>
+                <div class="line">
+                  <dt>Metode</dt>
+                  <dd id="sum-metode">Dijemput Kurir</dd>
+                </div>
+              </dl>
+              <hr />
+
+              <!-- donasi.total_berat_gram = jumlah semua subtotal_berat_gram; donasi.total_poin_estimasi -->
+              <input type="hidden" id="totalBerat" value="" />
+              <input type="hidden" id="totalPoin" value="" />
+              <button type="submit" class="btn-submit">Donasikan</button>
+            </section>
+
+            <div class="trust">
+              <span class="tick" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+              </span>
+              <div>
+                <strong>Penyaluran transparan</strong>
+                <p>Pakaianmu disalurkan lewat mitra tepercaya. Pantau status dan bukti penyaluran di halaman Riwayat.</p>
+              </div>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var form = document.getElementById("donasi-form");
+        var daftar = document.getElementById("daftarPakaian");
+        var $ = function (s, r) {
+          return (r || document).querySelector(s);
+        };
+        var $$ = function (s, r) {
+          return Array.prototype.slice.call((r || document).querySelectorAll(s));
+        };
+
+        // Perkiraan hadiah per pcs (sesuaikan dengan aturan poin di backend)
+        var MAX_QTY = 99;
+
+        function uniq(a) {
+          return a.filter(function (v, i) {
+            return a.indexOf(v) === i;
+          });
+        }
+        function pilihDi(blok, akhiran) {
+          return $('input[name$="' + akhiran + '"]:checked', blok);
+        }
+        function metode() {
+          return form.querySelector('input[name="metodePenyerahan"]:checked');
+        }
+
+        /* ---------- Perhitungan untuk ringkasan tampilan; backend tetap menghitung ulang ---------- */
+        // subtotal_berat_gram = jumlah x berat per pcs; total_berat_gram = jumlah semua subtotal
+        function hitung() {
+          var totalBerat = 0,
+            totalPoin = 0,
+            totalPcs = 0;
+          $$("[data-item]", daftar).forEach(function (blok) {
+            var tipe = pilihDi(blok, ".jenisPakaian");
+            var n = parseInt($(".qty", blok).value, 10) || 0;
+            var subtotal = (tipe ? Number(tipe.dataset.berat) : 0) * n;
+            totalBerat += subtotal;
+            totalPoin += (tipe ? Number(tipe.dataset.poin) : 0) * n;
+            totalPcs += n;
+          });
+          $("#totalBerat").value = totalBerat;
+          $("#totalPoin").value = totalPoin;
+          return { pcs: totalPcs, poin: totalPoin };
+        }
+
+        /* ---------- Verifikasi pengemasan: unggah & pratinjau foto ---------- */
+        var MAX_FOTO = 5 * 1024 * 1024; // 5 MB
+        var TIPE_FOTO = ["image/jpeg", "image/png", "image/webp"];
+        var fotoInput = $("#fotoPengemasan"),
+          uploadBox = $("#uploadBox"),
+          preview = $("#uploadPreview"),
+          previewImg = $("#previewImg"),
+          fotoError = $("#fotoError");
+
+        function formatUkuran(b) {
+          return b < 1024 * 1024 ? Math.round(b / 1024) + " KB" : (b / 1024 / 1024).toFixed(1) + " MB";
+        }
+        function resetFoto() {
+          if (previewImg.src) URL.revokeObjectURL(previewImg.src);
+          previewImg.removeAttribute("src");
+          fotoInput.value = "";
+          preview.hidden = true;
+          uploadBox.hidden = false;
+        }
+        function tampilkanError(pesan) {
+          fotoError.textContent = pesan;
+          fotoError.hidden = !pesan;
+        }
+
+        fotoInput.addEventListener("change", function () {
+          var f = fotoInput.files[0];
+          tampilkanError("");
+          if (!f) return resetFoto();
+          if (TIPE_FOTO.indexOf(f.type) === -1) {
+            resetFoto();
+            return tampilkanError("Format harus JPG, PNG, atau WEBP.");
+          }
+          if (f.size > MAX_FOTO) {
+            resetFoto();
+            return tampilkanError("Ukuran foto maksimal 5 MB.");
+          }
+          if (previewImg.src) URL.revokeObjectURL(previewImg.src);
+          previewImg.src = URL.createObjectURL(f);
+          $("#previewNama").textContent = f.name;
+          $("#previewUkuran").textContent = formatUkuran(f.size);
+          preview.hidden = false;
+          uploadBox.hidden = true;
+        });
+
+        $("#hapusFoto").addEventListener("click", function () {
+          resetFoto();
+          tampilkanError("");
+        });
+
+        // Drag & drop ke area upload
+        ["dragenter", "dragover"].forEach(function (ev) {
+          uploadBox.addEventListener(ev, function () {
+            uploadBox.classList.add("dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach(function (ev) {
+          uploadBox.addEventListener(ev, function () {
+            uploadBox.classList.remove("dragover");
+          });
+        });
+
+        // Indeks daftarDetail[n] dibuat berurutan agar terbaca sebagai List oleh Spring
+        function reindex() {
+          $$("[data-item]", daftar).forEach(function (blok, i) {
+            $$("[name]", blok).forEach(function (el) {
+              el.name = el.name.replace(/daftarDetail\[\d+\]/, "daftarDetail[" + i + "]");
+            });
+            $(".item-head", blok).hidden = i === 0;
+            $(".item-title", blok).textContent = "Pakaian " + (i + 1);
+          });
+        }
+
+        function render() {
+          var hasil = hitung(),
+            pcs = hasil.pcs,
+            tipe = [],
+            kondisi = [];
+          $$("[data-item]", daftar).forEach(function (blok) {
+            var t = pilihDi(blok, ".jenisPakaian"),
+              k = pilihDi(blok, ".kondisi");
+            if (t) tipe.push(t.dataset.label);
+            if (k) kondisi.push(k.dataset.label);
+            $(".qty-out", blok).textContent = $(".qty", blok).value;
+          });
+          $("#sum-tipe").textContent = uniq(tipe).join(", ") || "-";
+          $("#sum-jumlah").textContent = pcs + " pcs";
+          $("#sum-kondisi").textContent = uniq(kondisi).join(", ") || "-";
+          $("#sum-metode").textContent = metode().dataset.label;
+
+          // Alamat dan kurir hanya dibutuhkan saat dijemput kurir.
+          // Field yang disembunyikan dinonaktifkan agar tidak ikut terkirim.
+          var jemput = metode().value === "pickup";
+          $$("[data-hanya-jemput]").forEach(function (area) {
+            area.hidden = !jemput;
+            $$("input, select", area).forEach(function (el) {
+              el.disabled = !jemput;
+              if (el.hasAttribute("data-wajib")) el.required = jemput;
+            });
+          });
+          syncLayanan();
+        }
+
+        /* ---------- Tambah / hapus / ubah blok pakaian ---------- */
+        $("#tambahPakaian").addEventListener("click", function () {
+          var blok = $("[data-item]", daftar).cloneNode(true);
+          var n = $$("[data-item]", daftar).length;
+          // ganti nama dulu sebelum dipasang, supaya radio tidak bertabrakan dengan blok pertama
+          $$("[name]", blok).forEach(function (el) {
+            el.name = el.name.replace(/daftarDetail\[\d+\]/, "daftarDetail[" + n + "]");
+          });
+          $$('input[name$=".jenisPakaian"]', blok).forEach(function (r, i) {
+            r.checked = i === 0;
+          });
+          $$('input[name$=".kondisi"]', blok).forEach(function (r) {
+            r.checked = r.value === "Layak Pakai";
+          });
+          $(".qty", blok).value = 1;
+          daftar.appendChild(blok);
+          reindex();
+          render();
+        });
+
+        daftar.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-aksi]");
+          if (!btn) return;
+          var blok = btn.closest("[data-item]"),
+            qty = $(".qty", blok),
+            aksi = btn.dataset.aksi;
+          if (aksi === "kurang") qty.value = Math.max(1, (parseInt(qty.value, 10) || 1) - 1);
+          if (aksi === "tambah") qty.value = Math.min(MAX_QTY, (parseInt(qty.value, 10) || 0) + 1);
+          if (aksi === "hapus") {
+            blok.remove();
+            reindex();
+          }
+          render();
+        });
+        form.addEventListener("change", render);
+
+        /* ---------- Kurir -> layanan (opsi layanan mengikuti kurir yang dipilih) ---------- */
+        var kurirSel = $("#kurir"),
+          layananSel = $("#layanan");
+
+        function syncLayanan() {
+          var jemput = metode().value === "pickup";
+          layananSel.disabled = !jemput || !kurirSel.value;
+        }
+        kurirSel.addEventListener("change", function () {
+          $$("option[data-kurir]", layananSel).forEach(function (o) {
+            var cocok = o.dataset.kurir === kurirSel.value;
+            o.hidden = !cocok;
+            o.disabled = !cocok;
+          });
+          layananSel.value = "";
+          syncLayanan();
+        });
+
+        /* ---------- Kode pos: hanya angka, maksimal 5 digit ---------- */
+        $$(".kodepos").forEach(function (el) {
+          el.addEventListener("input", function () {
+            el.value = el.value.replace(/\D/g, "").slice(0, 5);
+          });
+        });
+
+        // Perbarui ringkasan sebelum form dikirim
+        form.addEventListener("submit", function () {
+          hitung();
+        });
+
+        reindex();
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-package com.lemarikita.app.model;
+package com.example.lemarikita.model;
 
 public enum JenisReward {
     POIN_DONASI,

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manajemen Voucher - LemariKita</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f7f9fc;
+        color: #172033;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        min-height: 95px;
+        background: white;
+        border-bottom: 1px solid #e5eaf0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5.3%;
+      }
+
+      .brand {
+        color: #2864df;
+        font-size: 25px;
+        font-weight: bold;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .nav-right a {
+        text-decoration: none;
+        color: #172033;
+        font-weight: 500;
+        padding: 14px 23px;
+        border-radius: 30px;
+      }
+
+      .nav-right a.active {
+        color: #2864df;
+        background: #e5efff;
+      }
+
+      .logout-btn {
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .logout-btn:hover {
+        background: #dc2626;
+      }
+
+      /* MAIN */
+      .container {
+        width: 89.5%;
+        max-width: 1500px;
+        margin: 35px auto;
+      }
+
+      .page-title {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+
+      .page-subtitle {
+        color: #718096;
+        margin-bottom: 30px;
+      }
+
+      /* CARD */
+      .card {
+        background: white;
+        border: 1px solid #e4eaf0;
+        border-radius: 20px;
+        padding: 28px;
+        margin-bottom: 28px;
+      }
+
+      .card h2 {
+        font-size: 21px;
+        margin-bottom: 24px;
+        color: #172033;
+      }
+
+      /* FORM */
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 9px;
+        font-size: 14px;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #dce3ed;
+        border-radius: 10px;
+        outline: none;
+        font-size: 14px;
+        background: white;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 85px;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: #2864df;
+      }
+
+      .full-width {
+        grid-column: 1 / -1;
+      }
+
+      .btn-primary {
+        margin-top: 22px;
+        background: #2864df;
+        color: white;
+        border: none;
+        padding: 14px 23px;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: #1e50bd;
+      }
+
+      /* TABLE */
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1100px;
+      }
+
+      thead {
+        background: #f0f4f9;
+      }
+
+      th {
+        text-align: left;
+        padding: 20px;
+        color: #64748b;
+        font-weight: 600;
+      }
+
+      td {
+        padding: 20px;
+        border-top: 1px solid #e9edf2;
+        vertical-align: middle;
+        font-size: 14px;
+      }
+
+      .voucher-name strong {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .voucher-name small {
+        color: #718096;
+      }
+
+      .edit-form {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        min-width: 190px;
+      }
+
+      .edit-form input,
+      .edit-form textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #dce3ed;
+        border-radius: 8px;
+      }
+
+      .edit-form textarea {
+        resize: vertical;
+        min-height: 55px;
+      }
+
+      .edit-form button {
+        align-self: flex-start;
+      }
+
+      .btn-edit {
+        background: #dfebff;
+        color: #2864df;
+        border: none;
+        padding: 12px 17px;
+        border-radius: 9px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .btn-edit:hover {
+        background: #cbdfff;
+      }
+
+      .btn-delete {
+        background: #ffe7e7;
+        color: #c93636;
+        border: none;
+        padding: 12px 17px;
+        border-radius: 9px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .btn-delete:hover {
+        background: #ffd5d5;
+      }
+
+      /* ALERT */
+      .alert {
+        padding: 15px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      .success {
+        background: #e1f7eb;
+        color: #16834a;
+      }
+
+      .error {
+        background: #ffe7e7;
+        color: #c93636;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 40px;
+        color: #718096;
+      }
+
+      .delete-form {
+        display: inline;
+      }
+
+      @media (max-width: 900px) {
+        .navbar {
+          padding: 20px;
+          flex-wrap: wrap;
+          gap: 15px;
+        }
+
+        .nav-right {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .container {
+          width: 92%;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .full-width {
+          grid-column: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="brand">♧ lemarikita</div>
+
+      <nav class="nav-right">
+        <a th:href="@{/verifikasi-donasi}">Verifikasi</a>
+
+        <a th:href="@{/admin/reward}">Reward</a>
+
+        <a th:href="@{/admin/voucher}" class="active">Voucher</a>
+
+        <form th:action="@{/logout}" method="post">
+          <button type="submit" class="logout-btn">Keluar</button>
+        </form>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title">Manajemen Voucher</h1>
+
+      <p class="page-subtitle">Kelola voucher mitra yang dapat ditukarkan oleh pengguna LemariKita.</p>
+
+      <!-- NOTIFIKASI -->
+      <div th:if="${sukses}" class="alert success" th:text="${sukses}"></div>
+
+      <div th:if="${gagal}" class="alert error" th:text="${gagal}"></div>
+
+      <!-- TAMBAH VOUCHER -->
+      <section class="card">
+        <h2>Tambah Voucher</h2>
+
+        <form th:action="@{/admin/voucher/tambah}" method="post">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nama Mitra</label>
+
+              <input type="text" name="namaMitra" required maxlength="100" placeholder="Contoh: UMKM Berkah" />
+            </div>
+
+            <div class="form-group">
+              <label>Jenis Voucher</label>
+
+              <input type="text" name="jenisVoucher" required maxlength="50" placeholder="Contoh: Makanan" />
+            </div>
+
+            <div class="form-group">
+              <label>Nilai Potongan (Rp)</label>
+
+              <input type="number" name="nilaiPotongan" min="0.01" step="0.01" required placeholder="Contoh: 15000" />
+            </div>
+
+            <div class="form-group">
+              <label>Masa Berlaku</label>
+
+              <input type="date" name="masaBerlaku" required />
+            </div>
+
+            <div class="form-group">
+              <label>Batas Penggunaan</label>
+
+              <input type="number" name="batasPenggunaan" min="1" required placeholder="Contoh: 50" />
+            </div>
+
+            <div class="form-group">
+              <label>Poin Dibutuhkan</label>
+
+              <input type="number" name="poinDibutuhkan" min="1" required placeholder="Contoh: 200" />
+            </div>
+
+            <div class="form-group full-width">
+              <label>Syarat dan Ketentuan</label>
+
+              <textarea name="syaratKetentuan" placeholder="Masukkan syarat dan ketentuan voucher..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">+ Tambahkan Voucher</button>
+        </form>
+      </section>
+
+      <!-- DAFTAR VOUCHER -->
+      <section class="card">
+        <h2>Daftar Voucher</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Voucher</th>
+                <th>Potongan</th>
+                <th>Masa Berlaku</th>
+                <th>Batas Penggunaan</th>
+                <th>Poin</th>
+                <th>Edit Voucher</th>
+                <th>Hapus</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr th:each="voucher, iter : ${daftarVoucher}">
+                <td th:text="${iter.count}"></td>
+
+                <td class="voucher-name">
+                  <strong th:text="${voucher.namaMitra}"></strong>
+
+                  <small th:text="${voucher.jenisVoucher}"></small>
+                </td>
+
+                <td>
+                  Rp
+                  <span
+                    th:text="${#numbers.formatDecimal(
+                    voucher.nilaiPotongan, 0, 'POINT', 2, 'COMMA')}"
+                  >
+                  </span>
+                </td>
+
+                <td
+                  th:text="${#temporals.format(
+                  voucher.masaBerlaku, 'dd-MM-yyyy')}"
+                ></td>
+
+                <td th:text="${voucher.batasPenggunaan} + ' kali'"></td>
+
+                <td th:text="${voucher.poinDibutuhkan} + ' poin'"></td>
+
+                <!-- EDIT VOUCHER -->
+                <td>
+                  <form th:action="@{/admin/voucher/update}" method="post" class="edit-form">
+                    <input type="hidden" name="idVoucher" th:value="${voucher.idVoucher}" />
+
+                    <label>Nama Mitra</label>
+                    <input type="text" name="namaMitra" th:value="${voucher.namaMitra}" maxlength="100" required />
+
+                    <label>Jenis Voucher</label>
+                    <input type="text" name="jenisVoucher" th:value="${voucher.jenisVoucher}" maxlength="50" required />
+
+                    <label>Nilai Potongan</label>
+                    <input type="number" name="nilaiPotongan" min="0.01" step="0.01" th:value="${voucher.nilaiPotongan}" required />
+
+                    <label>Masa Berlaku</label>
+                    <input type="date" name="masaBerlaku" th:value="${voucher.masaBerlaku}" required />
+
+                    <label>Batas Penggunaan</label>
+                    <input type="number" name="batasPenggunaan" min="1" th:value="${voucher.batasPenggunaan}" required />
+
+                    <label>Poin Dibutuhkan</label>
+                    <input type="number" name="poinDibutuhkan" min="1" th:value="${voucher.poinDibutuhkan}" required />
+
+                    <label>Syarat dan Ketentuan</label>
+                    <textarea name="syaratKetentuan" th:text="${voucher.syaratKetentuan}"> </textarea>
+
+                    <button type="submit" class="btn-edit">Simpan Perubahan</button>
+                  </form>
+                </td>
+
+                <!-- HAPUS VOUCHER -->
+                <td>
+                  <form th:action="@{/admin/voucher/hapus}" method="post" class="delete-form" onsubmit="return confirm('Yakin ingin menghapus voucher ini? Data penukaran yang terkait juga dapat terhapus.')">
+                    <input type="hidden" name="idVoucher" th:value="${voucher.idVoucher}" />
+
+                    <button type="submit" class="btn-delete">Hapus</button>
+                  </form>
+                </td>
+              </tr>
+
+              <tr th:if="${#lists.isEmpty(daftarVoucher)}">
+                <td colspan="8" class="empty">Belum ada voucher yang tersedia.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

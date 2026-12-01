@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terjadi Kesalahan - lemarikita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue-600: #2563eb;
+        --blue-500: #3b82f6;
+        --blue-400: #2f9bf4;
+        --blue-100: #dbeafe;
+        --blue-50: #eff6ff;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+        background: none;
+        color: inherit;
+      }
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue-500);
+        outline-offset: 2px;
+      }
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Header */
+      .navbar {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .navbar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 20px 40px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--blue-600);
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--blue-600);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .brand-logo .icon {
+        width: 22px;
+        height: 22px;
+      }
+
+      /* Konten */
+      main {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: 40px 20px;
+      }
+      .error-card {
+        width: 100%;
+        max-width: 560px;
+        text-align: center;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 48px 40px;
+      }
+      .error-icon {
+        width: 88px;
+        height: 88px;
+        margin: 0 auto;
+        border-radius: 50%;
+        background: #fee2e2;
+        color: #ef4444;
+        display: grid;
+        place-items: center;
+      }
+      .error-icon .icon {
+        width: 40px;
+        height: 40px;
+      }
+      .error-code {
+        margin-top: 24px;
+        font-size: 56px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        color: var(--blue-600);
+      }
+      .error-title {
+        margin-top: 8px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .error-text {
+        margin: 12px auto 0;
+        max-width: 420px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 24px;
+        border-radius: 12px;
+        background: var(--blue-600);
+        color: #fff;
+        font-weight: 600;
+        font-size: 15.5px;
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+      }
+      .btn-primary:hover {
+        background: #1d4ed8;
+      }
+      .btn-primary .icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      @media (max-width: 640px) {
+        .navbar-inner {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        .error-card {
+          padding: 36px 24px;
+        }
+        .error-code {
+          font-size: 44px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/beranda" class="brand">
+          <span class="brand-logo">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1" />
+              <path d="M12 11 3.5 17.2a1.5 1.5 0 0 0 .9 2.8h15.2a1.5 1.5 0 0 0 .9-2.8z" />
+            </svg>
+          </span>
+          lemarikita
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="error-card" aria-labelledby="judul-error">
+        <div class="error-icon">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+            <path d="M12 9v4" />
+            <path d="M12 17h.01" />
+          </svg>
+        </div>
+
+        <!-- Thymeleaf: ${status} dan ${message} diisi otomatis oleh Spring Boot di rute /error -->
+        <div class="error-code" th:text="${status} ?: 404">404</div>
+        <h1 class="error-title" id="judul-error">Halaman tidak ditemukan</h1>
+        <p class="error-text" th:text="${message} ?: 'Halaman yang kamu cari tidak ada atau sudah dipindahkan. Periksa kembali alamatnya atau kembali ke beranda.'">
+          Halaman yang kamu cari tidak ada atau sudah dipindahkan. Periksa kembali alamatnya.
+        </p>
+
+        <div class="actions">
+          <a th:if="${session.Peran == T(com.example.lemarikita.model.PeranUser).ADMIN}" href="/verifikasi-donasi" class="btn-primary"> Oke </a>
+
+          <a th:unless="${session.Peran == T(com.example.lemarikita.model.PeranUser).ADMIN}" href="/beranda" class="btn-primary"> Oke </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

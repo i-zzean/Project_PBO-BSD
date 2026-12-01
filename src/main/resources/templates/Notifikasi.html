@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notifikasi - lemarikita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== lemarikita - gaya bersama (Profil & Notifikasi) ===== */
+      :root {
+        --blue-600: #2563eb;
+        --blue-500: #3b82f6;
+        --blue-400: #2f9bf4;
+        --blue-50: #eff6ff;
+        --blue-100: #dbeafe;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+        background: none;
+        color: inherit;
+      }
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue-500);
+        outline-offset: 2px;
+      }
+
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* ===== Navbar ===== */
+      .navbar {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .navbar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 20px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--blue-600);
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--blue-600);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .brand-logo .icon {
+        width: 22px;
+        height: 22px;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        list-style: none;
+        margin-right: 24px;
+      }
+      .nav-links a {
+        display: block;
+        padding: 8px 19px;
+        border-radius: 999px;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .nav-links a:hover {
+        background: var(--blue-50);
+      }
+      .nav-links a.active {
+        background: var(--blue-100);
+        color: var(--blue-600);
+      }
+
+      .icon-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .icon-btn .dot {
+        position: absolute;
+        top: 9px;
+        right: 11px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ef4444;
+      }
+      .avatar-sm {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+        display: grid;
+        place-items: center;
+        margin-left: 4px;
+      }
+
+      /* ===== Layout halaman ===== */
+      .page {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 32px 40px 56px;
+      }
+      .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .page-sub {
+        color: var(--muted);
+        font-size: 17px;
+        margin-top: 6px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+
+      /* ===== Halaman Profil ===== */
+      .profile-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 28px;
+        margin-top: 32px;
+        align-items: start;
+      }
+
+      .profile-card {
+        padding: 32px 32px 32px;
+      }
+      .profile-head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .avatar-lg {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+        color: #fff;
+        font-size: 40px;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      }
+      .profile-name {
+        font-size: 24px;
+        font-weight: 700;
+        margin-top: 16px;
+        letter-spacing: -0.01em;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        padding: 4px 14px;
+        border-radius: 999px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .badge .icon {
+        width: 14px;
+        height: 14px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+        padding: 12px 24px;
+        border-radius: 12px;
+        background: var(--blue-600);
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+      }
+      .btn-primary:hover {
+        background: #1d4ed8;
+      }
+      .btn-primary .icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      .detail-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 28px 0 16px;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 16px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        min-width: 0;
+      }
+      .detail-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        display: grid;
+        place-items: center;
+      }
+      .detail-label {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .detail-value {
+        font-weight: 600;
+        font-size: 15.5px;
+        overflow-wrap: anywhere;
+      }
+
+      .side-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .stat-card {
+        padding: 32px;
+      }
+      .stat-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .stat-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        display: grid;
+        place-items: center;
+      }
+      .stat-icon .icon {
+        width: 32px;
+        height: 32px;
+      }
+      .stat-label {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .stat-number {
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      .stat-text {
+        color: var(--muted);
+        font-size: 14.5px;
+        margin-top: 36px;
+      }
+      .link-blue {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 28px;
+        color: var(--blue-600);
+        font-weight: 600;
+        font-size: 15.5px;
+      }
+      .link-blue .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .link-blue:hover {
+        text-decoration: underline;
+      }
+
+      .member-card {
+        position: relative;
+        overflow: hidden;
+        padding: 32px;
+        border-radius: var(--radius);
+        color: #fff;
+        background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+      }
+      .member-card::before,
+      .member-card::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .member-card::before {
+        width: 280px;
+        height: 280px;
+        top: -80px;
+        right: -60px;
+      }
+      .member-card::after {
+        width: 140px;
+        height: 140px;
+        bottom: -10px;
+        right: 70px;
+      }
+      .member-card > * {
+        position: relative;
+        z-index: 1;
+      }
+      .member-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .member-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+        display: grid;
+        place-items: center;
+      }
+      .member-icon .icon {
+        width: 34px;
+        height: 34px;
+      }
+      .member-label {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      .member-level {
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      .member-text {
+        margin-top: 28px;
+        font-size: 14.5px;
+        opacity: 0.92;
+        max-width: 440px;
+      }
+      .btn-white {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 28px;
+        padding: 12px 20px;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--blue-600);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .btn-white .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .btn-white:hover {
+        background: var(--blue-50);
+      }
+
+      /* ===== Halaman Notifikasi ===== */
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--blue-600);
+        font-weight: 600;
+        font-size: 14.5px;
+      }
+      .back-link .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .back-link:hover {
+        text-decoration: underline;
+      }
+
+      .notif-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        margin-top: 14px;
+      }
+      .btn-soft {
+        padding: 14px 24px;
+        border-radius: 12px;
+        background: var(--blue-100);
+        color: var(--blue-600);
+        font-weight: 600;
+        font-size: 15.5px;
+      }
+      .btn-soft:hover {
+        background: #cfe0fd;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .tab {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .tab:hover {
+        border-color: var(--blue-500);
+      }
+      .tab.active {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .notif-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 420px;
+        gap: 32px;
+        margin-top: 36px;
+        align-items: start;
+      }
+      .group-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .group + .group {
+        margin-top: 36px;
+      }
+
+      .notif-list {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .notif-list.is-new {
+        background: #eaf2ff;
+        border-color: #cfe0fd;
+      }
+      .notif-item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 22px 24px;
+      }
+      .notif-list:not(.is-new) .notif-item + .notif-item {
+        border-top: 1px solid var(--line);
+      }
+      .notif-item[hidden] {
+        display: none;
+      }
+
+      .notif-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+      }
+      .tone-green {
+        background: #e3f6ea;
+        color: #16a34a;
+      }
+      .tone-amber {
+        background: #fef1d6;
+        color: #d97706;
+      }
+      .tone-blue {
+        background: #e3edff;
+        color: var(--blue-600);
+      }
+      .tone-red {
+        background: #fde4e4;
+        color: #ef4444;
+      }
+
+      .notif-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .notif-title {
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .notif-text {
+        color: var(--muted);
+        font-size: 15px;
+        margin-top: 4px;
+      }
+      .notif-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap;
+        min-width: 64px;
+      }
+      .unread-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--blue-600);
+      }
+      .notif-item.read .unread-dot {
+        display: none;
+      }
+      .notif-item.unread .notif-meta {
+        min-height: 40px;
+      }
+
+      .empty-state {
+        padding: 40px 24px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .empty-state[hidden] {
+        display: none;
+      }
+
+      /* Panel pengaturan */
+      .settings {
+        padding: 28px 28px 20px;
+      }
+      .settings h2 {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .setting-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 0;
+      }
+      .setting-row + .setting-row {
+        border-top: 1px solid var(--line);
+      }
+      .setting-row:first-of-type {
+        margin-top: 10px;
+      }
+      .setting-name {
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .setting-desc {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .switch {
+        position: relative;
+        width: 44px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+      .switch input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        margin: 0;
+        z-index: 1;
+      }
+      .switch .track {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: #e2e8f0;
+        transition: background 0.2s;
+      }
+      .switch .track::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        transition: transform 0.2s;
+      }
+      .switch input:checked + .track {
+        background: var(--blue-600);
+      }
+      .switch input:checked + .track::after {
+        transform: translateX(16px);
+      }
+      .switch input:focus-visible + .track {
+        outline: 3px solid var(--blue-500);
+        outline-offset: 2px;
+      }
+
+      .info-box {
+        display: flex;
+        gap: 14px;
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 16px;
+        background: #eaf2ff;
+        border: 1px solid #bcd4fb;
+      }
+      .info-check {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--blue-600);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .info-check .icon {
+        width: 16px;
+        height: 16px;
+        stroke-width: 3;
+      }
+      .info-title {
+        font-weight: 600;
+        font-size: 15.5px;
+      }
+      .info-text {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+
+      .icon-btn.active {
+        background: var(--blue-100);
+        border-color: var(--blue-500);
+        color: var(--blue-600);
+      }
+
+      /* efek saat ditekan (opsional) */
+      .icon-btn:active {
+        transform: scale(0.94);
+      }
+
+      .logout-btn {
+        margin-left: 8px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        border: 0;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .logout-btn:hover {
+        background: #dc2626;
+      }
+      .logout-btn:active {
+        transform: scale(0.96);
+      }
+      .logout-btn:focus-visible {
+        outline: 3px solid #fca5a5;
+        outline-offset: 2px;
+      }
+
+      /* ===== Responsif ===== */
+      @media (max-width: 1080px) {
+        .profile-grid,
+        .notif-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+      @media (max-width: 640px) {
+        .navbar-inner,
+        .page {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .notif-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .stat-number,
+        .member-level {
+          font-size: 36px;
+        }
+        .notif-item {
+          padding: 18px 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="/beranda" class="brand">
+          <span class="brand-logo">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 6a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1" />
+              <path d="M12 11 3.5 17.2a1.5 1.5 0 0 0 .9 2.8h15.2a1.5 1.5 0 0 0 .9-2.8z" />
+            </svg>
+          </span>
+          lemarikita
+        </a>
+
+        <div class="nav-right">
+          <nav aria-label="Navigasi utama">
+            <ul class="nav-links">
+              <li><a href="/beranda" aria-current="page">Beranda</a></li>
+              <li><a href="/donasi">Donasi</a></li>
+              <li><a href="/toko">Toko</a></li>
+              <li><a href="/leaderboard">Leaderboard</a></li>
+              <li><a href="/riwayat">Riwayat</a></li>
+            </ul>
+          </nav>
+          <a href="/notifikasi" class="icon-btn active" aria-current="page" aria-label="Notifikasi">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span class="dot" id="navDot"></span>
+          </a>
+          <a href="/profil" class="avatar-sm" aria-label="Profil saya">IA</a>
+          <form th:action="@{/logout}" method="post" style="display: inline">
+            <button type="submit" class="logout-btn">Keluar</button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <a href="/beranda" class="back-link">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+        Kembali ke Beranda
+      </a>
+
+      <div class="notif-head">
+        <div>
+          <h1 class="page-title">Notifikasi</h1>
+          <p class="page-sub">Update terbaru soal donasi, misi, poin, dan voucher kamu.</p>
+        </div>
+        <button type="button" class="btn-soft" id="markAll">Tandai semua dibaca</button>
+      </div>
+
+      <!-- Tab filter -->
+      <div class="tabs" role="tablist" aria-label="Filter notifikasi">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-filter="semua">Semua (<span data-count="semua">6</span>)</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="unread">Belum dibaca (<span data-count="unread">3</span>)</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="donasi">Donasi (<span data-count="donasi">2</span>)</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="misi">Misi &amp; Poin (<span data-count="misi">2</span>)</button>
+      </div>
+
+      <div class="notif-grid">
+        <!-- Daftar notifikasi -->
+        <div id="notifGroups">
+          <section class="group" id="groupToday">
+            <h2 class="group-title">Hari Ini</h2>
+            <div class="notif-list is-new">
+              <article class="notif-item unread" data-kategori="donasi">
+                <span class="notif-icon tone-green">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                    <path d="M15 18H9" />
+                    <path d="M19 18h2a1 1 0 0 0 1-1v-3.7a1 1 0 0 0-.2-.6l-3.3-4.1a1 1 0 0 0-.8-.4H14" />
+                    <circle cx="17" cy="18" r="2" />
+                    <circle cx="7" cy="18" r="2" />
+                  </svg>
+                </span>
+                <div class="notif-body">
+                  <h3 class="notif-title">Donasi sudah tersalurkan</h3>
+                  <p class="notif-text">Donasi Celana kamu sudah sampai di mitra penyalur. Lihat buktinya di halaman Riwayat.</p>
+                </div>
+                <div class="notif-meta"><span>2 jam lalu</span><span class="unread-dot"></span></div>
+              </article>
+
+              <article class="notif-item unread" data-kategori="misi">
+                <span class="notif-icon tone-amber">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" /></svg>
+                </span>
+                <div class="notif-body">
+                  <h3 class="notif-title">+50 poin diterima</h3>
+                  <p class="notif-text">Poin dari donasi Celana sudah masuk ke akunmu.</p>
+                </div>
+                <div class="notif-meta"><span>2 jam lalu</span><span class="unread-dot"></span></div>
+              </article>
+
+              <article class="notif-item unread" data-kategori="misi">
+                <span class="notif-icon tone-blue">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                    <path d="M4 22h16" />
+                    <path d="M10 14.7V17c0 .6-.5 1-1.2 1.2C7.8 18.5 7 19.8 7 21" />
+                    <path d="M14 14.7V17c0 .6.5 1 1.2 1.2 1 .3 1.8 1.6 1.8 2.8" />
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0z" />
+                  </svg>
+                </span>
+                <div class="notif-body">
+                  <h3 class="notif-title">Misi hampir selesai</h3>
+                  <p class="notif-text">Tinggal 2 pakaian lagi untuk menyelesaikan misi Donasikan 5 pakaian minggu ini.</p>
+                </div>
+                <div class="notif-meta"><span>5 jam lalu</span><span class="unread-dot"></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="group" id="groupBefore">
+            <h2 class="group-title">Sebelumnya</h2>
+            <div class="notif-list">
+              <article class="notif-item read" data-kategori="leaderboard">
+                <span class="notif-icon tone-blue">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                    <path d="M4 22h16" />
+                    <path d="M10 14.7V17c0 .6-.5 1-1.2 1.2C7.8 18.5 7 19.8 7 21" />
+                    <path d="M14 14.7V17c0 .6.5 1 1.2 1.2 1 .3 1.8 1.6 1.8 2.8" />
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0z" />
+                  </svg>
+                </span>
+                <div class="notif-body">
+                  <h3 class="notif-title">Peringkat naik</h3>
+                  <p class="notif-text">Kamu naik ke peringkat #18 di leaderboard minggu ini.</p>
+                </div>
+                <div class="notif-meta"><span>Kemarin</span><span class="unread-dot"></span></div>
+              </article>
+
+              <article class="notif-item read" data-kategori="donasi">
+                <span class="notif-icon tone-red">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                  </svg>
+                </span>
+                <div class="notif-body">
+                  <h3 class="notif-title">Donasi tidak lolos verifikasi</h3>
+                  <p class="notif-text">Donasi Celana tanggal 1-2-2026 ditolak. Cek alasannya di halaman Riwayat.</p>
+                </div>
+                <div class="notif-meta"><span>2 hari lalu</span><span class="unread-dot"></span></div>
+              </article>
+
+              <article class="notif-item read" data-kategori="toko">
+                <span class="notif-icon tone-amber">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z" />
+                    <path d="M13 5v2M13 17v2M13 11v2" />
+                  </svg>
+                </span>
+                <div class="notif-body">
+                  <h3 class="notif-title">Voucher baru tersedia</h3>
+                  <p class="notif-text">Voucher Diskon 10% kini bisa ditukar dengan 750 poin di Toko.</p>
+                </div>
+                <div class="notif-meta"><span>3 hari lalu</span><span class="unread-dot"></span></div>
+              </article>
+            </div>
+          </section>
+
+          <p class="empty-state card" id="emptyState" hidden>Tidak ada notifikasi di kategori ini.</p>
+        </div>
+
+        <!-- Pengaturan -->
+        <aside>
+          <section class="card settings" aria-labelledby="judul-pengaturan">
+            <h2 id="judul-pengaturan">Pengaturan Notifikasi</h2>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Status donasi</div>
+                <div class="setting-desc">Penjemputan dan penyaluran</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" name="notif_donasi" checked aria-label="Status donasi" />
+                <span class="track"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Poin dan misi</div>
+                <div class="setting-desc">Poin masuk dan progres misi</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" name="notif_poin" checked aria-label="Poin dan misi" />
+                <span class="track"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Leaderboard</div>
+                <div class="setting-desc">Perubahan peringkat mingguan</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" name="notif_leaderboard" checked aria-label="Leaderboard" />
+                <span class="track"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Promo Toko</div>
+                <div class="setting-desc">Voucher dan produk baru</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" name="notif_promo" aria-label="Promo Toko" />
+                <span class="track"></span>
+              </label>
+            </div>
+          </section>
+
+          <div class="info-box">
+            <span class="info-check">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
+            </span>
+            <div>
+              <div class="info-title">Notifikasi penting selalu aktif</div>
+              <p class="info-text">Status verifikasi dan penyaluran donasi tetap dikirim agar kamu tidak ketinggalan.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var tabs = document.querySelectorAll(".tab");
+        var items = document.querySelectorAll(".notif-item");
+        var groups = document.querySelectorAll(".group");
+        var empty = document.getElementById("emptyState");
+        var activeFilter = "semua";
+
+        function cocok(item, filter) {
+          if (filter === "semua") return true;
+          if (filter === "unread") return item.classList.contains("unread");
+          // "misi" mencakup poin & misi; "donasi" mencakup status donasi
+          return item.dataset.kategori === filter;
+        }
+
+        function perbaruiHitungan() {
+          var unread = document.querySelectorAll(".notif-item.unread").length;
+          document.querySelector('[data-count="unread"]').textContent = unread;
+          document.getElementById("navDot").style.display = unread ? "" : "none";
+        }
+
+        function terapkanFilter() {
+          var tampil = 0;
+          items.forEach(function (item) {
+            var ok = cocok(item, activeFilter);
+            item.hidden = !ok;
+            if (ok) tampil++;
+          });
+          groups.forEach(function (g) {
+            g.hidden = g.querySelectorAll(".notif-item:not([hidden])").length === 0;
+          });
+          empty.hidden = tampil !== 0;
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            tabs.forEach(function (t) {
+              t.classList.remove("active");
+              t.setAttribute("aria-selected", "false");
+            });
+            tab.classList.add("active");
+            tab.setAttribute("aria-selected", "true");
+            activeFilter = tab.dataset.filter;
+            terapkanFilter();
+          });
+        });
+
+        // Klik notifikasi = tandai sudah dibaca
+        items.forEach(function (item) {
+          item.addEventListener("click", function () {
+            item.classList.replace("unread", "read");
+            perbaruiHitungan();
+            terapkanFilter();
+          });
+        });
+
+        document.getElementById("markAll").addEventListener("click", function () {
+          items.forEach(function (item) {
+            item.classList.replace("unread", "read");
+          });
+          document.querySelector("#groupToday .notif-list").classList.remove("is-new");
+          perbaruiHitungan();
+          terapkanFilter();
+        });
+      })();
+    </script>
+  </body>
+</html>

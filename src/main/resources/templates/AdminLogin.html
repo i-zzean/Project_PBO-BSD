@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk Admin | lemarikita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue-500: #3b82f6;
+        --blue-600: #2563eb;
+        --blue-700: #1d4ed8;
+        --ink: #0f172a;
+        --label: #1e293b;
+        --placeholder: #6b7280;
+        --muted: #64748b;
+        --border: #e5e7eb;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      /* Latar biru bergradasi, sama seperti panel kiri halaman login donatur */
+      body {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        overflow: hidden;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Lingkaran dekorasi transparan */
+      .bubble {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        pointer-events: none;
+      }
+      .bubble-1 {
+        width: 420px;
+        height: 420px;
+        top: -120px;
+        left: 26%;
+      }
+      .bubble-2 {
+        width: 360px;
+        height: 360px;
+        left: -140px;
+        bottom: -140px;
+      }
+      .bubble-3 {
+        width: 200px;
+        height: 200px;
+        left: 36%;
+        bottom: -60px;
+      }
+
+      /* Kartu form di tengah halaman */
+      .card {
+        position: relative;
+        width: 100%;
+        max-width: 550px;
+        padding: 56px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.2;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .field {
+        margin-top: 24px;
+      }
+      h1 + .field {
+        margin-top: 28px;
+      }
+      label {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--label);
+      }
+
+      /* Input: sama seperti halaman login donatur */
+      .input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .input-wrap .icon-left {
+        position: absolute;
+        left: 16px;
+        display: flex;
+        color: var(--placeholder);
+        pointer-events: none;
+      }
+      .input-wrap input {
+        width: 100%;
+        height: 52px;
+        padding: 0 16px 0 48px;
+        font: inherit;
+        font-size: 15px;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      .input-wrap input.has-button {
+        padding-right: 52px;
+      }
+      .input-wrap input::placeholder {
+        color: var(--placeholder);
+      }
+      .input-wrap input:focus {
+        outline: none;
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+      }
+
+      /* Tombol mata (lihat / sembunyikan kata sandi) */
+      .toggle {
+        position: absolute;
+        right: 8px;
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        background: none;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .toggle:hover {
+        color: var(--ink);
+        background: #f1f5f9;
+      }
+      .toggle:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.35);
+      }
+
+      .error {
+        margin-top: 20px;
+        padding: 10px 14px;
+        font-size: 14px;
+        color: #dc2626;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 12px;
+      }
+
+      .btn-login {
+        width: 100%;
+        height: 48px;
+        margin-top: 32px;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        background: var(--blue-600);
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn-login:hover {
+        background: var(--blue-700);
+      }
+      .btn-login:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.4);
+        outline-offset: 2px;
+      }
+
+      /* Alert lemarikita - sukses (hijau) & gagal (merah)
+   Tidak butuh Bootstrap. Font mengikuti halaman (Inter). */
+
+      .lk-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding: 14px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+        border: 1px solid;
+        border-radius: 12px;
+        animation: lk-alert-in 0.2s ease-out;
+      }
+
+      .lk-alert .lk-alert-icon {
+        flex: none;
+        margin-top: 1px;
+        display: flex;
+      }
+
+      .lk-alert .lk-alert-text {
+        flex: 1;
+      }
+
+      .lk-alert .lk-alert-close {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        margin: -2px -4px 0 0;
+        display: grid;
+        place-items: center;
+        color: inherit;
+        background: none;
+        border: 0;
+        border-radius: 6px;
+        opacity: 0.6;
+        cursor: pointer;
+        transition: opacity 0.15s, background 0.15s;
+      }
+      .lk-alert .lk-alert-close:hover {
+        opacity: 1;
+        background: rgba(0, 0, 0, 0.06);
+      }
+      .lk-alert .lk-alert-close:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 1px;
+        opacity: 1;
+      }
+
+      /* Sukses */
+      .lk-alert-success {
+        color: #166534;
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+      }
+      .lk-alert-success .lk-alert-icon {
+        color: #16a34a;
+      }
+
+      /* Gagal */
+      .lk-alert-error {
+        color: #991b1b;
+        background: #fef2f2;
+        border-color: #fecaca;
+      }
+      .lk-alert-error .lk-alert-icon {
+        color: #dc2626;
+      }
+
+      @keyframes lk-alert-in {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lk-alert {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .card {
+          padding: 32px 24px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Lingkaran dekorasi -->
+    <span class="bubble bubble-1" aria-hidden="true"></span>
+    <span class="bubble bubble-2" aria-hidden="true"></span>
+    <span class="bubble bubble-3" aria-hidden="true"></span>
+
+    <main class="card">
+      <h1>Masuk Admin</h1>
+
+      <!-- Ganti action sesuai rute login admin di Spring Security -->
+      <form th:action="@{/admin/masuk}" method="post">
+        <div class="field">
+          <!-- Sukses -->
+          <div th:if="${sukses}" class="lk-alert lk-alert-success" role="status">
+            <span class="lk-alert-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <span class="lk-alert-text" th:text="${sukses}"></span>
+            <button type="button" class="lk-alert-close" aria-label="Tutup" onclick="this.parentElement.remove()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            </button>
+          </div>
+
+          <!-- Gagal -->
+          <div th:if="${gagal}" class="lk-alert lk-alert-error" role="alert">
+            <span class="lk-alert-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m15 9-6 6M9 9l6 6" />
+              </svg>
+            </span>
+            <span class="lk-alert-text" th:text="${gagal}"></span>
+            <button type="button" class="lk-alert-close" aria-label="Tutup" onclick="this.parentElement.remove()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            </button>
+          </div>
+
+          <label for="username">Email / Username</label>
+          <div class="input-wrap">
+            <span class="icon-left" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-10 6L2 7" />
+              </svg>
+            </span>
+            <input id="username" name="username" type="text" placeholder="nama@email.com" autocomplete="username" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Kata sandi</label>
+          <div class="input-wrap">
+            <span class="icon-left" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </span>
+            <input id="password" name="password" type="password" class="has-button" placeholder="Kata Sandi" autocomplete="current-password" required />
+            <button type="button" class="toggle" id="togglePassword" aria-label="Tampilkan kata sandi">
+              <!-- ikon mata (tampil) -->
+              <svg class="mata" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <!-- ikon mata dicoret (tersembunyi dulu) -->
+              <svg class="mata-coret" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+                <path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94" />
+                <path d="M9.9 4.24A9.1 9.1 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19" />
+                <path d="M1 1l22 22" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pesan galat: baru tampil kalau URL berisi ?error (Spring Security) -->
+        <p class="error" role="alert" hidden th:hidden="${param.error == null}">Email / username atau kata sandi salah.</p>
+
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+    </main>
+
+    <script>
+      // Tombol mata: ubah kolom kata sandi antara tersembunyi dan terlihat
+      var inputSandi = document.getElementById("password");
+      var tombolMata = document.getElementById("togglePassword");
+
+      tombolMata.addEventListener("click", function () {
+        var terlihat = inputSandi.type === "password";
+        inputSandi.type = terlihat ? "text" : "password";
+        tombolMata.setAttribute("aria-label", terlihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
+        tombolMata.querySelector(".mata").hidden = terlihat;
+        tombolMata.querySelector(".mata-coret").hidden = !terlihat;
+      });
+    </script>
+  </body>
+</html>

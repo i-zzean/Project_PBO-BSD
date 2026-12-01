@@ -1,6 +1,6 @@
-package com.lemarikita.app.repository;
+package com.example.lemarikita.repository;
 
-import com.lemarikita.app.model.DetailDonasi;
+import com.example.lemarikita.model.DetailDonasi;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 

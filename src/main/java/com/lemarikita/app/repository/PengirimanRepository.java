@@ -1,6 +1,6 @@
-package com.lemarikita.app.repository;
+package com.example.lemarikita.repository;
 
-import com.lemarikita.app.model.Pengiriman;
+import com.example.lemarikita.model.Pengiriman;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 

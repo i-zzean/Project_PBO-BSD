@@ -1,8 +1,8 @@
-package com.lemarikita.app.repository;
+package com.example.lemarikita.repository;
 
-import com.lemarikita.app.model.StatusVoucher;
-import com.lemarikita.app.model.Voucher;
-import com.lemarikita.app.model.VoucherDonatur;
+import com.example.lemarikita.model.StatusVoucher;
+import com.example.lemarikita.model.Voucher;
+import com.example.lemarikita.model.VoucherDonatur;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
