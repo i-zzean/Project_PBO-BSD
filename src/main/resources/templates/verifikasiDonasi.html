@@ -3,224 +3,595 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Verifikasi Donasi - LemariKita</title>
+    <title>Verifikasi Donasi - lemarikita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <style>
+      :root {
+        --blue-600: #2563eb;
+        --blue-500: #3b82f6;
+        --blue-400: #2f9bf4;
+        --blue-100: #dbeafe;
+        --blue-50: #eff6ff;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+      }
+
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
-        font-family: Arial, sans-serif;
       }
 
       body {
-        background: #f7f9fc;
-        color: #172033;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
       }
 
-      /* NAVBAR */
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+      }
+
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--blue-500);
+        outline-offset: 2px;
+      }
+
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* NAVBAR STANDAR LEMARIKITA */
       .navbar {
-        height: 95px;
-        background: white;
-        border-bottom: 1px solid #e5eaf0;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .navbar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 20px 40px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 5.3%;
+        gap: 24px;
       }
 
       .brand {
-        color: #2864df;
-        font-size: 25px;
-        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--blue-600);
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--blue-600);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+
+      .brand-logo .icon {
+        width: 22px;
+        height: 22px;
       }
 
       .nav-right {
         display: flex;
         align-items: center;
-        gap: 35px;
+        gap: 8px;
       }
 
-      .nav-right a {
-        text-decoration: none;
-        color: #172033;
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        list-style: none;
+        margin-right: 16px;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 8px 19px;
+        border-radius: 999px;
         font-weight: 500;
+        font-size: 15px;
+        transition: background 0.15s ease, color 0.15s ease;
       }
 
-      .nav-right .active {
-        color: #2864df;
-        background: #e5efff;
-        padding: 14px 23px;
-        border-radius: 30px;
+      .nav-links a:hover {
+        background: var(--blue-50);
       }
 
-      .avatar {
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        background: #2870e8;
-        color: white;
-        display: grid;
-        place-items: center;
-        font-weight: bold;
+      .nav-links a.active {
+        background: var(--blue-100);
+        color: var(--blue-600);
+        font-weight: 600;
       }
 
-      .logout {
-        background: #ed4444;
-        color: white !important;
-        padding: 15px 25px;
-        border-radius: 30px;
+      .logout-btn {
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        border: 0;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.15s;
+      }
+
+      .logout-btn:hover {
+        background: #dc2626;
+      }
+
+      .logout-btn:active {
+        transform: scale(0.96);
+      }
+
+      .logout-btn:focus-visible {
+        outline: 3px solid #fca5a5;
+        outline-offset: 2px;
       }
 
       /* MAIN */
       .container {
-        width: 89.5%;
-        max-width: 1500px;
-        margin: 35px auto;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 36px 40px 64px;
+      }
+
+      /* PAGE HEADER */
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+
+      .admin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--blue-100);
+        color: var(--blue-600);
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 10px;
       }
 
       .page-title {
-        font-size: 28px;
-        margin-bottom: 8px;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        color: var(--ink);
+        margin-bottom: 6px;
       }
 
       .page-subtitle {
-        color: #718096;
-        margin-bottom: 30px;
+        color: var(--muted);
+        font-size: 16px;
       }
 
       /* STATISTICS */
       .stats {
         display: grid;
-        grid-template-columns: repeat(2, minmax(250px, 515px));
-        gap: 22px;
-        margin-bottom: 32px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 28px;
       }
 
       .stat-card {
-        background: white;
-        border: 1px solid #e4eaf0;
-        border-radius: 22px;
-        padding: 27px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px 24px;
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 16px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        border-color: #cbd5e1;
       }
 
       .stat-icon {
-        width: 60px;
-        height: 60px;
-        border-radius: 16px;
-        background: #eaf2ff;
-        color: #2864df;
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
         display: grid;
         place-items: center;
-        font-size: 25px;
+        flex-shrink: 0;
+      }
+
+      .stat-icon.blue {
+        background: var(--blue-50);
+        color: var(--blue-600);
+      }
+
+      .stat-icon.amber {
+        background: #fffbeb;
+        color: #d97706;
+      }
+
+      .stat-icon.green {
+        background: #ecfdf5;
+        color: #16a34a;
+      }
+
+      .stat-icon.red {
+        background: #fef2f2;
+        color: #dc2626;
       }
 
       .stat-card p {
-        color: #718096;
-        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 13.5px;
+        font-weight: 500;
+        margin-bottom: 4px;
       }
 
       .stat-card strong {
-        font-size: 27px;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+
+      /* TOOLBAR FILTER & SEARCH */
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.18s ease;
+      }
+
+      .filter-tab:hover {
+        border-color: var(--blue-500);
+        color: var(--blue-600);
+        background: var(--blue-50);
+      }
+
+      .filter-tab.active {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+      }
+
+      .tab-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+        background: #f1f5f9;
+        color: var(--ink);
+      }
+
+      .filter-tab.active .tab-badge {
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
+      }
+
+      .search-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .search-wrap svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 10px 16px 10px 40px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        font-size: 14px;
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.18s, box-shadow 0.18s;
+      }
+
+      .search-input::placeholder {
+        color: #94a3b8;
+      }
+
+      .search-input:focus {
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
       }
 
       /* TABLE */
       .table-wrapper {
-        background: white;
-        border: 1px solid #e4eaf0;
+        background: #fff;
+        border: 1px solid var(--line);
         border-radius: 20px;
         overflow-x: auto;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
       }
 
       table {
         width: 100%;
         border-collapse: collapse;
-        min-width: 750px;
+        min-width: 900px;
       }
 
       thead {
-        background: #f0f4f9;
+        background: #f8fafc;
       }
 
       th {
         text-align: left;
-        padding: 23px 30px;
-        color: #64748b;
-        font-weight: 600;
+        padding: 16px 28px;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid var(--line);
+      }
+
+      tbody tr {
+        transition: background 0.15s ease;
+      }
+
+      tbody tr:hover {
+        background: #f8fbff;
       }
 
       td {
-        padding: 23px 30px;
-        border-top: 1px solid #e9edf2;
+        padding: 20px 28px;
+        border-top: 1px solid #f1f5f9;
         vertical-align: middle;
+        font-size: 15px;
+      }
+
+      tbody tr:first-child td {
+        border-top: 0;
+      }
+
+      .date-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .date-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #f1f5f9;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
       }
 
       .item {
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 16px;
+      }
+
+      .thumb-box {
+        position: relative;
+        width: 68px;
+        height: 68px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #f1f5f9;
+        flex-shrink: 0;
+        cursor: pointer;
       }
 
       .item-image {
-        width: 72px;
-        height: 72px;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
-        border-radius: 13px;
-        border: 1px solid #e8edf4;
-        cursor: pointer;
-        background: #f4f7fb;
+        display: block;
+        transition: transform 0.22s ease;
       }
 
-      .item-image:hover {
-        opacity: 0.8;
+      .thumb-box:hover .item-image {
+        transform: scale(1.06);
+      }
+
+      .thumb-zoom {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.35);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+        pointer-events: none;
+      }
+
+      .thumb-box:hover .thumb-zoom {
+        opacity: 1;
       }
 
       .item-info {
-        color: #64748b;
-        line-height: 1.7;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
       }
 
-      /* STATUS */
+      .item-title {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .item-weight {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        width: fit-content;
+        padding: 3px 10px;
+        border-radius: 8px;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .item-weight strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* STATUS PILLS */
       .status {
-        display: inline-block;
-        padding: 8px 15px;
-        border-radius: 30px;
-        font-size: 12px;
-        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+
+      .status::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
       }
 
       .status-waiting {
-        color: #2563c9;
-        background: #e4efff;
+        color: #1d4ed8;
+        background: var(--blue-100);
       }
 
       .status-valid {
-        color: #16834a;
-        background: #e1f7eb;
+        color: #15803d;
+        background: #dcfce7;
       }
 
       .status-rejected {
-        color: #c93636;
-        background: #ffe7e7;
+        color: #dc2626;
+        background: #fee2e2;
       }
 
-      /* BUTTON */
+      /* ACTION BUTTON */
       .btn-edit {
-        background: #dfebff;
-        color: #2864df;
-        border: none;
-        padding: 15px 27px;
-        border-radius: 13px;
-        font-size: 15px;
-        font-weight: bold;
-        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        border: 1px solid var(--blue-100);
+        padding: 11px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.18s ease;
       }
 
       .btn-edit:hover {
-        background: #cbdfff;
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #fff;
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+        transform: translateY(-1px);
+      }
+
+      .btn-edit:active {
+        transform: translateY(0);
       }
 
       /* MODAL */
@@ -229,6 +600,7 @@
         position: fixed;
         inset: 0;
         background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(4px);
         z-index: 1000;
         align-items: center;
         justify-content: center;
@@ -240,45 +612,23 @@
       }
 
       .modal-content {
-        background: white;
+        background: #fff;
         width: 100%;
         max-width: 480px;
-        padding: 30px;
-        border-radius: 20px;
+        padding: 28px;
+        border-radius: 22px;
+        box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
         animation: appear 0.2s ease;
-      }
-
-      .logout-btn {
-        margin-left: 8px;
-        padding: 10px 20px;
-        border-radius: 999px;
-        background: #ef4444;
-        color: #fff;
-        font-weight: 600;
-        font-size: 15px;
-        border: 0;
-        cursor: pointer;
-        transition: background 0.2s;
-      }
-      .logout-btn:hover {
-        background: #dc2626;
-      }
-      .logout-btn:active {
-        transform: scale(0.96);
-      }
-      .logout-btn:focus-visible {
-        outline: 3px solid #fca5a5;
-        outline-offset: 2px;
       }
 
       @keyframes appear {
         from {
           opacity: 0;
-          transform: translateY(12px);
+          transform: scale(0.96) translateY(10px);
         }
         to {
           opacity: 1;
-          transform: translateY(0);
+          transform: scale(1) translateY(0);
         }
       }
 
@@ -286,149 +636,402 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 25px;
+        margin-bottom: 20px;
       }
 
       .modal-header h2 {
-        font-size: 22px;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--ink);
       }
 
       .close {
-        border: none;
-        background: transparent;
-        font-size: 27px;
-        color: #718096;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #f1f5f9;
+        font-size: 22px;
+        line-height: 1;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+        transition: background 0.15s, color 0.15s;
+      }
+
+      .close:hover {
+        background: var(--line);
+        color: var(--ink);
+      }
+
+      .modal-summary {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        border-radius: 16px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        margin-bottom: 20px;
+      }
+
+      .modal-thumb {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        background: var(--line);
+        flex-shrink: 0;
         cursor: pointer;
       }
 
+      .modal-summary-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .modal-summary-info strong {
+        font-size: 15px;
+        color: var(--ink);
+      }
+
+      .modal-summary-info span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
       .form-group {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
 
       .form-group label {
         display: block;
+        font-size: 13.5px;
         font-weight: 600;
-        margin-bottom: 9px;
+        color: #334155;
+        margin-bottom: 8px;
       }
 
       .form-group input,
       .form-group select {
         width: 100%;
-        padding: 14px;
-        border: 1px solid #dce3ed;
-        border-radius: 10px;
+        padding: 13px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
         outline: none;
-        font-size: 14px;
-        background: white;
+        font-size: 14.5px;
+        color: var(--ink);
+        background: #fff;
+        transition: border-color 0.18s, box-shadow 0.18s;
       }
 
-      .form-group input:focus,
+      .form-group input[readonly] {
+        background: var(--bg);
+        color: var(--muted);
+        font-weight: 600;
+      }
+
       .form-group select:focus {
-        border-color: #2864df;
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
       }
 
       .modal-actions {
         display: flex;
         justify-content: flex-end;
-        gap: 12px;
-        margin-top: 28px;
+        gap: 10px;
+        margin-top: 24px;
       }
 
       .btn-cancel,
       .btn-save {
-        border: none;
-        padding: 13px 22px;
-        border-radius: 10px;
-        font-weight: bold;
-        cursor: pointer;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 14.5px;
+        font-weight: 600;
+        transition: background 0.15s, transform 0.15s;
       }
 
       .btn-cancel {
-        background: #edf1f6;
+        background: #f1f5f9;
         color: #475569;
       }
 
+      .btn-cancel:hover {
+        background: var(--line);
+      }
+
       .btn-save {
-        background: #2864df;
-        color: white;
+        background: var(--blue-600);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      }
+
+      .btn-save:hover {
+        background: #1d4ed8;
       }
 
       /* IMAGE POPUP */
       .image-modal .modal-content {
-        max-width: 650px;
-        padding: 20px;
+        max-width: 640px;
+        padding: 24px;
       }
 
       .preview-image {
         width: 100%;
-        max-height: 70vh;
+        max-height: 65vh;
         object-fit: contain;
-        border-radius: 12px;
-        background: #f4f7fb;
+        border-radius: 14px;
+        background: #f1f5f9;
+        border: 1px solid var(--line);
+      }
+
+      .image-footer {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .image-caption {
+        font-size: 14px;
+        color: var(--muted);
       }
 
       .empty {
         text-align: center;
-        padding: 40px;
-        color: #718096;
+        padding: 52px 24px;
+        color: var(--muted);
       }
 
-      @media (max-width: 750px) {
-        .navbar {
-          height: auto;
-          padding: 20px;
+      .empty-icon {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 12px;
+        border-radius: 16px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        display: grid;
+        place-items: center;
+      }
+
+      .empty-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+
+      /* PAGINATION */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+      }
+
+      .page-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 42px;
+        height: 42px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .page-btn:hover {
+        background: var(--blue-50);
+        border-color: var(--blue-500);
+        color: var(--blue-600);
+      }
+
+      .page-btn.active {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #fff;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+      }
+
+      @media (max-width: 1080px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .nav-links {
+          margin-right: 8px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar-inner {
+          padding: 16px 20px;
           flex-wrap: wrap;
-          gap: 20px;
         }
 
         .nav-right {
-          gap: 15px;
+          width: 100%;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .nav-links {
+          margin-right: 0;
           flex-wrap: wrap;
         }
 
         .container {
-          width: 92%;
+          padding: 24px 20px 48px;
+        }
+
+        .page-title {
+          font-size: 26px;
         }
 
         .stats {
           grid-template-columns: 1fr;
+        }
+
+        .search-wrap {
+          max-width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
         }
       }
     </style>
   </head>
 
   <body>
-    <!-- NAVBAR -->
+    <!-- NAVBAR STANDAR LEMARIKITA (TANPA PROFIL) -->
     <header class="navbar">
-      <div class="brand">♧ lemarikita</div>
+      <div class="navbar-inner">
+        <a th:href="@{/verifikasi-donasi}" class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 6a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1" />
+              <path d="M12 11 3.5 17.2a1.5 1.5 0 0 0 .9 2.8h15.2a1.5 1.5 0 0 0 .9-2.8z" />
+            </svg>
+          </span>
+          lemarikita
+        </a>
 
-      <nav class="nav-right">
-        <a th:href="@{/verifikasi-donasi}" class="active">Verifikasi</a>
+        <div class="nav-right">
+          <nav aria-label="Navigasi admin">
+            <ul class="nav-links">
+              <li><a th:href="@{/verifikasi-donasi}" class="active" aria-current="page">Verifikasi</a></li>
+              <li><a th:href="@{/admin/reward}">Reward</a></li>
+              <li><a th:href="@{/admin/voucher}">Voucher</a></li>
+            </ul>
+          </nav>
 
-        <a th:href="@{/admin/reward}">Reward</a>
-
-        <a th:href="@{/admin/voucher}">Voucher</a>
-
-        <form th:action="@{/logout}" method="post">
-          <button type="submit" class="logout-btn">Keluar</button>
-        </form>
-      </nav>
+          <form th:action="@{/logout}" method="post" style="display: inline">
+            <button type="submit" class="logout-btn">Keluar</button>
+          </form>
+        </div>
+      </div>
     </header>
 
     <main class="container">
-      <h1 class="page-title">Verifikasi Donasi</h1>
-      <p class="page-subtitle">Kelola dan verifikasi donasi yang telah diajukan pengguna.</p>
+      <div class="page-header">
+        <div>
+          <span class="admin-badge">Panel Admin · Pemeriksaan Kemasan</span>
+          <h1 class="page-title">Verifikasi Donasi</h1>
+          <p class="page-subtitle">Periksa foto kemasan dan perbarui status kelayakan donasi yang diajukan pengguna.</p>
+        </div>
+      </div>
 
       <!-- STATISTIK -->
-      <section class="stats">
+      <section class="stats" aria-label="Ringkasan verifikasi">
         <div class="stat-card">
-          <div class="stat-icon">▣</div>
+          <div class="stat-icon blue" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
+          </div>
           <div>
-            <p>Total donasi</p>
+            <p>Total Donasi</p>
             <strong th:text="${totalDonasi}">12</strong>
           </div>
         </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div>
+            <p>Menunggu Review</p>
+            <strong id="statWaiting">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <div>
+            <p>Valid</p>
+            <strong id="statValid">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="15" y1="9" x2="9" y2="15" />
+              <line x1="9" y1="9" x2="15" y2="15" />
+            </svg>
+          </div>
+          <div>
+            <p>Ditolak</p>
+            <strong id="statRejected">0</strong>
+          </div>
+        </div>
       </section>
+
+      <!-- FILTER & PENCARIAN -->
+      <div class="toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter status verifikasi">
+          <button type="button" class="filter-tab active" data-filter="ALL" aria-selected="true">Semua <span class="tab-badge" id="countAll">0</span></button>
+          <button type="button" class="filter-tab" data-filter="MENUNGGU_REVIEW" aria-selected="false">Menunggu Review <span class="tab-badge" id="countWaiting">0</span></button>
+          <button type="button" class="filter-tab" data-filter="VALID" aria-selected="false">Valid <span class="tab-badge" id="countValid">0</span></button>
+          <button type="button" class="filter-tab" data-filter="DITOLAK" aria-selected="false">Ditolak <span class="tab-badge" id="countRejected">0</span></button>
+        </div>
+
+        <div class="search-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Cari ID donasi atau tanggal..." aria-label="Cari donasi" />
+        </div>
+      </div>
 
       <!-- TABEL DONASI -->
       <section class="table-wrapper">
@@ -437,99 +1040,176 @@
             <tr>
               <th>Tanggal</th>
               <th>Item Donasi</th>
+              <th>Catatan</th>
               <th>Status</th>
-              <th>Verifikasi</th>
+              <th style="text-align: right">Aksi</th>
             </tr>
           </thead>
 
-          <tbody>
-            <tr th:each="donasi : ${daftarDonasi}">
-              <td th:text="${#temporals.format(donasi.tanggal, 'dd-MM-yyyy')}">30-11-2026</td>
+          <tbody id="donasiTableBody">
+            <tr
+              class="donasi-row"
+              th:each="donasi : ${daftarDonasi}"
+              th:data-id="${donasi.idDonasi}"
+              th:data-tanggal="${#temporals.format(donasi.tanggal, 'dd-MM-yyyy')}"
+              th:data-berat="${donasi.totalBeratGram}"
+              th:data-status="${donasi.verifikasiPengemasan != null ? donasi.verifikasiPengemasan.hasilVerifikasi.name() : 'MENUNGGU_REVIEW'}"
+            >
+              <td>
+                <div class="date-badge">
+                  <span class="date-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                  </span>
+                  <span th:text="${#temporals.format(donasi.tanggal, 'dd-MM-yyyy')}">30-11-2026</span>
+                </div>
+              </td>
 
               <td>
                 <div class="item">
-                  <!--
-                              Sesuaikan fotoKemasan jika foto barang
-                              menggunakan properti lain di modelmu.
-                            -->
-                  <img class="item-image" th:src="${donasi.verifikasiPengemasan != null ? donasi.verifikasiPengemasan.fotoKemasan : ''}" src="/images/placeholder.png" alt="Foto donasi" onclick="bukaGambar(this)" />
+                  <div class="thumb-box" onclick="bukaGambarDariRow(this)" title="Klik untuk memperbesar foto">
+                    <img
+                      class="item-image"
+                      th:src="${donasi.verifikasiPengemasan != null and donasi.verifikasiPengemasan.fotoKemasan != null ? donasi.verifikasiPengemasan.fotoKemasan : '/images/placeholder.png'}"
+                      src="/images/placeholder.png"
+                      onerror="this.onerror=null;this.src='/images/placeholder.png';"
+                      alt="Foto donasi"
+                    />
+                    <span class="thumb-zoom" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+                      </svg>
+                    </span>
+                  </div>
 
                   <div class="item-info">
-                    <strong>Donasi #</strong>
-                    <span th:text="${donasi.idDonasi}">1</span>
-
-                    <br />
-
-                    <span>Berat :</span>
-                    <span th:text="${donasi.totalBeratGram}">400</span>
-                    gram
+                    <div class="item-title">Donasi #<span th:text="${donasi.idDonasi}">1</span></div>
+                    <div class="item-weight">Berat: <strong th:text="${donasi.totalBeratGram}">400</strong> gram</div>
                   </div>
                 </div>
               </td>
 
               <td>
                 <span
-                  class="status"
-                  th:classappend="
-                                ${donasi.verifikasiPengemasan == null
-                                  or donasi.verifikasiPengemasan.hasilVerifikasi.name() == 'MENUNGGU_REVIEW'}
-                                  ? ' status-waiting'
-                                  : (${donasi.verifikasiPengemasan.hasilVerifikasi.name() == 'VALID'}
-                                      ? ' status-valid'
-                                      : ' status-rejected')"
                   th:text="${donasi.verifikasiPengemasan != null
-                                ? donasi.verifikasiPengemasan.hasilVerifikasi
-                                : 'MENUNGGU_REVIEW'}"
+                    and donasi.verifikasiPengemasan.catatan != null
+                    and !#strings.isEmpty(donasi.verifikasiPengemasan.catatan)
+                    ? donasi.verifikasiPengemasan.catatan
+                    : '-'}"
                 >
-                  MENUNGGU_REVIEW
+                  Tidak ada catatan
                 </span>
               </td>
 
               <td>
-                <button type="button" class="btn-edit" th:data-id="${donasi.idDonasi}" onclick="bukaEdit(this)">Edit</button>
+                <span
+                  class="status"
+                  th:classappend="
+                    ${donasi.verifikasiPengemasan == null
+                      or donasi.verifikasiPengemasan.hasilVerifikasi.name() == 'MENUNGGU_REVIEW'}
+                      ? ' status-waiting'
+                      : (${donasi.verifikasiPengemasan.hasilVerifikasi.name() == 'VALID'}
+                          ? ' status-valid'
+                          : ' status-rejected')"
+                  th:text="${donasi.verifikasiPengemasan != null
+                    ? (donasi.verifikasiPengemasan.hasilVerifikasi.name() == 'MENUNGGU_REVIEW'
+                        ? 'Menunggu Review'
+                        : (donasi.verifikasiPengemasan.hasilVerifikasi.name() == 'VALID' ? 'Valid' : 'Ditolak'))
+                    : 'Menunggu Review'}"
+                >
+                  Menunggu Review
+                </span>
+              </td>
+
+              <td style="text-align: right">
+                <button
+                  type="button"
+                  class="btn-edit"
+                  th:data-id="${donasi.idDonasi}"
+                  th:data-status="${donasi.verifikasiPengemasan != null ? donasi.verifikasiPengemasan.hasilVerifikasi.name() : 'MENUNGGU_REVIEW'}"
+                  onclick="bukaEdit(this)"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                  </svg>
+                  Verifikasi
+                </button>
               </td>
             </tr>
 
             <tr th:if="${#lists.isEmpty(daftarDonasi)}">
-              <td colspan="4" class="empty">Belum ada donasi yang perlu diverifikasi.</td>
+              <td colspan="5" class="empty">
+                <div class="empty-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                  </svg>
+                </div>
+                <div class="empty-title">Belum ada donasi masuk</div>
+                <p>Donasi baru yang diajukan pengguna akan muncul di daftar ini.</p>
+              </td>
+            </tr>
+
+            <tr id="emptyFilterRow" style="display: none">
+              <td colspan="4" class="empty">
+                <div class="empty-title">Data tidak ditemukan</div>
+                <p>Tidak ada donasi yang cocok dengan filter atau kata kunci pencarian.</p>
+              </td>
             </tr>
           </tbody>
         </table>
       </section>
+      <!-- PAGINATION -->
+      <div class="pagination" th:if="${donasiPage.totalPages > 1}">
+        <a th:if="${donasiPage.hasPrevious()}" th:href="@{/verifikasi-donasi(page=${donasiPage.number - 1})}" class="page-btn"> Sebelumnya </a>
+
+        <span th:each="i : ${#numbers.sequence(0, donasiPage.totalPages - 1)}">
+          <a th:href="@{/verifikasi-donasi(page=${i})}" th:text="${i + 1}" th:classappend="${i == donasiPage.number} ? ' active' : ''" class="page-btn"> </a>
+        </span>
+
+        <a th:if="${donasiPage.hasNext()}" th:href="@{/verifikasi-donasi(page=${donasiPage.number + 1})}" class="page-btn"> Selanjutnya </a>
+      </div>
     </main>
 
     <!-- POPUP EDIT VERIFIKASI -->
-    <div class="modal" id="editModal">
-      <div class="modal-content">
+    <div class="modal" id="editModal" onclick="tutupEdit()">
+      <div class="modal-content" onclick="event.stopPropagation()">
         <div class="modal-header">
-          <h2>Edit Verifikasi</h2>
-          <button type="button" class="close" onclick="tutupEdit()">&times;</button>
+          <h2>Verifikasi Donasi</h2>
+          <button type="button" class="close" onclick="tutupEdit()" aria-label="Tutup">&times;</button>
+        </div>
+
+        <div class="modal-summary">
+          <img id="modalThumb" class="modal-thumb" src="/images/placeholder.png" alt="Foto kemasan" onclick="bukaGambar(this)" title="Klik untuk memperbesar" />
+          <div class="modal-summary-info">
+            <strong id="modalTitleInfo">Donasi #1</strong>
+            <span id="modalMetaInfo">Tanggal: - · Berat: -</span>
+          </div>
         </div>
 
         <form th:action="@{/admin/verifikasi/simpan}" method="post">
-          <!-- ID DONASI -->
           <div class="form-group">
-            <label>ID Donasi</label>
+            <label for="modalIdDonasi">ID Donasi</label>
             <input type="text" id="modalIdDonasi" readonly />
             <input type="hidden" name="idDonasi" id="inputIdDonasi" readonly />
           </div>
 
-          <!-- STATUS VERIFIKASI -->
           <div class="form-group">
-            <label for="hasilVerifikasi"> Hasil Verifikasi </label>
-
+            <label for="hasilVerifikasi">Hasil Verifikasi</label>
             <select id="hasilVerifikasi" name="hasilVerifikasi" required>
               <option value="MENUNGGU_REVIEW">Menunggu Review</option>
-
-              <option value="VALID">Valid</option>
-
-              <option value="DITOLAK">Ditolak</option>
+              <option value="VALID">Valid (Kemasan Layak &amp; Sesuai)</option>
+              <option value="DITOLAK">Ditolak (Tidak Memenuhi Syarat)</option>
             </select>
           </div>
 
           <div class="modal-actions">
             <button type="button" class="btn-cancel" onclick="tutupEdit()">Batal</button>
-
             <button type="submit" class="btn-save">Simpan Perubahan</button>
           </div>
         </form>
@@ -540,21 +1220,41 @@
     <div class="modal image-modal" id="imageModal" onclick="tutupGambar()">
       <div class="modal-content" onclick="event.stopPropagation()">
         <div class="modal-header">
-          <h2>Foto Donasi</h2>
-          <button type="button" class="close" onclick="tutupGambar()">&times;</button>
+          <h2>Pratinjau Foto Kemasan</h2>
+          <button type="button" class="close" onclick="tutupGambar()" aria-label="Tutup">&times;</button>
         </div>
 
         <img id="previewImage" class="preview-image" src="" alt="Preview foto donasi" />
+
+        <div class="image-footer">
+          <span class="image-caption" id="previewCaption">Foto kemasan donasi</span>
+          <button type="button" class="btn-save" id="previewVerifyBtn" style="display: none">Verifikasi Donasi Ini</button>
+        </div>
       </div>
     </div>
 
     <script>
-      // POPUP EDIT
+      var activeImageRow = null;
+
       function bukaEdit(button) {
         const id = button.dataset.id;
+        const row = button.closest("tr");
+        const status = button.dataset.status || (row && row.dataset.status) || "MENUNGGU_REVIEW";
 
         document.getElementById("modalIdDonasi").value = id;
         document.getElementById("inputIdDonasi").value = id;
+
+        const select = document.getElementById("hasilVerifikasi");
+        select.value = status;
+
+        if (row) {
+          const img = row.querySelector(".item-image");
+          const tanggal = row.dataset.tanggal || "-";
+          const berat = row.dataset.berat || "-";
+          document.getElementById("modalThumb").src = img ? img.src : "/images/placeholder.png";
+          document.getElementById("modalTitleInfo").textContent = "Donasi #" + id;
+          document.getElementById("modalMetaInfo").textContent = "Tanggal: " + tanggal + " · Berat: " + berat + " gram";
+        }
 
         document.getElementById("editModal").classList.add("show");
       }
@@ -563,11 +1263,31 @@
         document.getElementById("editModal").classList.remove("show");
       }
 
-      // POPUP GAMBAR
-      function bukaGambar(image) {
-        if (!image.src || image.src.endsWith("/")) return;
+      function bukaGambarDariRow(wrapper) {
+        const image = wrapper.querySelector(".item-image");
+        const row = wrapper.closest("tr");
+        activeImageRow = row;
+
+        if (!image || !image.src || image.src.endsWith("/")) return;
 
         document.getElementById("previewImage").src = image.src;
+        if (row) {
+          document.getElementById("previewCaption").textContent = "Donasi #" + (row.dataset.id || "-") + " · Berat " + (row.dataset.berat || "-") + " gram";
+          document.getElementById("previewVerifyBtn").style.display = "inline-block";
+        } else {
+          document.getElementById("previewCaption").textContent = "Foto kemasan donasi";
+          document.getElementById("previewVerifyBtn").style.display = "none";
+        }
+
+        document.getElementById("imageModal").classList.add("show");
+      }
+
+      function bukaGambar(image) {
+        if (!image.src || image.src.endsWith("/")) return;
+        activeImageRow = null;
+        document.getElementById("previewImage").src = image.src;
+        document.getElementById("previewCaption").textContent = "Foto kemasan donasi";
+        document.getElementById("previewVerifyBtn").style.display = "none";
         document.getElementById("imageModal").classList.add("show");
       }
 
@@ -575,13 +1295,84 @@
         document.getElementById("imageModal").classList.remove("show");
       }
 
-      // TUTUP POPUP DENGAN TOMBOL ESC
+      document.getElementById("previewVerifyBtn").addEventListener("click", function () {
+        if (!activeImageRow) return;
+        const editBtn = activeImageRow.querySelector(".btn-edit");
+        tutupGambar();
+        if (editBtn) bukaEdit(editBtn);
+      });
+
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
           tutupEdit();
           tutupGambar();
         }
       });
+
+      (function () {
+        const rows = Array.from(document.querySelectorAll(".donasi-row"));
+        const filterTabs = document.querySelectorAll(".filter-tab");
+        const searchInput = document.getElementById("searchInput");
+        const emptyFilterRow = document.getElementById("emptyFilterRow");
+
+        let countWaiting = 0;
+        let countValid = 0;
+        let countRejected = 0;
+
+        rows.forEach(function (row) {
+          const st = (row.dataset.status || "MENUNGGU_REVIEW").toUpperCase();
+          if (st === "VALID") countValid++;
+          else if (st === "DITOLAK") countRejected++;
+          else countWaiting++;
+        });
+
+        document.getElementById("statWaiting").textContent = countWaiting;
+        document.getElementById("statValid").textContent = countValid;
+        document.getElementById("statRejected").textContent = countRejected;
+
+        document.getElementById("countAll").textContent = rows.length;
+        document.getElementById("countWaiting").textContent = countWaiting;
+        document.getElementById("countValid").textContent = countValid;
+        document.getElementById("countRejected").textContent = countRejected;
+
+        let activeFilter = "ALL";
+
+        function applyFilter() {
+          if (rows.length === 0) return;
+          const q = (searchInput.value || "").trim().toLowerCase();
+          let visible = 0;
+
+          rows.forEach(function (row) {
+            const st = (row.dataset.status || "MENUNGGU_REVIEW").toUpperCase();
+            const matchStatus = activeFilter === "ALL" || st === activeFilter;
+            const text = (row.textContent || "").toLowerCase();
+            const matchQuery = !q || text.includes(q);
+            const show = matchStatus && matchQuery;
+
+            row.style.display = show ? "" : "none";
+            if (show) visible++;
+          });
+
+          if (emptyFilterRow) {
+            emptyFilterRow.style.display = visible === 0 ? "" : "none";
+          }
+        }
+
+        filterTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            filterTabs.forEach(function (t) {
+              t.classList.remove("active");
+              t.setAttribute("aria-selected", "false");
+            });
+            tab.classList.add("active");
+            tab.setAttribute("aria-selected", "true");
+            activeFilter = tab.dataset.filter;
+            applyFilter();
+          });
+        });
+
+        searchInput.addEventListener("input", applyFilter);
+      })();
     </script>
   </body>
 </html>

@@ -3,357 +3,1014 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manajemen Reward - LemariKita</title>
+    <title>Manajemen Reward - lemarikita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <style>
+      :root {
+        --blue-600: #2563eb;
+        --blue-500: #3b82f6;
+        --blue-400: #2f9bf4;
+        --blue-100: #dbeafe;
+        --blue-50: #eff6ff;
+        --amber-50: #fffbeb;
+        --amber-100: #fef3c7;
+        --amber-700: #b45309;
+        --green-50: #ecfdf5;
+        --green-100: #dcfce7;
+        --green-700: #15803d;
+        --red-50: #fef2f2;
+        --red-100: #fee2e2;
+        --red-600: #dc2626;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+        --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.03);
+        --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+      }
+
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
-        font-family: Arial, sans-serif;
       }
 
       body {
-        background: #f7f9fc;
-        color: #172033;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
       }
 
-      /* NAVBAR */
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        align-items: start;
+      }
+
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+      }
+
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--blue-500);
+        outline-offset: 2px;
+      }
+
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* NAVBAR STANDAR LEMARIKITA (TANPA PROFIL) */
       .navbar {
-        min-height: 95px;
-        background: white;
-        border-bottom: 1px solid #e5eaf0;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .navbar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 20px 40px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 5.3%;
+        gap: 24px;
       }
 
       .brand {
-        color: #2864df;
-        font-size: 25px;
-        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--blue-600);
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--blue-600);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+
+      .brand-logo .icon {
+        width: 22px;
+        height: 22px;
       }
 
       .nav-right {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 8px;
       }
 
-      .nav-right a {
-        text-decoration: none;
-        color: #172033;
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        list-style: none;
+        margin-right: 16px;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 8px 19px;
+        border-radius: 999px;
         font-weight: 500;
-        padding: 14px 23px;
-        border-radius: 30px;
+        font-size: 15px;
+        transition: background 0.15s ease, color 0.15s ease;
       }
 
-      .nav-right a.active {
-        color: #2864df;
-        background: #e5efff;
+      .nav-links a:hover {
+        background: var(--blue-50);
+      }
+
+      .nav-links a.active {
+        background: var(--blue-100);
+        color: var(--blue-600);
+        font-weight: 600;
       }
 
       .logout-btn {
-        padding: 12px 22px;
+        padding: 10px 20px;
         border-radius: 999px;
         background: #ef4444;
-        color: white;
+        color: #fff;
         font-weight: 600;
         font-size: 15px;
         border: 0;
         cursor: pointer;
+        transition: background 0.2s, transform 0.15s;
       }
 
       .logout-btn:hover {
         background: #dc2626;
       }
 
+      .logout-btn:active {
+        transform: scale(0.96);
+      }
+
+      .logout-btn:focus-visible {
+        outline: 3px solid #fca5a5;
+        outline-offset: 2px;
+      }
+
       /* MAIN */
       .container {
-        width: 89.5%;
-        max-width: 1500px;
-        margin: 35px auto;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 36px 40px 64px;
+      }
+
+      /* PAGE HEADER */
+      .page-header {
+        margin-bottom: 28px;
+      }
+
+      .admin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--blue-100);
+        color: var(--blue-600);
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 10px;
       }
 
       .page-title {
-        font-size: 28px;
-        margin-bottom: 8px;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        color: var(--ink);
+        margin-bottom: 6px;
       }
 
       .page-subtitle {
-        color: #718096;
-        margin-bottom: 30px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      /* ALERTS */
+      .alert {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        margin-bottom: 22px;
+        font-size: 14.5px;
+        font-weight: 500;
+        border: 1px solid transparent;
+      }
+
+      .alert-body {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .alert.success {
+        background: var(--green-50);
+        color: var(--green-700);
+        border-color: #bbf7d0;
+      }
+
+      .alert.error {
+        background: var(--red-50);
+        color: var(--red-600);
+        border-color: #fecaca;
+      }
+
+      .alert-close {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        opacity: 0.7;
+        transition: opacity 0.15s, background 0.15s;
+      }
+
+      .alert-close:hover {
+        opacity: 1;
+        background: rgba(15, 23, 42, 0.06);
+      }
+
+      /* STATISTICS */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+
+      .stat-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        border-color: #cbd5e1;
+      }
+
+      .stat-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .stat-icon.blue {
+        background: var(--blue-50);
+        color: var(--blue-600);
+      }
+
+      .stat-icon.amber {
+        background: var(--amber-50);
+        color: var(--amber-700);
+      }
+
+      .stat-icon.green {
+        background: var(--green-50);
+        color: var(--green-700);
+      }
+
+      .stat-card p {
+        color: var(--muted);
+        font-size: 13.5px;
+        font-weight: 500;
+        margin-bottom: 3px;
+      }
+
+      .stat-card strong {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.02em;
       }
 
       /* CARD */
       .card {
-        background: white;
-        border: 1px solid #e4eaf0;
-        border-radius: 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
         padding: 28px;
         margin-bottom: 28px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+
+      .card-title-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        display: grid;
+        place-items: center;
       }
 
       .card h2 {
-        font-size: 21px;
-        margin-bottom: 24px;
-        color: #172033;
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.01em;
       }
 
-      /* FORM */
+      .card-desc {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* FORM TAMBAH REWARD */
       .form-grid {
         display: grid;
-        grid-template-columns: 2fr 1fr 1.5fr;
+        grid-template-columns: 2fr 1.1fr 1.5fr;
         gap: 18px;
+        align-items: start;
       }
 
       .form-group label {
         display: block;
         font-weight: 600;
-        margin-bottom: 9px;
-        font-size: 14px;
+        margin-bottom: 8px;
+        font-size: 13.5px;
+        color: #334155;
       }
 
       .form-group input,
       .form-group select {
         width: 100%;
-        padding: 14px;
-        border: 1px solid #dce3ed;
-        border-radius: 10px;
+        padding: 13px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
         outline: none;
-        font-size: 14px;
-        background: white;
+        font-size: 14.5px;
+        background: #fff;
+        color: var(--ink);
+        transition: border-color 0.18s, box-shadow 0.18s;
+      }
+
+      .form-group input::placeholder {
+        color: #94a3b8;
       }
 
       .form-group input:focus,
       .form-group select:focus {
-        border-color: #2864df;
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      }
+
+      .preset-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .preset-btn {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--amber-50);
+        border: 1px solid #fde68a;
+        color: var(--amber-700);
+        font-size: 12px;
+        font-weight: 600;
+        transition: background 0.15s, transform 0.12s;
+      }
+
+      .preset-btn:hover {
+        background: var(--amber-100);
+        transform: translateY(-1px);
+      }
+
+      .form-footer {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1px solid #f1f5f9;
+        display: flex;
+        justify-content: flex-end;
       }
 
       .btn-primary {
-        margin-top: 22px;
-        background: #2864df;
-        color: white;
-        border: none;
-        padding: 14px 23px;
-        border-radius: 10px;
-        font-weight: bold;
-        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--blue-600);
+        color: #fff;
+        border: 0;
+        padding: 13px 24px;
+        border-radius: 12px;
+        font-size: 14.5px;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
       }
 
       .btn-primary:hover {
-        background: #1e50bd;
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      /* SEARCH BOX */
+      .search-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 310px;
+      }
+
+      .search-wrap svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 10px 16px 10px 40px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--bg);
+        font-size: 14px;
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+      }
+
+      .search-input::placeholder {
+        color: #94a3b8;
+      }
+
+      .search-input:focus {
+        background: #fff;
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
       }
 
       /* TABLE */
       .table-wrapper {
         overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 16px;
       }
 
       table {
         width: 100%;
         border-collapse: collapse;
-        min-width: 900px;
+        min-width: 960px;
       }
 
       thead {
-        background: #f0f4f9;
+        background: #f8fafc;
       }
 
       th {
         text-align: left;
-        padding: 20px;
-        color: #64748b;
-        font-weight: 600;
+        padding: 15px 18px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid var(--line);
+      }
+
+      tbody tr {
+        transition: background 0.15s ease;
+      }
+
+      tbody tr:hover {
+        background: #f8fbff;
       }
 
       td {
-        padding: 20px;
-        border-top: 1px solid #e9edf2;
+        padding: 16px 18px;
+        border-top: 1px solid #f1f5f9;
         vertical-align: middle;
-        font-size: 14px;
+        font-size: 14.5px;
+      }
+
+      tbody tr:first-child td {
+        border-top: 0;
+      }
+
+      .row-num {
+        font-weight: 600;
+        color: var(--muted);
+        width: 52px;
+      }
+
+      .user-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .user-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--blue-100);
+        color: var(--blue-600);
+        font-size: 13px;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        text-transform: uppercase;
       }
 
       .user-info strong {
         display: block;
-        margin-bottom: 5px;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--ink);
       }
 
       .user-info small {
-        color: #718096;
+        display: block;
+        font-size: 12.5px;
+        color: var(--muted);
       }
 
-      /* EDIT FORM */
+      .date-text {
+        color: #475569;
+        font-size: 13.5px;
+        white-space: nowrap;
+      }
+
+      .poin-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--amber-50);
+        color: var(--amber-700);
+        border: 1px solid #fde68a;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .jenis-pill {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      /* INLINE EDIT FORM */
       .edit-form {
         display: flex;
         align-items: center;
         gap: 8px;
-        min-width: 260px;
       }
 
       .edit-form input {
-        width: 75px;
-        padding: 11px;
-        border: 1px solid #dce3ed;
-        border-radius: 8px;
+        width: 84px;
+        padding: 9px 11px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        background: #fff;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
       }
 
       .edit-form select {
-        width: 125px;
-        padding: 11px;
-        border: 1px solid #dce3ed;
-        border-radius: 8px;
+        width: 145px;
+        padding: 9px 11px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: 13.5px;
+        background: #fff;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+
+      .edit-form input:focus,
+      .edit-form select:focus {
+        border-color: var(--blue-600);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
       }
 
       .btn-edit {
-        background: #dfebff;
-        color: #2864df;
-        border: none;
-        padding: 12px 17px;
-        border-radius: 9px;
-        font-weight: bold;
-        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        border: 1px solid var(--blue-100);
+        padding: 9px 14px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: all 0.15s ease;
       }
 
       .btn-edit:hover {
-        background: #cbdfff;
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #fff;
       }
 
       .btn-delete {
-        background: #ffe7e7;
-        color: #c93636;
-        border: none;
-        padding: 12px 17px;
-        border-radius: 9px;
-        font-weight: bold;
-        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--red-50);
+        color: var(--red-600);
+        border: 1px solid var(--red-100);
+        padding: 9px 14px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: all 0.15s ease;
       }
 
       .btn-delete:hover {
-        background: #ffd5d5;
+        background: var(--red-600);
+        border-color: var(--red-600);
+        color: #fff;
       }
 
-      /* ALERT */
-      .alert {
-        padding: 15px 18px;
-        border-radius: 10px;
-        margin-bottom: 20px;
-      }
-
-      .success {
-        background: #e1f7eb;
-        color: #16834a;
-      }
-
-      .error {
-        background: #ffe7e7;
-        color: #c93636;
-      }
-
+      /* EMPTY STATE */
       .empty {
         text-align: center;
-        padding: 40px;
-        color: #718096;
+        padding: 52px 24px;
+        color: var(--muted);
       }
 
-      @media (max-width: 900px) {
-        .navbar {
-          padding: 20px;
-          flex-wrap: wrap;
-          gap: 15px;
-        }
+      .empty-icon {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 12px;
+        border-radius: 16px;
+        background: var(--amber-50);
+        color: var(--amber-700);
+        display: grid;
+        place-items: center;
+      }
 
-        .nav-right {
-          flex-wrap: wrap;
-          gap: 8px;
-        }
+      .empty-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
 
-        .container {
-          width: 92%;
+      @media (max-width: 1024px) {
+        .stats {
+          grid-template-columns: 1fr;
         }
 
         .form-grid {
           grid-template-columns: 1fr;
         }
       }
+
+      @media (max-width: 768px) {
+        .navbar-inner {
+          padding: 16px 20px;
+          flex-wrap: wrap;
+        }
+
+        .nav-right {
+          width: 100%;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .nav-links {
+          margin-right: 0;
+          flex-wrap: wrap;
+        }
+
+        .container {
+          padding: 24px 20px 48px;
+        }
+
+        .card {
+          padding: 20px;
+        }
+
+        .page-title {
+          font-size: 26px;
+        }
+
+        .search-wrap {
+          max-width: 100%;
+        }
+
+        .btn-primary {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
     </style>
   </head>
 
   <body>
-    <!-- NAVBAR -->
+    <!-- NAVBAR STANDAR LEMARIKITA (TANPA PROFIL) -->
     <header class="navbar">
-      <div class="brand">♧ lemarikita</div>
+      <div class="navbar-inner">
+        <a th:href="@{/verifikasi-donasi}" class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 6a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1" />
+              <path d="M12 11 3.5 17.2a1.5 1.5 0 0 0 .9 2.8h15.2a1.5 1.5 0 0 0 .9-2.8z" />
+            </svg>
+          </span>
+          lemarikita
+        </a>
 
-      <nav class="nav-right">
-        <a th:href="@{/verifikasi-donasi}">Verifikasi</a>
+        <div class="nav-right">
+          <nav aria-label="Navigasi admin">
+            <ul class="nav-links">
+              <li><a th:href="@{/verifikasi-donasi}">Verifikasi</a></li>
+              <li><a th:href="@{/admin/reward}" class="active" aria-current="page">Reward</a></li>
+              <li><a th:href="@{/admin/voucher}">Voucher</a></li>
+            </ul>
+          </nav>
 
-        <a th:href="@{/admin/reward}" class="active">Reward</a>
-
-        <a th:href="@{/admin/voucher}">Voucher</a>
-
-        <form th:action="@{/logout}" method="post">
-          <button type="submit" class="logout-btn">Keluar</button>
-        </form>
-      </nav>
+          <form th:action="@{/logout}" method="post" style="display: inline">
+            <button type="submit" class="logout-btn">Keluar</button>
+          </form>
+        </div>
+      </div>
     </header>
 
     <main class="container">
-      <h1 class="page-title">Manajemen Reward</h1>
-      <p class="page-subtitle">Kelola pemberian poin reward kepada pengguna LemariKita.</p>
+      <div class="page-header">
+        <span class="admin-badge">Panel Admin · Apresiasi Donatur</span>
+        <h1 class="page-title">Manajemen Reward</h1>
+        <p class="page-subtitle">Kelola pemberian, penyesuaian, dan riwayat poin reward pengguna LemariKita.</p>
+      </div>
 
       <!-- NOTIFIKASI -->
-      <div th:if="${sukses}" class="alert success" th:text="${sukses}"></div>
+      <div th:if="${sukses}" class="alert success" role="status">
+        <div class="alert-body">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          <span th:text="${sukses}"></span>
+        </div>
+        <button type="button" class="alert-close" onclick="this.parentElement.remove()" aria-label="Tutup notifikasi">&times;</button>
+      </div>
 
-      <div th:if="${gagal}" class="alert error" th:text="${gagal}"></div>
+      <div th:if="${gagal}" class="alert error" role="alert">
+        <div class="alert-body">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span th:text="${gagal}"></span>
+        </div>
+        <button type="button" class="alert-close" onclick="this.parentElement.remove()" aria-label="Tutup notifikasi">&times;</button>
+      </div>
+
+      <!-- STATISTIK RINGKAS -->
+      <section class="stats" aria-label="Ringkasan reward">
+        <div class="stat-card">
+          <div class="stat-icon blue" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12" />
+              <rect x="2" y="7" width="20" height="5" />
+              <line x1="12" y1="22" x2="12" y2="7" />
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+            </svg>
+          </div>
+          <div>
+            <p>Total Pemberian Reward</p>
+            <strong id="statTotalCount" th:text="${#lists.size(daftarReward)}">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon amber" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+            </svg>
+          </div>
+          <div>
+            <p>Total Poin Disalurkan</p>
+            <strong id="statTotalPoin">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div>
+            <p>Pengguna Penerima</p>
+            <strong id="statUniqueUsers">0</strong>
+          </div>
+        </div>
+      </section>
 
       <!-- TAMBAH REWARD -->
-      <section class="card">
-        <h2>Tambah Reward</h2>
+      <section class="card" aria-labelledby="judul-tambah">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v8M8 12h8" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="judul-tambah">Tambah Reward</h2>
+              <p class="card-desc">Pilih pengguna dan tentukan jumlah poin beserta kategori reward yang diberikan.</p>
+            </div>
+          </div>
+        </div>
 
         <form th:action="@{/admin/reward/tambah}" method="post">
           <div class="form-grid">
+            <!-- PILIH PENGGUNA -->
             <div class="form-group">
-              <label>Pilih Pengguna</label>
+              <label for="selectUser">Pilih Pengguna</label>
 
-              <select name="idUser" required>
-                <option value="">Pilih pengguna</option>
+              <select id="selectUser" name="idUser" required>
+                <option value="">-- Pilih pengguna --</option>
 
-                <option
-                  th:each="user : ${daftarUser}"
-                  th:value="${user.idUser}"
-                  th:text="${user.nama +
-                    (user.profil != null
-                      ? ' - ' + user.profil.username
-                      : '')}"
-                ></option>
+                <option th:each="user : ${daftarUser}" th:value="${user.idUser}" th:text="${user.nama + (user.profil != null ? ' - @' + user.profil.username : '')}"></option>
               </select>
             </div>
 
+            <!-- PILIH DONASI -->
             <div class="form-group">
-              <label>Jumlah Poin</label>
+              <label for="selectDonasi">Pilih Donasi</label>
 
-              <input type="number" name="poin" min="1" required placeholder="Contoh: 100" />
+              <select id="selectDonasi" name="idDonasi" required disabled>
+                <option value="">-- Pilih pengguna terlebih dahulu --</option>
+
+                <option th:each="donasi : ${daftarDonasi}" th:value="${donasi.idDonasi}" th:attr="data-user=${donasi.user.idUser}" th:text="${'Donasi #' + donasi.idDonasi}"></option>
+              </select>
             </div>
 
+            <!-- JUMLAH POIN -->
             <div class="form-group">
-              <label>Jenis Reward</label>
+              <label for="inputPoin">Jumlah Poin</label>
 
-              <select name="jenisReward" required>
-                <option value="">Pilih jenis reward</option>
+              <input type="number" id="inputPoin" name="poin" min="1" required placeholder="Contoh: 100" />
+
+              <div class="preset-pills">
+                <button type="button" class="preset-btn" data-poin="50">+50</button>
+                <button type="button" class="preset-btn" data-poin="100">+100</button>
+                <button type="button" class="preset-btn" data-poin="250">+250</button>
+                <button type="button" class="preset-btn" data-poin="500">+500</button>
+              </div>
+            </div>
+
+            <!-- JENIS REWARD -->
+            <div class="form-group">
+              <label for="selectJenis">Jenis Reward</label>
+
+              <select id="selectJenis" name="jenisReward" required>
+                <option value="">-- Pilih jenis reward --</option>
 
                 <option th:each="jenis : ${daftarJenisReward}" th:value="${jenis}" th:text="${jenis}"></option>
               </select>
             </div>
           </div>
 
-          <button type="submit" class="btn-primary">+ Berikan Reward</button>
+          <div class="form-footer">
+            <button type="submit" class="btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Berikan Reward
+            </button>
+          </div>
         </form>
       </section>
 
       <!-- DAFTAR REWARD -->
-      <section class="card">
-        <h2>Daftar Reward Pengguna</h2>
+      <section class="card" aria-labelledby="judul-daftar">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="judul-daftar">Daftar Reward Pengguna</h2>
+              <p class="card-desc">Ubah jumlah poin, kategori reward, atau hapus riwayat reward bila diperlukan.</p>
+            </div>
+          </div>
+
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="searchReward" class="search-input" placeholder="Cari pengguna atau jenis reward..." aria-label="Cari reward" />
+          </div>
+        </div>
 
         <div class="table-wrapper">
           <table>
@@ -365,72 +1022,201 @@
                 <th>Poin</th>
                 <th>Jenis Reward</th>
                 <th>Edit Reward</th>
-                <th>Hapus</th>
+                <th style="text-align: right">Hapus</th>
               </tr>
             </thead>
 
-            <tbody>
-              <tr th:each="reward, iter : ${daftarReward}">
-                <td th:text="${iter.count}"></td>
+            <tbody id="rewardTableBody">
+              <tr class="reward-row" th:each="reward, iter : ${daftarReward}" th:data-poin="${reward.poin}" th:data-user="${reward.user != null ? reward.user.idUser : ''}">
+                <td class="row-num" th:text="${iter.count}">1</td>
 
-                <td class="user-info">
-                  <strong
-                    th:text="${reward.user != null
-                      ? reward.user.nama
-                      : 'Pengguna tidak tersedia'}"
-                  >
-                  </strong>
-
-                  <small
-                    th:text="${reward.user != null
-                      and reward.user.profil != null
-                      ? reward.user.profil.username
-                      : 'Profil tidak tersedia'}"
-                  >
-                  </small>
+                <td>
+                  <div class="user-cell">
+                    <span class="user-avatar" aria-hidden="true" th:text="${reward.user != null and reward.user.nama != null and #strings.length(reward.user.nama) > 0 ? #strings.substring(reward.user.nama, 0, 1) : '?'}">U</span>
+                    <div class="user-info">
+                      <strong th:text="${reward.user != null ? reward.user.nama : 'Pengguna tidak tersedia'}">Nama Pengguna</strong>
+                      <small th:text="${reward.user != null and reward.user.profil != null ? '@' + reward.user.profil.username : 'Profil tidak tersedia'}">@username</small>
+                    </div>
+                  </div>
                 </td>
 
-                <td
-                  th:text="${#temporals.format(
-                    reward.tanggal, 'dd-MM-yyyy HH:mm')}"
-                ></td>
+                <td class="date-text" th:text="${#temporals.format(reward.tanggal, 'dd-MM-yyyy HH:mm')}">01-12-2026 10:00</td>
 
-                <td th:text="${reward.poin} + ' poin'"></td>
+                <td>
+                  <span class="poin-pill">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+                    </svg>
+                    <span th:text="'+' + ${reward.poin} + ' poin'">+100 poin</span>
+                  </span>
+                </td>
 
-                <td th:text="${reward.jenisReward}"></td>
+                <td>
+                  <span class="jenis-pill" th:text="${reward.jenisReward}">DONASI</span>
+                </td>
 
                 <!-- EDIT REWARD -->
                 <td>
                   <form th:action="@{/admin/reward/update}" method="post" class="edit-form">
                     <input type="hidden" name="idReward" th:value="${reward.idReward}" />
 
-                    <input type="number" name="poin" min="1" th:value="${reward.poin}" required />
+                    <input type="number" name="poin" min="1" th:value="${reward.poin}" aria-label="Jumlah poin" required />
 
-                    <select name="jenisReward" required>
+                    <select name="jenisReward" aria-label="Jenis reward" required>
                       <option th:each="jenis : ${daftarJenisReward}" th:value="${jenis}" th:text="${jenis}" th:selected="${jenis == reward.jenisReward}"></option>
                     </select>
 
-                    <button type="submit" class="btn-edit">Simpan</button>
+                    <button type="submit" class="btn-edit">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                      Simpan
+                    </button>
                   </form>
                 </td>
 
                 <!-- HAPUS REWARD -->
-                <td>
-                  <form th:action="@{/admin/reward/hapus}" method="post" onsubmit="return confirm('Yakin ingin menghapus reward ini?')">
+                <td style="text-align: right">
+                  <form th:action="@{/admin/reward/hapus}" method="post" onsubmit="return confirm('Yakin ingin menghapus reward ini?')" style="display: inline">
                     <input type="hidden" name="idReward" th:value="${reward.idReward}" />
 
-                    <button type="submit" class="btn-delete">Hapus</button>
+                    <button type="submit" class="btn-delete">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg>
+                      Hapus
+                    </button>
                   </form>
                 </td>
               </tr>
 
               <tr th:if="${#lists.isEmpty(daftarReward)}">
-                <td colspan="7" class="empty">Belum ada reward yang diberikan.</td>
+                <td colspan="7" class="empty">
+                  <div class="empty-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+                    </svg>
+                  </div>
+                  <div class="empty-title">Belum ada reward yang diberikan</div>
+                  <p>Gunakan formulir di atas untuk mulai memberikan poin reward kepada pengguna.</p>
+                </td>
+              </tr>
+
+              <tr id="emptySearchRow" style="display: none">
+                <td colspan="7" class="empty">
+                  <div class="empty-title">Data tidak ditemukan</div>
+                  <p>Tidak ada riwayat reward yang cocok dengan kata kunci pencarianmu.</p>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
     </main>
+
+    <script>
+      (function () {
+        // Tombol preset poin cepat
+        var inputPoin = document.getElementById("inputPoin");
+        document.querySelectorAll(".preset-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (inputPoin) {
+              inputPoin.value = btn.dataset.poin;
+              inputPoin.focus();
+            }
+          });
+        });
+
+        // Hitung statistik ringkas dari baris tabel
+        var rows = Array.prototype.slice.call(document.querySelectorAll(".reward-row"));
+        var totalPoin = 0;
+        var uniqueUsers = {};
+
+        rows.forEach(function (row) {
+          var poin = parseInt(row.dataset.poin || "0", 10);
+          if (!isNaN(poin)) totalPoin += poin;
+          var uid = row.dataset.user;
+          if (uid) uniqueUsers[uid] = true;
+        });
+
+        var statTotalPoin = document.getElementById("statTotalPoin");
+        var statUniqueUsers = document.getElementById("statUniqueUsers");
+        if (statTotalPoin) statTotalPoin.textContent = totalPoin.toLocaleString("id-ID") + " poin";
+        if (statUniqueUsers) statUniqueUsers.textContent = Object.keys(uniqueUsers).length;
+
+        // Pencarian real-time di tabel
+        var searchInput = document.getElementById("searchReward");
+        var emptySearchRow = document.getElementById("emptySearchRow");
+
+        if (searchInput && rows.length > 0) {
+          searchInput.addEventListener("input", function () {
+            var q = (searchInput.value || "").trim().toLowerCase();
+            var visible = 0;
+
+            rows.forEach(function (row) {
+              var text = (row.textContent || "").toLowerCase();
+              var show = !q || text.indexOf(q) !== -1;
+              row.style.display = show ? "" : "none";
+              if (show) visible++;
+            });
+
+            if (emptySearchRow) {
+              emptySearchRow.style.display = visible === 0 ? "" : "none";
+            }
+          });
+        }
+      })();
+
+      // Filter donasi berdasarkan pengguna yang dipilih
+      var selectUser = document.getElementById("selectUser");
+      var selectDonasi = document.getElementById("selectDonasi");
+
+      if (selectUser && selectDonasi) {
+        var semuaDonasi = Array.from(selectDonasi.options)
+          .slice(1)
+          .map(function (option) {
+            return option.cloneNode(true);
+          });
+
+        selectUser.addEventListener("change", function () {
+          var idUser = this.value;
+
+          selectDonasi.innerHTML = "";
+
+          var defaultOption = document.createElement("option");
+
+          if (!idUser) {
+            defaultOption.value = "";
+            defaultOption.textContent = "-- Pilih pengguna terlebih dahulu --";
+
+            selectDonasi.appendChild(defaultOption);
+            selectDonasi.disabled = true;
+            return;
+          }
+
+          defaultOption.value = "";
+          defaultOption.textContent = "-- Pilih donasi --";
+
+          selectDonasi.appendChild(defaultOption);
+
+          var donasiUser = semuaDonasi.filter(function (option) {
+            return option.dataset.user === idUser;
+          });
+
+          donasiUser.forEach(function (option) {
+            selectDonasi.appendChild(option);
+          });
+
+          if (donasiUser.length > 0) {
+            selectDonasi.disabled = false;
+          } else {
+            defaultOption.textContent = "-- Pengguna belum memiliki donasi --";
+
+            selectDonasi.disabled = true;
+          }
+        });
+      }
+    </script>
   </body>
 </html>

@@ -230,7 +230,7 @@
         <div class="actions">
           <a th:if="${session.Peran == T(com.example.lemarikita.model.PeranUser).ADMIN}" href="/verifikasi-donasi" class="btn-primary"> Oke </a>
 
-          <a th:unless="${session.Peran == T(com.example.lemarikita.model.PeranUser).ADMIN}" href="/beranda" class="btn-primary"> Oke </a>
+          <a th:unless="${session.Peran == T(com.example.lemarikita.model.PeranUser).ADMIN}" href="/home" class="btn-primary"> Oke </a>
         </div>
       </section>
     </main>

@@ -17,86 +17,103 @@ public class RewardController {
     private final RewardRepository rewardRepository;
     private final UserRepository userRepository;
     private final ProfilRepository profilRepository;
+    private final DonasiRepository donasiRepository;
 
     public RewardController(
             RewardRepository rewardRepository,
             UserRepository userRepository,
-            ProfilRepository profilRepository) {
+            ProfilRepository profilRepository,
+            DonasiRepository donasiRepository) {
 
         this.rewardRepository = rewardRepository;
         this.userRepository = userRepository;
         this.profilRepository = profilRepository;
+        this.donasiRepository = donasiRepository;
+    }
+
+    private boolean isAdmin(HttpSession session) {
+        return session.getAttribute("Login") != null
+                && PeranUser.ADMIN.equals(session.getAttribute("Peran"));
     }
 
     // READ
     @GetMapping("/admin/reward")
     public String tampilkanReward(HttpSession session, Model model) {
-
-        if (session.getAttribute("Login") == null ||
-            !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
+    
+        if (!isAdmin(session)) {
             return "redirect:/admin";
         }
-
+    
         model.addAttribute("daftarReward", rewardRepository.findAll());
         model.addAttribute("daftarUser", userRepository.findAll());
+        model.addAttribute("daftarDonasi", donasiRepository.findAll());
         model.addAttribute("daftarJenisReward", JenisReward.values());
-
+    
         return "adminReward";
     }
 
     // CREATE
     @PostMapping("/admin/reward/tambah")
-    @Transactional
-    public String tambahReward(
-            HttpSession session,
-            @RequestParam Long idUser,
-            @RequestParam Integer poin,
-            @RequestParam JenisReward jenisReward,
-            RedirectAttributes redirect) {
+@Transactional
+public String tambahReward(
+        HttpSession session,
+        @RequestParam Long idUser,
+        @RequestParam Long idDonasi,
+        @RequestParam Integer poin,
+        @RequestParam JenisReward jenisReward,
+        RedirectAttributes redirect) {
 
-        if (session.getAttribute("Login") == null ||
-            !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
-            return "redirect:/admin";
-        }
-
-        try {
-
-            if (poin == null || poin <= 0) {
-                throw new RuntimeException("Poin harus lebih dari 0");
-            }
-
-            User user = userRepository.findById(idUser)
-                    .orElseThrow(() ->
-                            new RuntimeException("User tidak ditemukan"));
-
-            Profil profil = user.getProfil();
-
-            if (profil == null) {
-                throw new RuntimeException("Profil user tidak ditemukan");
-            }
-
-            Reward reward = new Reward();
-            reward.setUser(user);
-            reward.setPoin(poin);
-            reward.setJenisReward(jenisReward);
-
-            // Tambahkan poin ke profil
-            ubahTotalPoin(profil, poin);
-
-            rewardRepository.save(reward);
-            profilRepository.save(profil);
-
-            redirect.addFlashAttribute(
-                    "sukses", "Reward berhasil diberikan");
-
-        } catch (Exception e) {
-            redirect.addFlashAttribute(
-                    "gagal", e.getMessage());
-        }
-
-        return "redirect:/admin/reward";
+    if (!isAdmin(session)) {
+        return "redirect:/admin";
     }
 
+    try {
+        if (poin == null || poin <= 0) {
+            throw new RuntimeException("Poin harus lebih dari 0");
+        }
+
+        User user = userRepository.findById(idUser)
+                .orElseThrow(() ->
+                        new RuntimeException("User tidak ditemukan"));
+
+        Donasi donasi = donasiRepository.findById(idDonasi)
+                .orElseThrow(() ->
+                        new RuntimeException("Donasi tidak ditemukan"));
+
+        // Pastikan donasi memang milik user yang dipilih
+        if (!donasi.getUser().getIdUser().equals(user.getIdUser())) {
+            throw new RuntimeException(
+                    "Donasi tidak sesuai dengan pengguna yang dipilih");
+        }
+
+        Profil profil = user.getProfil();
+
+        if (profil == null) {
+            throw new RuntimeException("Profil user tidak ditemukan");
+        }
+
+        Reward reward = new Reward();
+        reward.setUser(user);
+        reward.setDonasi(donasi);
+        reward.setPoin(poin);
+        reward.setJenisReward(jenisReward);
+
+        ubahTotalPoin(profil, poin);
+
+        rewardRepository.save(reward);
+        profilRepository.save(profil);
+
+        redirect.addFlashAttribute(
+                "sukses", "Reward berhasil diberikan");
+
+    } catch (Exception e) {
+        redirect.addFlashAttribute("gagal", e.getMessage());
+    }
+
+    return "redirect:/admin/reward";
+    }
+
+    
     // UPDATE
     @PostMapping("/admin/reward/update")
     @Transactional
@@ -107,11 +124,9 @@ public class RewardController {
             @RequestParam JenisReward jenisReward,
             RedirectAttributes redirect) {
 
-        if (session.getAttribute("Login") == null ||
-            !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
-            return "redirect:/admin";
-        }
-
+                if (!isAdmin(session)) {
+                    return "redirect:/admin";
+                }
         try {
 
             if (poin == null || poin <= 0) {
@@ -154,10 +169,9 @@ public class RewardController {
             @RequestParam Long idReward,
             RedirectAttributes redirect) {
 
-        if (session.getAttribute("Login") == null ||
-            !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
-            return "redirect:/admin";
-        }
+                if (!isAdmin(session)) {
+                    return "redirect:/admin";
+                }
 
         try {
 

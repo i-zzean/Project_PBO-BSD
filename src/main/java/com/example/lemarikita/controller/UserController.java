@@ -1,11 +1,14 @@
 package com.example.lemarikita.controller;
 
 import java.io.IOException;
+import java.util.ArrayList;
+
 import org.springframework.stereotype.Controller;
 
 import com.example.lemarikita.model.Profil;
 import com.example.lemarikita.model.User;
 import com.example.lemarikita.repository.ProfilRepository;
+import com.example.lemarikita.repository.RiwayatRepository;
 import com.example.lemarikita.repository.UserRepository;
 
 import jakarta.servlet.http.HttpSession;
@@ -18,12 +21,29 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import com.example.lemarikita.model.Donasi;
 import com.example.lemarikita.model.PeranUser;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.example.lemarikita.model.Donasi;
+
+import org.springframework.data.domain.PageImpl;
+
+
 
 
 @Controller 
 public class UserController {
-    
+
+    @Autowired
+    private RiwayatRepository riwayatRepository;
     private final UserRepository userRepository;
     private final ProfilRepository profilRepository;    
     
@@ -31,6 +51,16 @@ public class UserController {
     public UserController(UserRepository userRepository, ProfilRepository profilRepository){
         this.userRepository = userRepository;
         this.profilRepository = profilRepository;
+    }
+
+    private boolean isDonatur(HttpSession session) {
+        return session.getAttribute("Login") != null
+                && PeranUser.DONATUR.equals(session.getAttribute("Peran"));
+    }
+    
+    private boolean isAdmin(HttpSession session) {
+        return session.getAttribute("Login") != null
+                && PeranUser.ADMIN.equals(session.getAttribute("Peran"));
     }
 
     @GetMapping("/")
@@ -43,11 +73,11 @@ public class UserController {
         return "login";
     }
     
-    @GetMapping("/beranda")
+    @GetMapping("/home")
     public String tampilkanBeranda(HttpSession session, Model model ) {
         Long idUser = (Long) session.getAttribute("Login"); 
 
-        if (session.getAttribute("Login") == null) {
+        if (!isDonatur(session)) {
             return "redirect:/login";
         }
 
@@ -61,7 +91,7 @@ public class UserController {
     public String tampilkanProfil(HttpSession session, Model model ) {
         Long idUser = (Long) session.getAttribute("Login"); 
 
-        if (session.getAttribute("Login") == null) {
+        if (!isDonatur(session)) {
             return "redirect:/login";
         }
 
@@ -74,36 +104,90 @@ public class UserController {
 
 
     @GetMapping("/leaderboard")
-    public String tampilkanLeaderboard(HttpSession session, Model model ) {
-        Long idUser = (Long) session.getAttribute("Login"); 
-
-        if (session.getAttribute("Login") == null) {
+    public String tampilkanLeaderboard(
+            @RequestParam(defaultValue = "0") int page,
+            HttpSession session,
+            Model model) {
+    
+        Long idUser = (Long) session.getAttribute("Login");
+    
+        if (idUser == null) {
             return "redirect:/login";
         }
-
+    
         User user = userRepository.findById(idUser).orElseThrow();
+    
+        Page<Profil> peringkatPage = profilRepository
+                .findAllByOrderByTotalPoinDesc(
+                        PageRequest.of(Math.max(page, 0), 5)
+                );
+    
+        // Validasi halaman
+        if (peringkatPage.getTotalPages() > 0
+                && page >= peringkatPage.getTotalPages()) {
+            return "redirect:/leaderboard?page=0";
+        }
+    
         model.addAttribute("user", user);
         model.addAttribute("profil", user.getProfil());
-        model.addAttribute("peringkatUser", profilRepository.findTop10ByOrderByTotalPoinDesc());
-        model.addAttribute("top3User", profilRepository.findTop3ByOrderByTotalPoinDesc());
+        model.addAttribute("peringkatUser", peringkatPage.getContent());
+        model.addAttribute("peringkatPage", peringkatPage);
+        model.addAttribute("top3User",
+                profilRepository.findTop3ByOrderByTotalPoinDesc());
         model.addAttribute("idUserLogin", idUser);
+    
         return "Leaderboard";
     }
 
     @GetMapping("/riwayat")
-    public String tampilkanRiwayat(HttpSession session, Model model ) {
-        Long idUser = (Long) session.getAttribute("Login"); 
+    public String tampilkanRiwayat(
+        @RequestParam(defaultValue = "0") int page,
+        HttpSession session,
+        Model model) {
 
-        if (session.getAttribute("Login") == null) {
-            return "redirect:/login";
-        }
+    Long idUser = (Long) session.getAttribute("Login");
 
-        User user = userRepository.findById(idUser).orElseThrow();
-        model.addAttribute("user", user);
-        model.addAttribute("profil", user.getProfil());
-        model.addAttribute("jumlahDonasi", user.getDaftarDonasi().size());
-        model.addAttribute("daftarDonasi", user.getDaftarDonasi());
-        return "Riwayat";
+    if (!isDonatur(session)) {
+        return "redirect:/login";
+    }
+
+    User user = userRepository.findById(idUser).orElseThrow();
+
+    // Ambil seluruh donasi milik user
+    List<Donasi> semuaDonasi = new ArrayList<>(user.getDaftarDonasi());
+
+    // Pengaturan pagination
+    int ukuranHalaman = 5;
+    int halaman = Math.max(page, 0);
+
+    int totalDonasi = semuaDonasi.size();
+    int totalHalaman = (int) Math.ceil((double) totalDonasi / ukuranHalaman);
+
+    // Validasi halaman
+    if (totalHalaman > 0 && halaman >= totalHalaman) {
+        return "redirect:/riwayat?page=0";
+    }
+
+    // Tentukan batas data yang ditampilkan
+    int awal = halaman * ukuranHalaman;
+    int akhir = Math.min(awal + ukuranHalaman, totalDonasi);
+
+    List<Donasi> donasiHalaman = semuaDonasi.subList(awal, akhir);
+
+    // Buat objek pagination
+    Page<Donasi> donasiPage = new PageImpl<>(
+            donasiHalaman,
+            PageRequest.of(halaman, ukuranHalaman),
+            totalDonasi
+    );
+
+    model.addAttribute("user", user);
+    model.addAttribute("profil", user.getProfil());
+    model.addAttribute("jumlahDonasi", totalDonasi);
+    model.addAttribute("daftarDonasi", donasiPage.getContent());
+    model.addAttribute("donasiPage", donasiPage);
+
+    return "Riwayat";
     }
 
     @PostMapping("/logout")
@@ -168,9 +252,12 @@ public class UserController {
         try {
             if (userRepository.existsByEmail(username)) {
                 User user = userRepository.findByEmail(username);
-                if (user.getPassword().equals(password)){
+                if (user.getPassword().equals(password) && PeranUser.DONATUR.equals(user.getPeran())) {
+            
                     session.setAttribute("Login", user.getIdUser());
-                    return "redirect:/beranda";
+                    session.setAttribute("Peran", user.getPeran());
+            
+                    return "redirect:/home";
                 } else {
                     throw new IOException("Password atau username salah!");
                 }
@@ -178,9 +265,12 @@ public class UserController {
             } 
             else if (profilRepository.existsByUsername(username)){
                 Profil user = profilRepository.findByUsername(username);
-                if (user.getUser().getPassword().equals(password)){
+                if (user.getUser().getPassword().equals(password) && PeranUser.DONATUR.equals(user.getUser().getPeran())) {
+            
                     session.setAttribute("Login", user.getUser().getIdUser());
-                    return "redirect:/beranda";
+                    session.setAttribute("Peran", user.getUser().getPeran());
+                
+                    return "redirect:/home";
                 } else {
                     throw new IOException("Password atau username salah!");
                 }
@@ -207,7 +297,7 @@ public class UserController {
 
         Long idUser = (Long) session.getAttribute("Login"); 
 
-        if (session.getAttribute("Login") == null) {
+        if (!isDonatur(session)) {
             return "redirect:/login";
         }
         
@@ -235,7 +325,7 @@ public class UserController {
     }
     
 
-    @GetMapping("/admin")
+    @GetMapping("/admin-masuk")
     public String tampilkanLoginAdmin() {
         return "AdminLogin";
     }

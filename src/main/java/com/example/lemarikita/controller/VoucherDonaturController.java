@@ -20,6 +20,12 @@ import com.example.lemarikita.repository.VoucherDonaturRepository;
 import com.example.lemarikita.repository.VoucherRepository;
 
 import jakarta.servlet.http.HttpSession;
+import java.util.UUID;
+import org.springframework.transaction.annotation.Transactional;
+import com.example.lemarikita.model.VoucherDonatur;
+import com.example.lemarikita.model.StatusVoucher;
+import com.example.lemarikita.model.PeranUser;
+
 
 @Controller
 public class VoucherDonaturController {
@@ -41,6 +47,11 @@ public class VoucherDonaturController {
         this.profilRepository = profilRepository;
     }
 
+    private boolean isDonatur(HttpSession session) {
+        return session.getAttribute("Login") != null
+                && PeranUser.DONATUR.equals(session.getAttribute("Peran"));
+    }
+
     @PostMapping("/voucher/tukar")
     @Transactional
     public String tukarVoucher(
@@ -51,7 +62,8 @@ public class VoucherDonaturController {
         // Validasi session (tidak diubah)
         Long idUser = (Long) session.getAttribute("Login");
 
-        if (idUser == null) {
+        // Validasi session
+        if (!isDonatur(session)) {
             return "redirect:/login";
         }
 
@@ -75,6 +87,20 @@ public class VoucherDonaturController {
 
         Profil profil = user.getProfil();
 
+        // Cek apakah pengguna sudah memiliki voucher yang sama
+        boolean sudahPunya = voucherDonaturRepository.existsByUserAndVoucherAndStatusPenggunaan(
+                user,
+                voucher,
+                StatusVoucher.TERSEDIA
+        );
+
+        if (sudahPunya) {
+        redirectAttributes.addFlashAttribute(
+            "error", "Kamu masih memiliki voucher ini yang belum digunakan.");
+
+        return "redirect:/toko";
+        }
+
         // Cek masa berlaku
         if (voucher.getMasaBerlaku() == null ||
                 voucher.getMasaBerlaku().isBefore(LocalDate.now())) {
@@ -84,11 +110,8 @@ public class VoucherDonaturController {
             return "redirect:/toko";
         }
 
-        // Cek kuota voucher
-        long jumlahDitukar = voucherDonaturRepository.countByVoucher(voucher);
-
         if (voucher.getBatasPenggunaan() == null ||
-                jumlahDitukar >= voucher.getBatasPenggunaan()) {
+        voucher.getBatasPenggunaan() <= 0) {
 
             redirectAttributes.addFlashAttribute(
                     "error", "Kuota voucher sudah habis.");
@@ -134,6 +157,9 @@ public class VoucherDonaturController {
         voucherDonatur.setKodeVoucher(kodeVoucher);
         voucherDonatur.setStatusPenggunaan(StatusVoucher.TERSEDIA);
 
+        // Kurangi kuota voucher
+        voucher.setBatasPenggunaan(voucher.getBatasPenggunaan() - 1);
+        voucherRepository.save(voucher);
         voucherDonaturRepository.save(voucherDonatur);
 
         redirectAttributes.addFlashAttribute(

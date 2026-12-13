@@ -12,7 +12,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -44,6 +46,15 @@ import com.example.lemarikita.model.HasilVerifikasi;
 import com.example.lemarikita.model.Profil;
 import com.example.lemarikita.repository.ProfilRepository;
 import org.springframework.web.bind.annotation.RequestBody;
+import com.example.lemarikita.model.Donasi;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+
+import java.time.LocalDateTime;
+import org.springframework.transaction.annotation.Transactional;
+import com.example.lemarikita.model.Riwayat;
+import com.example.lemarikita.model.Pengiriman;
+import com.example.lemarikita.repository.RiwayatRepository;
 
 
 @Controller
@@ -61,6 +72,13 @@ public class DonasiController {
 
     @Value("${biteship.api.key}")
     private String apiKey;
+
+    private static final String NAMA_PENERIMA = "Penerima LemariKita";
+    private static final String TELEPON_PENERIMA = "080000000000";
+
+    private static final String ALAMAT_PENERIMA = "Jl. Melati Raya No. 17, Kelurahan Babakan, Kecamatan Dramaga, Kabupaten Bogor, Jawa Barat";
+
+    private static final String KODE_POS_PENERIMA = "16680";
 
     public DonasiController(
             DonasiRepository donasiRepository,
@@ -84,20 +102,29 @@ public class DonasiController {
         this.profilRepository = profilRepository;
     }
 
+    private boolean isDonatur(HttpSession session) {
+        return session.getAttribute("Login") != null
+                && PeranUser.DONATUR.equals(session.getAttribute("Peran"));
+    }
+    
+    private boolean isAdmin(HttpSession session) {
+        return session.getAttribute("Login") != null
+                && PeranUser.ADMIN.equals(session.getAttribute("Peran"));
+    }
+
     @GetMapping("/kategori")
     public String tampilkanKategori(HttpSession session) {
 
-        if (session.getAttribute("Login") == null) {
+        if (!isDonatur(session)) {
             return "redirect:/login";
         }
-
         return "Kategori";
     }
 
     @GetMapping("/donasi")
     public String tampilkanDonasi(HttpSession session) {
 
-        if (session.getAttribute("Login") == null) {
+        if (!isDonatur(session)) {
             return "redirect:/login";
         }
 
@@ -107,7 +134,7 @@ public class DonasiController {
     @GetMapping("/riwayat/detail")
     public String tampilkanRiwayatDonasi(HttpSession session, @RequestParam("id") Long id, Model model) {
 
-        if (session.getAttribute("Login") == null) {
+        if (!isDonatur(session)) {
             return "redirect:/login";
         }
         
@@ -124,37 +151,50 @@ public class DonasiController {
     }
     
     @GetMapping("/verifikasi-donasi")
-    public String tampilkanVerifikasiAdmin(HttpSession session, Model model) {
+    public String tampilkanVerifikasiAdmin(
+            @RequestParam(defaultValue = "0") int page,
+            HttpSession session,
+            Model model) {
 
-        
-    if (session.getAttribute("Login") == null || !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
-        return "redirect:/admin";
-    }
+        if (!isAdmin(session)) {
+                    return "redirect:/admin";
+        }
 
-        model.addAttribute("totalDonasi", donasiRepository.findAll().size());
-        model.addAttribute("daftarDonasi", donasiRepository.findAll());
+        // Ambil 5 donasi per halaman
+        Page<Donasi> donasiPage = donasiRepository.findAll(
+                PageRequest.of(Math.max(page, 0), 5)
+        );
+
+        // Validasi halaman
+        if (donasiPage.getTotalPages() > 0
+                && page >= donasiPage.getTotalPages()) {
+            return "redirect:/verifikasi-donasi?page=0";
+        }
+
+        model.addAttribute("totalDonasi", donasiRepository.count());
+        model.addAttribute("daftarDonasi", donasiPage.getContent());
+        model.addAttribute("donasiPage", donasiPage);
+
         return "verifikasiDonasi";
     }
+
     
     @PostMapping("/admin/verifikasi/simpan")
+    @Transactional
     public String simpanVerifikasi(
             HttpSession session,
             @RequestParam("hasilVerifikasi") String verifikasi,
             @RequestParam("idDonasi") Long id) {
     
-        if (session.getAttribute("Login") == null &&
-            !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
+        if (!isAdmin(session)) {
             return "redirect:/admin";
         }
     
-        // Ambil ID admin dari session
         Long idAdmin = (Long) session.getAttribute("Login");
     
-        // Ambil donasi
         Donasi donasi = donasiRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Donasi tidak ditemukan"));
     
-        // Ambil verifikasi pengemasan
         VerifikasiPengemasan verifikasiPengemasan =
                 donasi.getVerifikasiPengemasan();
     
@@ -162,22 +202,38 @@ public class DonasiController {
             throw new RuntimeException("Data verifikasi tidak ditemukan");
         }
     
-        // Ubah hasil verifikasi
         HasilVerifikasi hasil = HasilVerifikasi.valueOf(verifikasi);
     
         verifikasiPengemasan.setHasilVerifikasi(hasil);
     
         User user = userRepository.findById(idAdmin).orElseThrow();
-
-        // Simpan ID admin
+    
         verifikasiPengemasan.setAdmin(user);
     
-        // Simpan perubahan
         verifikasiPengemasanRepository.save(verifikasiPengemasan);
+    
+        // Tambahkan riwayat
+        Pengiriman pengiriman = donasi.getPengiriman();
+    
+        if (pengiriman != null) {
+            Riwayat riwayat = new Riwayat();
+    
+            riwayat.setPengiriman(pengiriman);
+            riwayat.setTanggal(LocalDateTime.now());
+    
+            if (hasil == HasilVerifikasi.VALID) {
+                riwayat.setStatus("PENGEMASAN DISETUJUI");
+                riwayat.setKeterangan("Pengemasan donasi telah berhasil diverifikasi oleh admin.");
+            } else {
+                riwayat.setStatus("PENGEMASAN DITOLAK");
+                riwayat.setKeterangan("Pengemasan donasi ditolak oleh admin. Silakan periksa kembali pengemasan donasi.");
+            }
+    
+            riwayatRepository.save(riwayat);
+        }
     
         return "redirect:/verifikasi-donasi";
     }
-    
 
     @PostMapping("/donasi/simpan")
     public String simpanDonasi(
@@ -188,9 +244,7 @@ public class DonasiController {
             HttpSession session,
             @RequestParam("fotoPengemasan") MultipartFile foto,
             @RequestParam("namaPengirim") String namaPengirim,
-            @RequestParam("namaPenerima") String namaPenerima,
             @RequestParam("teleponPengirim") String teleponPengirim,
-            @RequestParam("teleponPenerima") String teleponPenerima,
             @RequestParam("jenisLayanan") String jenisLayanan,
             RedirectAttributes redirect) {
 
@@ -199,7 +253,7 @@ public class DonasiController {
             // 1. Ambil ID User dari session
             Long idUser = (Long) session.getAttribute("Login");
 
-            if (idUser == null) {
+            if (!isDonatur(session)) {
                 return "redirect:/login";
             }
 
@@ -224,6 +278,9 @@ public class DonasiController {
 
             // 4. Hubungkan Pengiriman dengan Donasi
             Pengiriman pengiriman = donasi.getPengiriman();
+            // Atur penerima secara static
+            pengiriman.setAlamatPenerima(ALAMAT_PENERIMA);
+            pengiriman.setKodePosPenerima(KODE_POS_PENERIMA);
 
             if (pengiriman == null) {
                 throw new RuntimeException("Data pengiriman belum diisi");
@@ -290,14 +347,15 @@ public class DonasiController {
 
 
             // Tujuan pengiriman
-            request.put("destination_contact_name", namaPenerima);
-            request.put("destination_contact_phone", teleponPenerima);
+            // Tujuan pengiriman (STATIC)
+            request.put("destination_contact_name", NAMA_PENERIMA);
+            request.put("destination_contact_phone", TELEPON_PENERIMA);
             request.put("destination_address", pengiriman.getAlamatPenerima());
+
             request.put(
                 "destination_postal_code",
                 Integer.parseInt(pengiriman.getKodePosPenerima())
             );
-
             // Kurir
             request.put("courier_company", pengiriman.getKodeKurir());
             request.put("courier_type", jenisLayanan);
@@ -308,7 +366,7 @@ public class DonasiController {
             // Referensi internal
             request.put(
                 "reference_id",
-                "LEMARIKITA-" + donasi.getIdDonasi()
+                "LEMARIKITA-" + java.util.UUID.randomUUID()
             );
 
             // Daftar barang

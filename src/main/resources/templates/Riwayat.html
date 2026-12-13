@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,7 +22,11 @@
         --green: #15803d;
         --amber-bg: #fef3c7;
         --amber: #b45309;
+        --red-bg: #fee2e2;
+        --red: #dc2626;
         --radius: 20px;
+        --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+        --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
       }
       * {
         box-sizing: border-box;
@@ -69,7 +73,7 @@
         stroke-linejoin: round;
       }
 
-      /* Navbar */
+      /* Navbar (Tidak Diubah) */
       .navbar {
         background: #fff;
         border-bottom: 1px solid var(--line);
@@ -173,253 +177,6 @@
         place-items: center;
         margin-left: 4px;
       }
-
-      /* Umum */
-      .page {
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 32px 40px 56px;
-      }
-      .page-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 24px;
-        flex-wrap: wrap;
-      }
-      .page-title {
-        font-size: 32px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.2;
-      }
-      .page-sub {
-        color: var(--muted);
-        font-size: 17px;
-        margin-top: 6px;
-      }
-      .section-title {
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-      }
-      .card {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-      }
-
-      .tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-      .tab {
-        padding: 10px 20px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: #fff;
-        font-weight: 500;
-        font-size: 15px;
-      }
-      .tab:hover {
-        border-color: var(--blue-500);
-      }
-      .tab.active {
-        background: var(--blue-600);
-        border-color: var(--blue-600);
-        color: #fff;
-        font-weight: 600;
-      }
-
-      .btn-soft {
-        display: inline-block;
-        padding: 14px 24px;
-        border-radius: 12px;
-        background: var(--blue-100);
-        color: var(--blue-600);
-        font-weight: 600;
-        font-size: 15.5px;
-        text-align: center;
-      }
-      .btn-soft:hover {
-        background: #cfe0fd;
-      }
-      .btn-soft:disabled {
-        background: #f1f5f9;
-        color: #94a3b8;
-        cursor: not-allowed;
-      }
-
-      .pill {
-        display: inline-block;
-        padding: 3px 12px;
-        border-radius: 999px;
-        font-size: 12.5px;
-        font-weight: 600;
-      }
-      .pill-green {
-        background: var(--green-bg);
-        color: var(--green);
-      }
-      .pill-amber {
-        background: var(--amber-bg);
-        color: var(--amber);
-      }
-      .pill-gray {
-        background: #f1f5f9;
-        color: var(--muted);
-      }
-      .pill-blue {
-        background: var(--blue-100);
-        color: var(--blue-600);
-      }
-      .pill-red {
-        background: #fee2e2;
-        color: #dc2626;
-      }
-
-      .empty-state {
-        padding: 40px 24px;
-        text-align: center;
-        color: var(--muted);
-      }
-      .empty-state[hidden],
-      [hidden] {
-        display: none !important;
-      }
-
-      @media (max-width: 1080px) {
-        .nav-links {
-          display: none;
-        }
-      }
-      @media (max-width: 640px) {
-        .navbar-inner,
-        .page {
-          padding-left: 20px;
-          padding-right: 20px;
-        }
-        .page-title {
-          font-size: 28px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          transition: none !important;
-        }
-      }
-
-      /* Riwayat */
-      .stat-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-        margin-top: 32px;
-      }
-      .stat {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 24px;
-      }
-      .stat-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        display: grid;
-        place-items: center;
-      }
-      .stat-icon .icon {
-        width: 26px;
-        height: 26px;
-      }
-      .stat-icon.blue {
-        background: var(--blue-50);
-        color: var(--blue-600);
-      }
-      .stat-icon.amber {
-        background: var(--amber-bg);
-        color: var(--amber);
-      }
-      .stat-icon.green {
-        background: #e3f6ea;
-        color: #16a34a;
-      }
-      .stat-label {
-        font-size: 13px;
-        color: var(--muted);
-      }
-      .stat-value {
-        font-size: 24px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        line-height: 1.2;
-      }
-
-      .tabs {
-        margin-top: 28px;
-      }
-      .table-card {
-        margin-top: 28px;
-        overflow: hidden;
-      }
-      .table-scroll {
-        overflow-x: auto;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        min-width: 760px;
-      }
-      thead th {
-        background: #f1f5f9;
-        color: var(--muted);
-        font-size: 13.5px;
-        font-weight: 500;
-        text-align: left;
-        padding: 18px 28px;
-      }
-      tbody td {
-        padding: 22px 28px;
-        border-top: 1px solid var(--line);
-        font-size: 16px;
-        vertical-align: middle;
-      }
-      .item-cell {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-      }
-      .item-icon {
-        width: 64px;
-        height: 64px;
-        border-radius: 16px;
-        background: var(--blue-50);
-        color: var(--blue-600);
-        display: grid;
-        place-items: center;
-      }
-      .item-icon .icon {
-        width: 30px;
-        height: 30px;
-      }
-      .item-name {
-        font-weight: 600;
-        font-size: 15.5px;
-      }
-      .item-qty {
-        font-size: 14px;
-        color: var(--muted);
-      }
-      .poin-plus {
-        color: var(--green);
-        font-weight: 600;
-      }
-      .poin-none {
-        color: var(--muted);
-      }
-
       .logout-btn {
         margin-left: 8px;
         padding: 10px 20px;
@@ -443,9 +200,512 @@
         outline-offset: 2px;
       }
 
-      @media (max-width: 900px) {
+      /* Konten Utama */
+      .page {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 36px 40px 64px;
+      }
+      .page-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .page-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .page-title {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+      }
+      .page-sub {
+        color: var(--muted);
+        font-size: 16px;
+        margin-top: 6px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 14px;
+        background: var(--blue-600);
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      }
+      .btn-primary:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+      }
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Kartu Statistik */
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 28px;
+      }
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 24px 26px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+      .stat:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: #cbd5e1;
+      }
+      .stat-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .stat-icon .icon {
+        width: 26px;
+        height: 26px;
+      }
+      .stat-icon.blue {
+        background: linear-gradient(135deg, var(--blue-50), var(--blue-100));
+        color: var(--blue-600);
+      }
+      .stat-icon.green {
+        background: linear-gradient(135deg, #ecfdf5, var(--green-bg));
+        color: var(--green);
+      }
+      .stat-label {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .stat-value {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin-top: 2px;
+      }
+      .stat-hint {
+        font-size: 12.5px;
+        color: #94a3b8;
+        margin-top: 3px;
+      }
+
+      /* Toolbar Filter & Pencarian */
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        font-weight: 500;
+        font-size: 14.5px;
+        color: var(--muted);
+        transition: all 0.18s ease;
+      }
+      .tab:hover {
+        border-color: var(--blue-500);
+        color: var(--blue-600);
+        background: var(--blue-50);
+      }
+      .tab.active {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+      }
+      .tab-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 7px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: #f1f5f9;
+        color: var(--ink);
+      }
+      .tab.active .tab-count {
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
+      }
+
+      .search-box {
+        position: relative;
+        width: 100%;
+        max-width: 300px;
+      }
+      .search-box .icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        color: #94a3b8;
+        pointer-events: none;
+      }
+      .search-input {
+        width: 100%;
+        padding: 10px 16px 10px 42px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        font-size: 14.5px;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .search-input::placeholder {
+        color: #94a3b8;
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: var(--blue-500);
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+      }
+
+      /* Tabel Riwayat */
+      .table-card {
+        margin-top: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 720px;
+      }
+      thead th {
+        background: #f8fafc;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-align: left;
+        padding: 16px 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      tbody tr {
+        transition: background 0.16s ease;
+      }
+      tbody tr:hover {
+        background: #f8fbff;
+      }
+      tbody td {
+        padding: 20px 28px;
+        border-top: 1px solid #f1f5f9;
+        font-size: 15px;
+        vertical-align: middle;
+      }
+      tbody tr:first-child td {
+        border-top: 0;
+      }
+
+      .date-cell {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .date-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #f1f5f9;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+      }
+      .date-icon .icon {
+        width: 16px;
+        height: 16px;
+      }
+
+      .item-cell {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .item-thumb {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        border: 1px solid var(--blue-100);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .item-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .item-thumb .icon {
+        width: 26px;
+        height: 26px;
+      }
+      .item-name {
+        font-weight: 600;
+        font-size: 15.5px;
+        color: var(--ink);
+      }
+      .item-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 4px;
+        padding: 3px 10px;
+        border-radius: 8px;
+        background: #f1f5f9;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .item-meta strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Status Pill */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .pill::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .pill-green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .pill-amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .pill-gray {
+        background: #f1f5f9;
+        color: var(--muted);
+      }
+      .pill-blue {
+        background: var(--blue-100);
+        color: var(--blue-600);
+      }
+      .pill-red {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+
+      /* Tombol Detail */
+      .btn-soft {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        font-weight: 600;
+        font-size: 14px;
+        white-space: nowrap;
+        transition: background 0.18s ease, transform 0.18s ease, color 0.18s ease;
+      }
+      .btn-soft .icon {
+        width: 16px;
+        height: 16px;
+        transition: transform 0.18s ease;
+      }
+      .btn-soft:hover {
+        background: var(--blue-600);
+        color: #fff;
+      }
+      .btn-soft:hover .icon {
+        transform: translateX(3px);
+      }
+      .btn-soft:disabled {
+        background: #f1f5f9;
+        color: #94a3b8;
+        cursor: not-allowed;
+      }
+
+      /* Empty State */
+      .empty-state {
+        padding: 56px 24px;
+        text-align: center;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .empty-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+        background: var(--blue-50);
+        color: var(--blue-600);
+        display: grid;
+        place-items: center;
+        margin-bottom: 4px;
+      }
+      .empty-icon .icon {
+        width: 30px;
+        height: 30px;
+      }
+      .empty-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .empty-desc {
+        font-size: 14.5px;
+        max-width: 360px;
+      }
+      .empty-state[hidden],
+      [hidden] {
+        display: none !important;
+      }
+
+      /* Pagination */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 20px;
+      }
+
+      .pagination a {
+        min-width: 38px;
+        height: 38px;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+
+      .pagination a:hover {
+        background: var(--blue-50);
+        border-color: var(--blue-500);
+        color: var(--blue-600);
+      }
+
+      .pagination a.active {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #fff;
+      }
+
+      .pagination a.disabled {
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      @media (max-width: 1080px) {
+        .nav-links {
+          display: none;
+        }
+      }
+      @media (max-width: 768px) {
         .stat-grid {
           grid-template-columns: 1fr;
+        }
+        .search-box {
+          max-width: 100%;
+        }
+      }
+      @media (max-width: 640px) {
+        .navbar-inner,
+        .page {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        .page-title {
+          font-size: 26px;
+        }
+        .btn-primary {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
         }
       }
     </style>
@@ -453,7 +713,7 @@
   <body>
     <header class="navbar">
       <div class="navbar-inner">
-        <a href="/beranda" class="brand"
+        <a href="/home" class="brand"
           ><span class="brand-logo"
             ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 6a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1" />
@@ -463,7 +723,7 @@
         <div class="nav-right">
           <nav aria-label="Navigasi utama">
             <ul class="nav-links">
-              <li><a href="/beranda">Beranda</a></li>
+              <li><a href="/home">Beranda</a></li>
               <li><a href="/donasi">Donasi</a></li>
               <li><a href="/toko">Toko</a></li>
               <li><a href="/leaderboard">Leaderboard</a></li>
@@ -485,8 +745,26 @@
     </header>
 
     <main class="page">
-      <h1 class="page-title">Riwayat Donasi</h1>
-      <p class="page-sub">Pantau status dan bukti penyaluran setiap donasimu.</p>
+      <div class="page-head">
+        <div>
+          <span class="page-badge">
+            <svg class="icon" style="width: 14px; height: 14px" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            Jejak Kebaikanmu
+          </span>
+          <h1 class="page-title">Riwayat Donasi</h1>
+          <p class="page-sub">Pantau status verifikasi dan bukti penyaluran setiap donasimu.</p>
+        </div>
+        <a href="/donasi" class="btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          Donasi Sekarang
+        </a>
+      </div>
 
       <div class="stat-grid">
         <div class="card stat">
@@ -497,8 +775,9 @@
               <path d="M12 22V12" /></svg
           ></span>
           <div>
-            <div class="stat-label">Total donasi</div>
-            <div class="stat-value"><span th:text="${jumlahDonasi}"></span></div>
+            <div class="stat-label">Total Donasi</div>
+            <div class="stat-value"><span th:text="${jumlahDonasi}">0</span></div>
+            <div class="stat-hint">Seluruh paket pakaian yang telah kamu kirimkan</div>
           </div>
         </div>
         <div class="card stat">
@@ -511,14 +790,25 @@
               <circle cx="7" cy="18" r="2" /></svg
           ></span>
           <div>
-            <div class="stat-label">Sedang diproses</div>
-            <div class="stat-value"><span th:text="${jumlahDonasi}"></span></div>
+            <div class="stat-label">Sedang Diproses</div>
+            <div class="stat-value"><span th:text="${jumlahDonasi}">0</span></div>
+            <div class="stat-hint">Dalam tahap verifikasi kemasan atau penyaluran</div>
           </div>
         </div>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Filter status donasi">
-        <button type="button" class="tab active" role="tab" aria-selected="true" data-filter="semua">Semua Donasi <span th:text="${jumlahDonasi}"></span></button>
+      <div class="toolbar">
+        <div class="tabs" id="filterTabs" role="tablist" aria-label="Filter status donasi">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-filter="semua">Semua Donasi <span class="tab-count" th:text="${jumlahDonasi}">0</span></button>
+        </div>
+
+        <div class="search-box">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="cariDonasi" class="search-input" placeholder="Cari tanggal, status, atau berat..." aria-label="Cari riwayat donasi" />
+        </div>
       </div>
 
       <div class="card table-card">
@@ -527,59 +817,164 @@
             <thead>
               <tr>
                 <th scope="col">Tanggal</th>
-                <th scope="col">Item</th>
+                <th scope="col">Detail Paket</th>
                 <th scope="col">Status</th>
-                <th scope="col">Detail</th>
+                <th scope="col" style="text-align: right">Aksi</th>
               </tr>
             </thead>
             <tbody id="isiRiwayat">
-              <!-- Data dummy: satu baris (ulangi <tr> / th:each untuk data asli) -->
               <tr th:each="donasi : ${daftarDonasi}">
-                <td th:text="${#temporals.format(donasi.tanggal, 'dd-MM-yyyy')}"></td>
+                <td>
+                  <div class="date-cell">
+                    <span class="date-icon">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                    </span>
+                    <span th:text="${#temporals.format(donasi.tanggal, 'dd-MM-yyyy')}"></span>
+                  </div>
+                </td>
                 <td>
                   <div class="item-cell">
-                    <span class="item-icon">
-                      <img th:if="${donasi.verifikasiPengemasan != null}" th:src="${donasi.verifikasiPengemasan.fotoKemasan}" alt="Foto Kemasan" width="50" height="50" />
+                    <span class="item-thumb">
+                      <img th:if="${donasi.verifikasiPengemasan != null and donasi.verifikasiPengemasan.fotoKemasan != null}" th:src="${donasi.verifikasiPengemasan.fotoKemasan}" alt="Foto Kemasan" />
+                      <svg th:unless="${donasi.verifikasiPengemasan != null and donasi.verifikasiPengemasan.fotoKemasan != null}" class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <path d="m3.3 7 8.7 5 8.7-5" />
+                        <path d="M12 22V12" />
+                      </svg>
                     </span>
                     <div>
-                      <div class="item-qty">Berat : <span th:text="${donasi.totalBeratGram}"></span></div>
+                      <div class="item-name">Paket Donasi <span th:if="${donasi.idDonasi != null}" th:text="'#' + ${donasi.idDonasi}"></span></div>
+                      <div class="item-meta">Berat: <strong th:text="${donasi.totalBeratGram} + ' gram'">0 gram</strong></div>
                     </div>
                   </div>
                 </td>
-                <td><span class="pill pill-blue" th:if="${donasi.verifikasiPengemasan != null}" th:text="${donasi.verifikasiPengemasan.hasilVerifikasi}">Sedang Dikirim</span></td>
-                <td><a th:href="@{/riwayat/detail(id=${donasi.idDonasi})}" class="btn-soft">Lihat Detail</a></td>
+                <td>
+                  <span class="pill pill-blue js-status-pill" th:if="${donasi.verifikasiPengemasan != null}" th:text="${donasi.verifikasiPengemasan.hasilVerifikasi}">Sedang Dikirim</span>
+                  <span class="pill pill-amber js-status-pill" th:unless="${donasi.verifikasiPengemasan != null}">Menunggu Verifikasi</span>
+                </td>
+                <td style="text-align: right">
+                  <a th:href="@{/riwayat/detail(id=${donasi.idDonasi})}" class="btn-soft">
+                    Lihat Detail
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="empty-state" id="kosong" hidden>Belum ada donasi dengan status ini.</p>
+
+        <!-- Pagination -->
+        <div class="pagination" th:if="${donasiPage.totalPages > 1}">
+          <!-- Tombol Sebelumnya -->
+          <a th:href="@{/riwayat(page=${donasiPage.number - 1})}" th:classappend="${!donasiPage.hasPrevious()} ? 'disabled'"> &laquo; </a>
+
+          <!-- Nomor Halaman -->
+          <a th:each="i : ${#numbers.sequence(0, donasiPage.totalPages - 1)}" th:href="@{/riwayat(page=${i})}" th:text="${i + 1}" th:classappend="${i == donasiPage.number} ? 'active'"> </a>
+
+          <!-- Tombol Selanjutnya -->
+          <a th:href="@{/riwayat(page=${donasiPage.number + 1})}" th:classappend="${!donasiPage.hasNext()} ? 'disabled'"> &raquo; </a>
+        </div>
+
+        <div class="empty-state" id="kosong" hidden>
+          <span class="empty-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
+          </span>
+          <div class="empty-title">Belum ada donasi ditemukan</div>
+          <p class="empty-desc">Tidak ada riwayat donasi yang cocok dengan filter atau kata kunci pencarianmu.</p>
+          <a href="/donasi" class="btn-soft" style="margin-top: 6px">Mulai Donasi Pertama</a>
+        </div>
       </div>
     </main>
 
     <script>
       (function () {
-        var tabs = document.querySelectorAll(".tab");
-        var rows = document.querySelectorAll("#isiRiwayat tr");
+        var tabsContainer = document.getElementById("filterTabs");
+        var rows = Array.prototype.slice.call(document.querySelectorAll("#isiRiwayat tr"));
         var kosong = document.getElementById("kosong");
+        var searchInput = document.getElementById("cariDonasi");
+        var activeFilter = "semua";
+        var statusCounts = {};
 
-        tabs.forEach(function (t) {
-          t.addEventListener("click", function () {
-            tabs.forEach(function (x) {
-              x.classList.remove("active");
-              x.setAttribute("aria-selected", "false");
-            });
-            t.classList.add("active");
-            t.setAttribute("aria-selected", "true");
-            var f = t.dataset.filter,
-              tampil = 0;
-            rows.forEach(function (r) {
-              var ok = f === "semua" || r.dataset.status === f;
-              r.hidden = !ok;
-              if (ok) tampil++;
-            });
-            kosong.hidden = tampil !== 0;
-          });
+        // Warnai status pill secara otomatis & siapkan tab filter dinamis
+        rows.forEach(function (row) {
+          var pill = row.querySelector(".js-status-pill");
+          if (!pill) return;
+
+          var rawText = (pill.textContent || "").trim();
+          var norm = rawText.toLowerCase();
+          row.dataset.status = norm;
+          statusCounts[rawText] = (statusCounts[rawText] || 0) + 1;
+
+          pill.classList.remove("pill-blue", "pill-green", "pill-amber", "pill-red", "pill-gray");
+          if (/(selesai|lolos|setuju|valid|terima|terverifikasi|berhasil)/.test(norm)) {
+            pill.classList.add("pill-green");
+          } else if (/(tolak|gagal|batal|tidak)/.test(norm)) {
+            pill.classList.add("pill-red");
+          } else if (/(tunggu|pending|proses|antri)/.test(norm)) {
+            pill.classList.add("pill-amber");
+          } else {
+            pill.classList.add("pill-blue");
+          }
         });
+
+        // Buat tombol tab tambahan otomatis jika ada status di tabel
+        Object.keys(statusCounts).forEach(function (label) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", "false");
+          btn.dataset.filter = label.toLowerCase();
+          btn.innerHTML = label + ' <span class="tab-count">' + statusCounts[label] + "</span>";
+          tabsContainer.appendChild(btn);
+        });
+
+        function applyFilters() {
+          var keyword = (searchInput.value || "").trim().toLowerCase();
+          var visibleCount = 0;
+
+          rows.forEach(function (row) {
+            var matchStatus = activeFilter === "semua" || row.dataset.status === activeFilter;
+            var matchSearch = !keyword || (row.textContent || "").toLowerCase().indexOf(keyword) !== -1;
+            var show = matchStatus && matchSearch;
+            row.hidden = !show;
+            if (show) visibleCount++;
+          });
+
+          kosong.hidden = visibleCount !== 0;
+        }
+
+        tabsContainer.addEventListener("click", function (e) {
+          var tab = e.target.closest(".tab");
+          if (!tab) return;
+
+          tabsContainer.querySelectorAll(".tab").forEach(function (x) {
+            x.classList.remove("active");
+            x.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+
+          activeFilter = tab.dataset.filter;
+          applyFilters();
+        });
+
+        searchInput.addEventListener("input", applyFilters);
+
+        // Cek kondisi awal (misal daftarDonasi masih kosong)
+        applyFilters();
       })();
     </script>
   </body>

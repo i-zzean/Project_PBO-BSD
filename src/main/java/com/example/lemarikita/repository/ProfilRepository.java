@@ -4,6 +4,8 @@ import com.example.lemarikita.model.Profil;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface ProfilRepository extends JpaRepository<Profil, Long> {
     Optional<Profil> findByUserIdUser(Long idUser);
@@ -14,4 +16,6 @@ public interface ProfilRepository extends JpaRepository<Profil, Long> {
     List<Profil> findTop10ByOrderByTotalPoinDesc();
 
     List<Profil> findTop3ByOrderByTotalPoinDesc();
+
+    Page<Profil> findAllByOrderByTotalPoinDesc(Pageable pageable);
 }

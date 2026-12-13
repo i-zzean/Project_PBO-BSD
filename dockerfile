@@ -1,25 +1,31 @@
-# Tahap 1: Build aplikasi menggunakan Maven + Java 21
-FROM eclipse-temurin:21-jdk AS build
+
+# Stage 1: Build aplikasi
+FROM maven:3.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
-# Salin seluruh project
-COPY . .
+# Salin konfigurasi Maven
+COPY pom.xml .
 
-# Jalankan Maven Wrapper untuk membuat file JAR
-RUN chmod +x mvnw
-RUN ./mvnw clean package -DskipTests
+# Download dependency
+RUN mvn dependency:go-offline
 
-# Tahap 2: Menjalankan aplikasi menggunakan Java 21
+# Salin source code
+COPY src ./src
+
+# Build aplikasi Spring Boot
+RUN mvn clean package -DskipTests
+
+# Stage 2: Jalankan aplikasi
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-# Ambil file JAR dari tahap build
+# Salin hasil build dari stage pertama
 COPY --from=build /app/target/*.jar app.jar
 
-# Port default Spring Boot
+# Port aplikasi
 EXPOSE 8080
 
-# Jalankan aplikasi
+# Jalankan Spring Boot
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
+        --blue-700: #1d4ed8;
         --blue-600: #2563eb;
         --blue-500: #3b82f6;
         --blue-400: #2f9bf4;
@@ -22,6 +23,9 @@
         --green: #15803d;
         --amber-bg: #fef3c7;
         --amber: #b45309;
+        --gold: #fbbf24;
+        --silver: #e2e8f0;
+        --bronze: #f59e0b;
         --radius: 20px;
       }
       * {
@@ -69,7 +73,7 @@
         stroke-linejoin: round;
       }
 
-      /* Navbar */
+      /* Navbar (Tidak diubah) */
       .navbar {
         background: #fff;
         border-bottom: 1px solid var(--line);
@@ -173,460 +177,6 @@
         place-items: center;
         margin-left: 4px;
       }
-
-      /* Umum */
-      .page {
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 32px 40px 56px;
-      }
-      .page-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 24px;
-        flex-wrap: wrap;
-      }
-      .page-title {
-        font-size: 32px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.2;
-      }
-      .page-sub {
-        color: var(--muted);
-        font-size: 17px;
-        margin-top: 6px;
-      }
-      .section-title {
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-      }
-      .card {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-      }
-
-      .tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-      .tab {
-        padding: 10px 20px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: #fff;
-        font-weight: 500;
-        font-size: 15px;
-      }
-      .tab:hover {
-        border-color: var(--blue-500);
-      }
-      .tab.active {
-        background: var(--blue-600);
-        border-color: var(--blue-600);
-        color: #fff;
-        font-weight: 600;
-      }
-
-      .btn-soft {
-        display: inline-block;
-        padding: 14px 24px;
-        border-radius: 12px;
-        background: var(--blue-100);
-        color: var(--blue-600);
-        font-weight: 600;
-        font-size: 15.5px;
-        text-align: center;
-      }
-      .btn-soft:hover {
-        background: #cfe0fd;
-      }
-      .btn-soft:disabled {
-        background: #f1f5f9;
-        color: #94a3b8;
-        cursor: not-allowed;
-      }
-
-      .pill {
-        display: inline-block;
-        padding: 3px 12px;
-        border-radius: 999px;
-        font-size: 12.5px;
-        font-weight: 600;
-      }
-      .pill-green {
-        background: var(--green-bg);
-        color: var(--green);
-      }
-      .pill-amber {
-        background: var(--amber-bg);
-        color: var(--amber);
-      }
-      .pill-gray {
-        background: #f1f5f9;
-        color: var(--muted);
-      }
-      .pill-blue {
-        background: var(--blue-100);
-        color: var(--blue-600);
-      }
-      .pill-red {
-        background: #fee2e2;
-        color: #dc2626;
-      }
-
-      .empty-state {
-        padding: 40px 24px;
-        text-align: center;
-        color: var(--muted);
-      }
-      .empty-state[hidden],
-      [hidden] {
-        display: none !important;
-      }
-
-      @media (max-width: 1080px) {
-        .nav-links {
-          display: none;
-        }
-      }
-      @media (max-width: 640px) {
-        .navbar-inner,
-        .page {
-          padding-left: 20px;
-          padding-right: 20px;
-        }
-        .page-title {
-          font-size: 28px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          transition: none !important;
-        }
-      }
-
-      /* Leaderboard */
-      .segmented {
-        display: inline-flex;
-        padding: 6px;
-        gap: 4px;
-        border-radius: 12px;
-        background: var(--blue-100);
-        border: 1px solid #c7dafb;
-      }
-      .segmented button {
-        padding: 10px 20px;
-        border-radius: 8px;
-        font-weight: 600;
-        font-size: 15px;
-        color: var(--blue-600);
-      }
-      .segmented button.active {
-        background: var(--blue-600);
-        color: #fff;
-      }
-
-      .podium-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        margin-top: 32px;
-      }
-      .podium-card {
-        position: relative;
-        overflow: hidden;
-        border-radius: var(--radius);
-        color: #fff;
-        padding: 28px 24px 0;
-        text-align: center;
-        min-height: 390px;
-        display: flex;
-        flex-direction: column;
-      }
-      .podium-card::before {
-        content: "";
-        position: absolute;
-        width: 300px;
-        height: 300px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.1);
-        top: -120px;
-        right: -70px;
-      }
-      .podium-card > * {
-        position: relative;
-      }
-      .podium-card.month {
-        background: linear-gradient(135deg, #1d4ed8, #3b82f6);
-      }
-      .podium-card.all {
-        background: linear-gradient(135deg, #0b5db8, #1da1f2);
-      }
-      .podium-title {
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-      }
-      .podium-sub {
-        font-size: 13.5px;
-        opacity: 0.85;
-      }
-      .podium {
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        gap: 16px;
-        margin-top: 18px;
-        flex: 1;
-      }
-      .place {
-        width: 124px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      .ava {
-        width: 66px;
-        height: 66px;
-        border-radius: 50%;
-        background: #fff;
-        color: var(--blue-600);
-        font-weight: 700;
-        font-size: 18px;
-        display: grid;
-        place-items: center;
-        border: 3px solid #e2e8f0;
-      }
-      .place.p1 .ava {
-        width: 82px;
-        height: 82px;
-        font-size: 20px;
-        border-color: #fbbf24;
-      }
-      .place.p2 .ava {
-        border-color: #e2e8f0;
-      }
-      .place.p3 .ava {
-        border-color: #e0a56a;
-      }
-      .place-name {
-        font-weight: 600;
-        font-size: 15px;
-        margin-top: 8px;
-        line-height: 1.25;
-      }
-      .place-pts {
-        font-size: 12.5px;
-        opacity: 0.85;
-        margin-bottom: 8px;
-      }
-      .bar {
-        width: 100%;
-        border-radius: 14px 14px 0 0;
-        background: rgba(255, 255, 255, 0.25);
-        font-size: 32px;
-        font-weight: 700;
-        padding-top: 6px;
-        line-height: 1.2;
-      }
-      .p1 .bar {
-        height: 160px;
-      }
-      .p2 .bar {
-        height: 110px;
-      }
-      .p3 .bar {
-        height: 80px;
-      }
-
-      .lb-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-        gap: 24px;
-        margin-top: 28px;
-        align-items: start;
-      }
-      .activity {
-        padding: 28px;
-      }
-      .mini-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 22px;
-      }
-      .mini {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 14px;
-        background: var(--bg);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-      }
-      .mini-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-      }
-      .mini-icon.amber {
-        background: var(--amber-bg);
-        color: var(--amber);
-      }
-      .mini-icon.blue {
-        background: var(--blue-50);
-        color: var(--blue-600);
-      }
-      .mini-icon.green {
-        background: #e3f6ea;
-        color: #16a34a;
-      }
-      .mini-label {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .mini-value {
-        font-size: 19px;
-        font-weight: 700;
-        line-height: 1.2;
-      }
-
-      .chart-title {
-        font-weight: 600;
-        font-size: 15px;
-        margin-top: 28px;
-      }
-      .chart {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-around;
-        height: 230px;
-        margin-top: 16px;
-      }
-      .chart-col {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        width: 72px;
-      }
-      .chart-val {
-        font-size: 12.5px;
-        color: var(--muted);
-      }
-      .chart-bar {
-        width: 72px;
-        border-radius: 6px 6px 0 0;
-        background: #bfdbfe;
-      }
-      .chart-col.top .chart-bar {
-        background: var(--blue-600);
-      }
-      .chart-col.top .chart-val {
-        color: var(--blue-600);
-        font-weight: 500;
-      }
-      .chart-label {
-        font-size: 12.5px;
-        color: var(--muted);
-        margin-top: 6px;
-      }
-
-      .rank-card {
-        padding: 28px;
-      }
-      .rank-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-      }
-      .rank-head .pill {
-        padding: 4px 14px;
-      }
-      .rank-list {
-        list-style: none;
-        margin-top: 8px;
-      }
-      .rank-row {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 28px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .rank-no {
-        width: 20px;
-        color: var(--muted);
-        font-weight: 500;
-        font-size: 15px;
-      }
-      .rank-ava {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        font-size: 13px;
-        font-weight: 600;
-      }
-      .rank-ava.blue {
-        background: var(--blue-50);
-        color: var(--blue-600);
-      }
-      .rank-ava.green {
-        background: #e3f6ea;
-        color: #16a34a;
-      }
-      .rank-ava.amber {
-        background: #fef1d6;
-        color: #c2570c;
-      }
-      .rank-info {
-        flex: 1;
-        min-width: 0;
-      }
-      .rank-name {
-        font-weight: 600;
-        font-size: 15.5px;
-        line-height: 1.3;
-      }
-      .rank-sub {
-        font-size: 12.5px;
-        color: var(--muted);
-      }
-      .rank-pts {
-        font-weight: 600;
-        color: var(--blue-600);
-        font-size: 15px;
-        white-space: nowrap;
-      }
-      .rank-me {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        margin-top: 20px;
-        padding: 28px 24px;
-        border: 2px solid var(--blue-600);
-        background: #eaf2ff;
-        border-radius: 16px;
-      }
-      .rank-me .rank-no {
-        color: var(--blue-600);
-        font-weight: 600;
-      }
-      .rank-me .rank-ava {
-        background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
-        color: #fff;
-      }
-
       .logout-btn {
         margin-left: 8px;
         padding: 10px 20px;
@@ -650,46 +200,759 @@
         outline-offset: 2px;
       }
 
-      .rank-me {
+      /* Layout Utama */
+      .page {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 32px 40px 64px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04);
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .pill-blue {
+        background: var(--blue-100);
+        color: var(--blue-600);
+      }
+      .pill-green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .pill-amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .pill-gray {
+        background: #f1f5f9;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      /* Hero Header Leaderboard */
+      .lb-hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        background: linear-gradient(120deg, #ffffff 0%, #eff6ff 100%);
+        border: 1px solid #dbeafe;
+        border-radius: var(--radius);
+        padding: 26px 32px;
+      }
+      .lb-hero-left {
         display: flex;
         align-items: center;
-        gap: 16px;
-        margin-top: 20px;
-        padding: 28px 24px;
-        border: 2px solid var(--blue-600);
-        background: #eaf2ff;
+        gap: 18px;
+      }
+      .trophy-badge {
+        width: 56px;
+        height: 56px;
         border-radius: 16px;
+        background: linear-gradient(135deg, #2563eb, #38bdf8);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.45);
+      }
+      .trophy-badge svg {
+        width: 28px;
+        height: 28px;
+      }
+      .lb-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--blue-600);
+        margin-bottom: 4px;
+      }
+      .page-title {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .page-sub {
+        color: var(--muted);
+        font-size: 15.5px;
+        margin-top: 4px;
+      }
+      .lb-hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        background: var(--blue-600);
+        color: #fff;
+        font-weight: 600;
+        font-size: 14.5px;
+        box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.5);
+        transition: transform 0.18s ease, background 0.18s ease;
+      }
+      .btn-primary:hover {
+        background: var(--blue-700);
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid #bfdbfe;
+        color: var(--blue-600);
+        font-weight: 600;
+        font-size: 14.5px;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+      .btn-outline:hover {
+        background: var(--blue-50);
+        border-color: var(--blue-500);
       }
 
-      .rank-me .rank-no {
-        color: var(--blue-600);
-        font-weight: 700;
+      /* Grid Utama Podium + List */
+      .podium-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.28fr);
+        gap: 24px;
+        margin-top: 24px;
+        align-items: start;
       }
 
-      .rank-me .rank-name {
+      /* Kartu Podium */
+      .podium-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius);
+        color: #fff;
+        padding: 28px 24px 0;
+        text-align: center;
+        min-height: 455px;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(145deg, #1e3a8a 0%, #2563eb 52%, #0ea5e9 100%);
+        box-shadow: 0 18px 36px -14px rgba(29, 78, 216, 0.45);
+      }
+      .podium-card::before {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+        top: -130px;
+        right: -80px;
+        pointer-events: none;
+      }
+      .podium-card::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(56, 189, 248, 0) 70%);
+        bottom: -80px;
+        left: -70px;
+        pointer-events: none;
+      }
+      .podium-card > * {
+        position: relative;
+        z-index: 1;
+      }
+      .podium-head-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 auto 10px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .podium-title {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+      }
+      .podium-sub {
+        font-size: 14px;
+        opacity: 0.88;
+        margin-top: 2px;
+      }
+
+      .podium {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 26px;
+        flex: 1;
+      }
+      .place {
+        flex: 1;
+        max-width: 144px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: riseUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .place.p1 {
+        animation-delay: 0.05s;
+      }
+      .place.p2 {
+        animation-delay: 0.15s;
+      }
+      .place.p3 {
+        animation-delay: 0.25s;
+      }
+
+      .crown-wrap {
+        margin-bottom: 6px;
+        color: #fde047;
+        filter: drop-shadow(0 4px 10px rgba(250, 204, 21, 0.55));
+        animation: floatCrown 2.8s ease-in-out infinite;
+      }
+      .ava-wrap {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+      }
+      .ava {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--blue-700);
+        font-weight: 800;
+        font-size: 18px;
+        display: grid;
+        place-items: center;
+        border: 3px solid var(--silver);
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.22);
+        transition: transform 0.2s ease;
+      }
+      .place:hover .ava {
+        transform: translateY(-3px) scale(1.03);
+      }
+      .place.p1 .ava {
+        width: 84px;
+        height: 84px;
+        font-size: 22px;
+        border: 4px solid var(--gold);
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.25), 0 12px 24px rgba(15, 23, 42, 0.28);
+      }
+      .place.p2 .ava {
+        border-color: #e2e8f0;
+      }
+      .place.p3 .ava {
+        border-color: #f59e0b;
+      }
+      .medal-pin {
+        position: absolute;
+        bottom: -7px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-size: 11.5px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        border: 2px solid #1e40af;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      }
+      .place.p1 .medal-pin {
+        width: 28px;
+        height: 28px;
+        font-size: 12.5px;
+        background: linear-gradient(135deg, #fde047, #f59e0b);
+        color: #78350f;
+      }
+      .place.p2 .medal-pin {
+        background: linear-gradient(135deg, #f8fafc, #cbd5e1);
+        color: #1e293b;
+      }
+      .place.p3 .medal-pin {
+        background: linear-gradient(135deg, #fed7aa, #d97706);
+        color: #7c2d12;
+      }
+
+      .place-name {
+        font-weight: 700;
+        font-size: 14.5px;
+        margin-top: 12px;
+        line-height: 1.3;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .place-you {
+        display: inline-block;
+        margin-top: 3px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: #fde047;
+        color: #78350f;
+        font-size: 10.5px;
+        font-weight: 800;
+      }
+      .place-pts {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 5px;
+        margin-bottom: 12px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .bar {
+        width: 100%;
+        border-radius: 16px 16px 0 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 100%);
+        border-top: 1.5px solid rgba(255, 255, 255, 0.48);
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(6px);
+        font-size: 34px;
+        font-weight: 800;
+        padding-top: 10px;
+        line-height: 1.1;
+        color: rgba(255, 255, 255, 0.95);
+        text-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+      }
+      .p1 .bar {
+        height: 162px;
+        background: linear-gradient(180deg, rgba(254, 240, 138, 0.36) 0%, rgba(255, 255, 255, 0.16) 100%);
+        border-top-color: rgba(253, 224, 71, 0.7);
+      }
+      .p2 .bar {
+        height: 116px;
+      }
+      .p3 .bar {
+        height: 86px;
+      }
+
+      .podium-empty {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 16px 48px;
+        opacity: 0.92;
+      }
+      .podium-empty-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.16);
+        display: grid;
+        place-items: center;
+        margin-bottom: 12px;
+      }
+
+      /* Kartu Peringkat Lainnya */
+      .rank-card {
+        padding: 26px 28px 28px;
+      }
+      .rank-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .rank-title-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .search-box {
+        position: relative;
+        width: 230px;
+        max-width: 100%;
+      }
+      .search-box svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+      .search-input {
+        width: 100%;
+        padding: 9px 14px 9px 36px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: 13.5px;
+        transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+      }
+      .search-input:focus {
+        outline: none;
+        background: #fff;
+        border-color: var(--blue-500);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+      }
+
+      .rank-list {
+        list-style: none;
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .rank-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 13px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: #fff;
+        transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+      .rank-row:hover {
+        border-color: #bfdbfe;
+        box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.14);
+        transform: translateX(2px);
+      }
+
+      .rank-no {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: #f1f5f9;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 13.5px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .rank-row.top-1 .rank-no {
+        background: #fef3c7;
+        color: #b45309;
+        border: 1px solid #fde68a;
+      }
+      .rank-row.top-2 .rank-no {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+      }
+      .rank-row.top-3 .rank-no {
+        background: #ffedd5;
+        color: #c2410c;
+        border: 1px solid #fed7aa;
+      }
+
+      .rank-ava {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 13.5px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .ava-c0 {
+        background: var(--blue-50);
+        color: var(--blue-600);
+      }
+      .ava-c1 {
+        background: #dcfce7;
+        color: #15803d;
+      }
+      .ava-c2 {
+        background: #fef3c7;
+        color: #b45309;
+      }
+      .ava-c3 {
+        background: #f3e8ff;
+        color: #7e22ce;
+      }
+
+      .rank-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .rank-name-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .rank-name {
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+      .rank-tier {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .rank-bar-track {
+        width: 100%;
+        max-width: 220px;
+        height: 5px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        margin-top: 6px;
+        overflow: hidden;
+      }
+      .rank-bar-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--blue-500), var(--blue-400));
+        transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .rank-pts {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--blue-50);
         color: var(--blue-600);
         font-weight: 700;
+        font-size: 13.5px;
+        white-space: nowrap;
+      }
+
+      /* Highlight Row User Login */
+      .rank-row.rank-me {
+        border: 2px solid var(--blue-600);
+        background: linear-gradient(90deg, #eff6ff 0%, #f8fbff 100%);
+        box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.28);
+      }
+      .rank-row.rank-me .rank-no {
+        background: var(--blue-600);
+        color: #fff;
+        border-color: var(--blue-600);
+      }
+      .rank-row.rank-me .rank-ava {
+        background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+        color: #fff;
+      }
+      .rank-row.rank-me .rank-name {
+        color: var(--blue-700);
+        font-weight: 700;
+      }
+      .rank-row.rank-me .rank-pts {
+        background: var(--blue-600);
+        color: #fff;
+      }
+
+      .empty-box {
+        text-align: center;
+        padding: 36px 20px;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      /* Strip Cara Naik Peringkat */
+      .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 24px;
+      }
+      .tip-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 20px 22px;
+      }
+      .tip-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .tip-icon.blue {
+        background: var(--blue-50);
+        color: var(--blue-600);
+      }
+      .tip-icon.green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .tip-icon.amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .tip-title {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+      .tip-desc {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      /* Pagination Leaderboard */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 22px;
+      }
+
+      .pagination a {
+        min-width: 38px;
+        height: 38px;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+
+      .pagination a:hover {
+        background: var(--blue-50);
+        border-color: var(--blue-500);
+        color: var(--blue-600);
+      }
+
+      .pagination a.active {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #fff;
+      }
+
+      .pagination a.disabled {
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      @keyframes riseUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes floatCrown {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-4px);
+        }
       }
 
       @media (max-width: 1080px) {
-        .podium-grid,
-        .lb-grid {
+        .nav-links {
+          display: none;
+        }
+        .podium-grid {
+          grid-template-columns: 1fr;
+        }
+        .tips-grid {
           grid-template-columns: 1fr;
         }
       }
       @media (max-width: 640px) {
-        .mini-grid {
-          grid-template-columns: 1fr;
+        .navbar-inner,
+        .page {
+          padding-left: 20px;
+          padding-right: 20px;
         }
-        .place {
-          width: 96px;
+        .lb-hero {
+          padding: 20px;
+        }
+        .page-title {
+          font-size: 26px;
         }
         .podium {
           gap: 8px;
         }
-        .chart-col,
-        .chart-bar {
-          width: 52px;
+        .place.p1 .ava {
+          width: 72px;
+          height: 72px;
+          font-size: 19px;
+        }
+        .ava {
+          width: 58px;
+          height: 58px;
+          font-size: 16px;
+        }
+        .rank-card {
+          padding: 20px;
+        }
+        .search-box {
+          width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
         }
       }
     </style>
@@ -697,7 +960,7 @@
   <body>
     <header class="navbar">
       <div class="navbar-inner">
-        <a href="/beranda" class="brand"
+        <a href="/home" class="brand"
           ><span class="brand-logo"
             ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 6a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1" />
@@ -707,7 +970,7 @@
         <div class="nav-right">
           <nav aria-label="Navigasi utama">
             <ul class="nav-links">
-              <li><a href="/beranda">Beranda</a></li>
+              <li><a href="/home">Beranda</a></li>
               <li><a href="/donasi">Donasi</a></li>
               <li><a href="/toko">Toko</a></li>
               <li><a href="/leaderboard" class="active" aria-current="page">Leaderboard</a></li>
@@ -729,92 +992,268 @@
     </header>
 
     <main class="page">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title">Leaderboard</h1>
-          <p class="page-sub">Donasi lebih sering, naik peringkat, dan raih apresiasi dari komunitas.</p>
+      <!-- Hero Banner -->
+      <section class="lb-hero" aria-label="Header Leaderboard">
+        <div class="lb-hero-left">
+          <div class="trophy-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="lb-eyebrow">Hall of Fame Komunitas</div>
+            <h1 class="page-title">Leaderboard Donatur</h1>
+            <p class="page-sub">Donasi lebih sering, naik peringkat, dan raih apresiasi dari komunitas.</p>
+          </div>
         </div>
-      </div>
+        <div class="lb-hero-actions">
+          <button type="button" id="btnJumpMe" class="btn-outline" hidden>
+            <svg class="icon" style="width: 17px; height: 17px" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+            Lihat Peringkatku
+          </button>
+          <a href="/donasi" class="btn-primary">
+            <svg class="icon" style="width: 17px; height: 17px" viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Donasi Sekarang
+          </a>
+        </div>
+      </section>
 
       <div class="podium-grid">
-        <section class="podium-card all" aria-label="All the Time">
+        <!-- Podium Top 3 -->
+        <section class="podium-card" aria-label="All the Time">
+          <div class="podium-head-badge">
+            <svg style="width: 14px; height: 14px" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+            </svg>
+            Puncak Klasemen
+          </div>
           <h2 class="podium-title">All the Time</h2>
-          <p class="podium-sub">Sepanjang waktu</p>
+          <p class="podium-sub">Kontributor poin tertinggi sepanjang waktu</p>
 
-          <div class="podium">
+          <div class="podium" th:if="${!#lists.isEmpty(top3User)}">
             <!-- Peringkat 2 -->
             <div class="place p2" th:if="${top3User.size() > 1}">
-              <div class="ava" th:text="${#strings.toUpperCase(#strings.substring(top3User[1].user.nama, 0, 2))}">DI</div>
-
-              <div class="place-name" th:text="${top3User[1].user.nama}">Nama Pengguna</div>
-
+              <div class="ava-wrap">
+                <div class="ava" th:text="${#strings.toUpperCase(#strings.substring(top3User[1].user.nama, 0, 2))}">DI</div>
+                <span class="medal-pin" aria-label="Juara 2">2</span>
+              </div>
+              <div class="place-name" th:text="${top3User[1].user.nama}" th:title="${top3User[1].user.nama}">Nama Pengguna</div>
+              <span class="place-you" th:if="${top3User[1].user.idUser == idUserLogin}">Kamu</span>
               <div class="place-pts" th:text="${top3User[1].totalPoin + ' poin'}">0 poin</div>
-
               <div class="bar">2</div>
             </div>
 
             <!-- Peringkat 1 -->
             <div class="place p1" th:if="${top3User.size() > 0}">
-              <div class="ava" th:text="${#strings.toUpperCase(#strings.substring(top3User[0].user.nama, 0, 2))}">NA</div>
-
-              <div class="place-name" th:text="${top3User[0].user.nama}">Nama Pengguna</div>
-
+              <div class="crown-wrap" aria-hidden="true">
+                <svg style="width: 28px; height: 28px" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
+                </svg>
+              </div>
+              <div class="ava-wrap">
+                <div class="ava" th:text="${#strings.toUpperCase(#strings.substring(top3User[0].user.nama, 0, 2))}">NA</div>
+                <span class="medal-pin" aria-label="Juara 1">1</span>
+              </div>
+              <div class="place-name" th:text="${top3User[0].user.nama}" th:title="${top3User[0].user.nama}">Nama Pengguna</div>
+              <span class="place-you" th:if="${top3User[0].user.idUser == idUserLogin}">Kamu</span>
               <div class="place-pts" th:text="${top3User[0].totalPoin + ' poin'}">0 poin</div>
-
               <div class="bar">1</div>
             </div>
 
             <!-- Peringkat 3 -->
             <div class="place p3" th:if="${top3User.size() > 2}">
-              <div class="ava" th:text="${#strings.toUpperCase(#strings.substring(top3User[2].user.nama, 0, 2))}">AY</div>
-
-              <div class="place-name" th:text="${top3User[2].user.nama}">Nama Pengguna</div>
-
+              <div class="ava-wrap">
+                <div class="ava" th:text="${#strings.toUpperCase(#strings.substring(top3User[2].user.nama, 0, 2))}">AY</div>
+                <span class="medal-pin" aria-label="Juara 3">3</span>
+              </div>
+              <div class="place-name" th:text="${top3User[2].user.nama}" th:title="${top3User[2].user.nama}">Nama Pengguna</div>
+              <span class="place-you" th:if="${top3User[2].user.idUser == idUserLogin}">Kamu</span>
               <div class="place-pts" th:text="${top3User[2].totalPoin + ' poin'}">0 poin</div>
-
               <div class="bar">3</div>
             </div>
           </div>
+
+          <div class="podium-empty" th:if="${#lists.isEmpty(top3User)}">
+            <div class="podium-empty-icon">
+              <svg class="icon" style="width: 26px; height: 26px" viewBox="0 0 24 24">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+              </svg>
+            </div>
+            <p>Belum ada donatur di podium. Jadilah yang pertama meraih posisi puncak!</p>
+          </div>
         </section>
+
+        <!-- Daftar Peringkat Lengkap -->
         <section class="card rank-card" aria-labelledby="judul-peringkat">
           <div class="rank-head">
-            <h2 class="section-title" id="judul-peringkat">Peringkat Lainnya</h2>
+            <div class="rank-title-group">
+              <h2 class="section-title" id="judul-peringkat">Peringkat Lainnya</h2>
+              <span class="pill pill-blue" th:if="${!#lists.isEmpty(peringkatUser)}" th:text="${#lists.size(peringkatUser) + ' Donatur'}">0 Donatur</span>
+            </div>
+
+            <div class="search-box" th:if="${!#lists.isEmpty(peringkatUser)}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="search" id="searchDonatur" class="search-input" placeholder="Cari nama donatur..." aria-label="Cari nama donatur" />
+            </div>
           </div>
 
-          <ul class="rank-list">
-            <li class="rank-row" th:each="peringkat, iterStat : ${peringkatUser}" th:classappend="${peringkat.user.idUser == idUserLogin} ? ' rank-me' : ''">
-              <span class="rank-no" th:text="${iterStat.count}">1</span>
+          <ul class="rank-list" id="rankList" th:if="${!#lists.isEmpty(peringkatUser)}">
+            <li
+              class="rank-row"
+              th:each="peringkat, iterStat : ${peringkatUser}"
+              th:attr="data-poin=${peringkat.totalPoin}, data-nama=${peringkat.user.nama}"
+              th:classappend="${(peringkat.user.idUser == idUserLogin ? ' rank-me' : '') + (iterStat.count == 1 ? ' top-1' : (iterStat.count == 2 ? ' top-2' : (iterStat.count == 3 ? ' top-3' : '')))}"
+            >
+              <span class="rank-no" th:text="${peringkatPage.number * peringkatPage.size + iterStat.count}"> 1 </span>
+
+              <div class="rank-ava" th:classappend="${' ava-c' + (iterStat.index % 4)}" th:text="${#strings.toUpperCase(#strings.substring(peringkat.user.nama, 0, 2))}">NP</div>
 
               <div class="rank-info">
-                <div class="rank-name">
-                  <span th:text="${peringkat.user.nama}">Nama Pengguna</span>
-
-                  <span class="pill pill-blue" th:if="${peringkat.user.idUser == idUserLogin}"> Kamu </span>
+                <div class="rank-name-line">
+                  <span class="rank-name" th:text="${peringkat.user.nama}">Nama Pengguna</span>
+                  <span class="pill pill-blue" th:if="${peringkat.user.idUser == idUserLogin}">Kamu</span>
+                  <span class="rank-tier">Kontributor</span>
+                </div>
+                <div class="rank-bar-track" aria-hidden="true">
+                  <div class="rank-bar-fill"></div>
                 </div>
               </div>
 
-              <span class="rank-pts" th:text="${peringkat.totalPoin + ' poin'}"> 100 poin </span>
+              <span class="rank-pts">
+                <svg style="width: 14px; height: 14px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+                </svg>
+                <span th:text="${peringkat.totalPoin + ' poin'}">100 poin</span>
+              </span>
             </li>
           </ul>
 
-          <p th:if="${#lists.isEmpty(peringkatUser)}">Belum ada data peringkat.</p>
+          <div class="empty-box" id="emptySearch" hidden>Tidak ditemukan donatur dengan nama tersebut.</div>
+          <div class="empty-box" th:if="${#lists.isEmpty(peringkatUser)}">Belum ada data peringkat saat ini.</div>
+          <!-- Pagination -->
+          <div class="pagination" th:if="${peringkatPage.totalPages > 1}">
+            <!-- Tombol Sebelumnya -->
+            <a th:href="@{/leaderboard(page=${peringkatPage.number - 1})}" th:classappend="${!peringkatPage.hasPrevious()} ? 'disabled'"> &laquo; </a>
+
+            <!-- Nomor Halaman -->
+            <a th:each="i : ${#numbers.sequence(0, peringkatPage.totalPages - 1)}" th:href="@{/leaderboard(page=${i})}" th:text="${i + 1}" th:classappend="${i == peringkatPage.number} ? 'active'"> </a>
+
+            <!-- Tombol Selanjutnya -->
+            <a th:href="@{/leaderboard(page=${peringkatPage.number + 1})}" th:classappend="${!peringkatPage.hasNext()} ? 'disabled'"> &raquo; </a>
+          </div>
         </section>
       </div>
+
+      <!-- Info Cara Naik Peringkat -->
+      <section class="tips-grid" aria-label="Cara meningkatkan peringkat">
+        <div class="card tip-card">
+          <div class="tip-icon blue" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="tip-title">Donasi Pakaian Layak</h3>
+            <p class="tip-desc">Setiap donasi pakaian yang terverifikasi akan menambah poin kontribusimu secara otomatis.</p>
+          </div>
+        </div>
+
+        <div class="card tip-card">
+          <div class="tip-icon amber" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="tip-title">Raih Posisi Podium</h3>
+            <p class="tip-desc">Tiga donatur dengan akumulasi poin tertinggi akan tampil di podium kehormatan komunitas.</p>
+          </div>
+        </div>
+
+        <div class="card tip-card">
+          <div class="tip-icon green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="tip-title">Manfaatkan Poinmu</h3>
+            <p class="tip-desc">Kumpulkan poin sebanyak mungkin dan tukarkan dengan berbagai item menarik di halaman <a href="/toko" style="color: var(--blue-600); font-weight: 600">Toko</a>.</p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <script>
       (function () {
-        var btns = document.querySelectorAll(".segmented button");
-        btns.forEach(function (b) {
-          b.addEventListener("click", function () {
-            btns.forEach(function (x) {
-              x.classList.remove("active");
-              x.setAttribute("aria-pressed", "false");
-            });
-            b.classList.add("active");
-            b.setAttribute("aria-pressed", "true");
-          });
+        var rows = Array.prototype.slice.call(document.querySelectorAll("#rankList .rank-row"));
+        if (!rows.length) return;
+
+        // 1. Hitung skor tertinggi untuk progress bar & tentukan tier donatur
+        var maxPoin = 1;
+        rows.forEach(function (row) {
+          var p = parseFloat(row.getAttribute("data-poin")) || 0;
+          if (p > maxPoin) maxPoin = p;
         });
+
+        rows.forEach(function (row) {
+          var poin = parseFloat(row.getAttribute("data-poin")) || 0;
+          var pct = Math.max(8, Math.min(100, Math.round((poin / maxPoin) * 100)));
+          var fill = row.querySelector(".rank-bar-fill");
+          if (fill) fill.style.width = pct + "%";
+
+          var tierEl = row.querySelector(".rank-tier");
+          if (tierEl) {
+            if (poin >= 500) tierEl.textContent = "• Pahlawan Lemari";
+            else if (poin >= 200) tierEl.textContent = "• Donatur Aktif";
+            else if (poin > 0) tierEl.textContent = "• Sahabat Berbagi";
+            else tierEl.textContent = "• Anggota Baru";
+          }
+        });
+
+        // 2. Tombol pintas ke posisi user yang sedang login
+        var myRow = document.querySelector("#rankList .rank-row.rank-me");
+        var btnJump = document.getElementById("btnJumpMe");
+        if (myRow && btnJump) {
+          btnJump.hidden = false;
+          btnJump.addEventListener("click", function () {
+            myRow.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        }
+
+        // 3. Pencarian nama donatur secara real-time
+        var searchInput = document.getElementById("searchDonatur");
+        var emptySearch = document.getElementById("emptySearch");
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            var q = searchInput.value.trim().toLowerCase();
+            var visibleCount = 0;
+            rows.forEach(function (row) {
+              var nama = (row.getAttribute("data-nama") || row.textContent || "").toLowerCase();
+              var match = !q || nama.indexOf(q) !== -1;
+              row.hidden = !match;
+              if (match) visibleCount++;
+            });
+            if (emptySearch) {
+              emptySearch.hidden = visibleCount > 0;
+            }
+          });
+        }
       })();
     </script>
   </body>

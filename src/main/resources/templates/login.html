@@ -413,6 +413,40 @@
         color: #dc2626;
       }
 
+      /* Tombol Menu Admin */
+      .admin-menu {
+        position: absolute;
+        top: 24px;
+        right: 28px;
+        z-index: 5;
+      }
+
+      .admin-menu a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border: 1px solid var(--blue-600);
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--blue-600);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+      }
+
+      .admin-menu a:hover {
+        background: var(--blue-600);
+        color: var(--white);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+      }
+
+      .admin-menu svg {
+        width: 17px;
+        height: 17px;
+      }
+
       @keyframes lk-alert-in {
         from {
           opacity: 0;
@@ -458,6 +492,17 @@
   </head>
   <body>
     <main class="page">
+      <div class="admin-menu">
+        <a href="/admin-masuk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 15v2" />
+            <path d="M5 10h14" />
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M8 5V3h8v2" />
+          </svg>
+          Menu Admin
+        </a>
+      </div>
       <!-- Panel kiri -->
       <section class="brand-panel" aria-label="Tentang lemarikita">
         <span class="circle c1"></span>

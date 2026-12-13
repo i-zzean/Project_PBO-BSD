@@ -41,6 +41,16 @@ public class VoucherController {
         this.voucherDonaturRepository = voucherDonaturRepository;
     }
 
+    private boolean isDonatur(HttpSession session) {
+        return session.getAttribute("Login") != null
+                && PeranUser.DONATUR.equals(session.getAttribute("Peran"));
+    }
+    
+    private boolean isAdmin(HttpSession session) {
+        return session.getAttribute("Login") != null
+                && PeranUser.ADMIN.equals(session.getAttribute("Peran"));
+    }
+
     // ==========================================
     // HALAMAN TOKO DONATUR
     // ==========================================
@@ -50,7 +60,7 @@ public class VoucherController {
 
         Long idUser = (Long) session.getAttribute("Login");
 
-        if (idUser == null ) {
+        if (!isDonatur(session)) {
             return "redirect:/login";
         }
 
@@ -73,10 +83,9 @@ public class VoucherController {
             HttpSession session,
             Model model) {
 
-        if (session.getAttribute("Login") == null ||
-                !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
-            return "redirect:/admin";
-        }
+                if (!isAdmin(session)) {
+                    return "redirect:/admin";
+                }
 
         model.addAttribute("daftarVoucher", voucherRepository.findAll());
 
@@ -99,10 +108,9 @@ public class VoucherController {
             HttpSession session,
             RedirectAttributes redirectAttributes) {
 
-        if (session.getAttribute("Login") == null ||
-                !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
-            return "redirect:/admin";
-        }
+                if (!isAdmin(session)) {
+                    return "redirect:/admin";
+                }
 
         if (nilaiPotongan.compareTo(BigDecimal.ZERO) <= 0 ||
                 batasPenggunaan <= 0 ||
@@ -152,10 +160,9 @@ public class VoucherController {
             HttpSession session,
             RedirectAttributes redirectAttributes) {
 
-        if (session.getAttribute("Login") == null ||
-                !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
-            return "redirect:/admin";
-        }
+                if (!isAdmin(session)) {
+                    return "redirect:/admin";
+                }
 
         if (nilaiPotongan.compareTo(BigDecimal.ZERO) <= 0 ||
                 batasPenggunaan <= 0 ||
@@ -206,10 +213,9 @@ public class VoucherController {
             HttpSession session,
             RedirectAttributes redirectAttributes) {
 
-        if (session.getAttribute("Login") == null ||
-                !PeranUser.ADMIN.equals(session.getAttribute("Peran"))) {
-            return "redirect:/admin";
-        }
+                if (!isAdmin(session)) {
+                    return "redirect:/admin";
+                }
 
         Voucher voucher = voucherRepository.findById(idVoucher)
                 .orElse(null);
@@ -228,4 +234,7 @@ public class VoucherController {
 
         return "redirect:/admin/voucher";
     }
+
+       
+    
 }

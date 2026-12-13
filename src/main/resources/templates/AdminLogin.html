@@ -264,6 +264,39 @@
         color: #dc2626;
       }
 
+      .btn-donatur {
+        position: absolute;
+        top: 24px;
+        right: 28px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        color: var(--blue-600);
+        background: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+      }
+
+      .btn-donatur:hover {
+        color: #fff;
+        background: var(--blue-700);
+        border-color: #fff;
+      }
+
+      @media (max-width: 640px) {
+        .btn-donatur {
+          top: 12px;
+          right: 12px;
+          padding: 9px 14px;
+          font-size: 12px;
+        }
+      }
+
       @keyframes lk-alert-in {
         from {
           opacity: 0;
@@ -292,6 +325,14 @@
     </style>
   </head>
   <body>
+    <a href="/login" class="btn-donatur">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 21a8 8 0 0 0-16 0" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      Menu Donatur
+    </a>
+
     <!-- Lingkaran dekorasi -->
     <span class="bubble bubble-1" aria-hidden="true"></span>
     <span class="bubble bubble-2" aria-hidden="true"></span>
